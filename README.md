@@ -35,6 +35,22 @@ dinamometrului, durimetrului și riglelor sunt trasate la scară, deci citirea d
 - 24.03.2027 · [Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul (S25)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s25-ungere/)
 - 07.04.2027 · [Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s27-rulmenti/)
 
+### Modulul IV – Asamblări mecanice (instruire practică – pregătire virtuală)
+
+- 07.12.2026 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-01-nituire-sudura/)
+- 14.12.2026 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-02-lipire/)
+- 11.01.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-03-incleiere/)
+- 25.01.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-04-organe-filetate/)
+- 01.02.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-05-cheie-dinamometrica/)
+- 08.02.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-06-asigurari/)
+- 08.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-07-prezoane/)
+- 22.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-08-pana/)
+- 29.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-09-caneluri/)
+- 05.04.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-10-stifturi-bolturi/)
+- 12.04.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-11-con-inele/)
+- 17.05.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-12-arcuri/)
+- 24.05.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-13-panou/)
+
 ### M IV – Asamblări mecanice
 - fără laborator tehnologic în planul de învățământ (doar T + IP)
 
