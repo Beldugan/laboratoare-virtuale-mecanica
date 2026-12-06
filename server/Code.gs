@@ -161,7 +161,7 @@ const PORTAL = {
       "tip": "Instruire practică – pregătire virtuală",
       "dosar": "m4",
       "indrumar": "Manualul integrat al Modulului IV (2026–2027)",
-      "endpoint": "",
+      "endpoint": "https://script.google.com/macros/s/AKfycbyRGOywTNWalXTGMOrXCdYFbUivRYlbCLo7LBnWJ8Ea7Psa6yWtX-tx7aknA6zzWMitEQ/exec",
       "lucrari": [
         {
           "id": "m4-01-nituire-sudura",
