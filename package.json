@@ -1,0 +1,19 @@
+{
+  "name": "laboratoare-virtuale-mecanica",
+  "version": "1.0.0",
+  "description": "Laboratoare virtuale 3D pentru catedra de mecanică (Liceul Tehnologic „Lazăr Edeleanu” Năvodari)",
+  "scripts": {
+    "build": "node build.mjs ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@pmndrs/assets": "^1.7.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0",
+    "three-bvh-csg": "^0.0.17",
+    "three-mesh-bvh": "^0.8.3"
+  },
+  "private": true
+}

@@ -1,0 +1,44 @@
+{
+ "labs": [
+  {
+   "class": "clasa-9",
+   "id": "m2-s13-placa-reper",
+   "src": "m2-s13-placa-reper.js",
+   "date": "2026-12-07",
+   "module": "M II",
+   "title": "Placa-reper: citirea desenului, bazele și fișa de trasare"
+  },
+  {
+   "class": "clasa-9",
+   "id": "m3-s13-arbori",
+   "src": "m3-s13-arbori.js",
+   "date": "2026-12-09",
+   "module": "M III",
+   "title": "Arborele standului: părțile componente, măsurarea și clasificarea arborilor"
+  },
+  {
+   "class": "clasa-9",
+   "id": "m3-s14-itinerar",
+   "src": "m3-s14-itinerar.js",
+   "date": "2026-12-16",
+   "module": "M III",
+   "title": "Arborele standului: materialul, semifabricatul și itinerarul tehnologic"
+  },
+  {
+   "class": "clasa-9",
+   "id": "m2-s16-debitare",
+   "src": "m2-s16-debitare.js",
+   "date": "2027-01-11",
+   "module": "M II",
+   "title": "Fierăstrăul de mână: alegerea pânzei și lungimile de debitare"
+  },
+  {
+   "class": "clasa-9",
+   "id": "m1-ll14-15-cotare",
+   "src": "m1-ll14-15-cotare.js",
+   "date": "2027-01-13",
+   "module": "M I",
+   "title": "Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare"
+  }
+ ]
+}
