@@ -96,3 +96,5 @@ button.ghost { border-color: transparent; color: var(--text-sec); }
 .meniu-panou .data { color: var(--text-sec); font-size: .82rem; white-space: nowrap; }
 .meniu-panou a.meniu-tot { padding-left: .7rem; color: var(--accent); font-weight: 500; }
 .meniu-mod a.meniu-tot { padding-left: 1.4rem; }
+.disc-card.gol { opacity: .62; border-left-color: var(--linie-tare) !important; }
+.disc-card.gol .tip { color: var(--text-sec); }
