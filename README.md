@@ -37,22 +37,19 @@ dinamometrului, durimetrului și riglelor sunt trasate la scară, deci citirea d
 
 ### Modulul IV – Asamblări mecanice (instruire practică – pregătire virtuală)
 
-- 07.12.2026 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-01-nituire-sudura/)
-- 14.12.2026 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-02-lipire/)
-- 11.01.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-03-incleiere/)
-- 25.01.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-04-organe-filetate/)
-- 01.02.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-05-cheie-dinamometrica/)
-- 08.02.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-06-asigurari/)
-- 08.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-07-prezoane/)
-- 22.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-08-pana/)
-- 29.03.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-09-caneluri/)
-- 05.04.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-10-stifturi-bolturi/)
-- 12.04.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-11-con-inele/)
-- 17.05.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-12-arcuri/)
-- 24.05.2027 · [undefined](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-13-panou/)
-
-### M IV – Asamblări mecanice
-- fără laborator tehnologic în planul de învățământ (doar T + IP)
+- 07.12.2026 · [Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-01-nituire-sudura/)
+- 14.12.2026 · [Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-02-lipire/)
+- 11.01.2027 · [Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-03-incleiere/)
+- 25.01.2027 · [Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-04-organe-filetate/)
+- 01.02.2027 · [Strângerea cu cheia dinamometrică, în ordinea corectă (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-05-cheie-dinamometrica/)
+- 08.02.2027 · [Asigurarea piulițelor împotriva autodesfacerii (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-06-asigurari/)
+- 08.03.2027 · [Montarea prezoanelor și controlul asamblării filetate (IP · E5)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-07-prezoane/)
+- 22.03.2027 · [Montarea și demontarea roții pe arbore cu pană paralelă (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-08-pana/)
+- 29.03.2027 · [Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-09-caneluri/)
+- 05.04.2027 · [Poziționarea cu știfturi și articularea pe bolț (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-10-stifturi-bolturi/)
+- 12.04.2027 · [Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-11-con-inele/)
+- 17.05.2027 · [Montarea arcurilor elicoidale de tracțiune și compresiune (IP)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-12-arcuri/)
+- 24.05.2027 · [Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-13-panou/)
 
 ## Cum lucrează elevul (ca la portalul Autovehicule rutiere)
 
@@ -64,7 +61,7 @@ dinamometrului, durimetrului și riglelor sunt trasate la scară, deci citirea d
 
 ## Varianta profesorului
 
-Linkul cu `?profesor=CHEIE` deschide laboratorul **fără înregistrare**, cu datele exemplului de demonstrație și butonul „Rezolvarea – profesor” la fiecare pas. Cheia nu se dă elevilor (în cod se păstrează doar amprenta SHA-256). Linkurile pentru fiecare oră sunt în descrierea evenimentelor [LT] din Google Calendar.
+Linkul cu `?profesor=CHEIE` deschide laboratorul **fără înregistrare**, cu datele exemplului de demonstrație și butonul „Rezolvarea – profesor” la fiecare pas. Cheia nu se dă elevilor (în cod se păstrează doar amprenta SHA-256). Linkurile pentru fiecare oră sunt în descrierea evenimentelor [LT] (și [IP] pentru M IV) din Google Calendar.
 
 ## Serverul (Google Apps Script)
 
