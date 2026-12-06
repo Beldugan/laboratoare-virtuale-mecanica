@@ -26,13 +26,20 @@ const ro = (d) => new Date(d + 'T12:00:00').toLocaleDateString('ro-RO', { weekda
 const page = (title, body, css) => `<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${css}"></head><body>${body}</body></html>\n`;
 for (const [cls, info] of Object.entries(CLASSES)) {
   const items = labs.labs.filter((l) => l.class === cls).sort((a, b) => a.date.localeCompare(b.date));
-  const cards = items.map((l) => `<a class="lab" href="${l.id}/"><span class="d">${ro(l.date)}</span><span class="m">${l.module} · ${MOD[l.module] || ''}</span><b>${l.title}</b></a>`).join('\n');
+  const order = Object.keys(MOD);
+  const cards = order.map((m) => {
+    const list = items.filter((l) => l.module === m);
+    const inner = list.length
+      ? list.map((l) => `<a class="lab" href="${l.id}/"><span class="d">${ro(l.date)}</span><b>${l.title}</b></a>`).join('\n')
+      : `<div class="empty">${m === 'M IV' ? 'Modulul nu are ore de laborator tehnologic în planul de învățământ (doar teorie și instruire practică).' : 'Laboratoarele virtuale ale acestui modul urmează.'}</div>`;
+    return `<section class="modsec"><h2><span class="mod">${m}</span>${MOD[m]} <small>${list.length} ${list.length === 1 ? 'laborator' : 'laboratoare'}</small></h2><div class="grid2">${inner}</div></section>`;
+  }).join('\n');
   const body = `<div class="cat"><a href="../" style="color:#e9a77f">← toate clasele</a>
 <div class="tag" style="margin-top:14px">Laboratoare virtuale · Catedra de Mecanică · Liceul Tehnologic „Lazăr Edeleanu” Năvodari</div>
 <h1>${info.name}</h1><p class="lead">${info.sub}. Laboratoarele virtuale alternează cu cele din atelier: aici pregătești, calculezi, citești desene și instrumente de măsură pe modele 3D la scară reală; în atelier execuți piesa.</p>
 <div class="codebox"><span>Codul tău de elev:</span><input id="cod" maxlength="12" placeholder="9E-07"><button class="btn primary" onclick="var v=document.getElementById('cod').value.trim().toUpperCase();if(v){localStorage.setItem('lvm-cod-elev',v);this.textContent='Salvat ✔'}">Salvează</button><span class="small" style="color:#9aa5af">Codul se cere o singură dată pe acest calculator.</span></div>
 <script>var c=localStorage.getItem('lvm-cod-elev');if(c)document.getElementById('cod').value=c;</script>
-<div class="grid2">${cards}</div>
+${cards}
 <footer>Funcționează în orice browser modern (Chrome, Edge, Firefox), pe calculator, tabletă sau tabla interactivă. Rezultatele se salvează pe calculatorul elevului; fișa de laborator se tipărește sau se salvează ca PDF.</footer></div>`;
   fs.writeFileSync(path.join(OUT, cls, 'index.html'), page(`${info.name} · Laboratoare virtuale de mecanică`, body, '../assets/lab.css'));
 }

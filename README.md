@@ -10,13 +10,19 @@ este cea reală.
 
 ## Clasa a IX-a E (2026–2027)
 
-| Data | Modul | Laborator |
-|---|---|---|
-| 07.12.2026 | M II – Lăcătușărie generală (S13) | Placa-reper: citirea desenului, bazele și fișa de trasare (cu trasare virtuală pe placa de trasat) |
-| 09.12.2026 | M III – Organe de mașini (S13) | Arborele standului: părțile componente, măsurarea cu șublerul și micrometrul, clasificarea arborilor |
-| 16.12.2026 | M III – Organe de mașini (S14) | Arborele standului: materialul, semifabricatul și itinerarul tehnologic |
-| 11.01.2027 | M II – Lăcătușărie generală (S16) | Fierăstrăul de mână: alegerea pânzei și lungimile de debitare pentru clemă |
-| 13.01.2027 | M I – Bazele desenului tehnic (LL14 + LL15) | Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare |
+### M I – Bazele desenului tehnic
+- 13.01.2027 · LL14 + LL15 – Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare
+
+### M II – Lăcătușărie generală
+- 07.12.2026 · S13 – Placa-reper: citirea desenului, bazele și fișa de trasare (cu trasare virtuală)
+- 11.01.2027 · S16 – Fierăstrăul de mână: alegerea pânzei și lungimile de debitare pentru clemă
+
+### M III – Organe de mașini
+- 09.12.2026 · S13 – Arborele standului: părțile componente, măsurarea, clasificarea arborilor
+- 16.12.2026 · S14 – Arborele standului: materialul, semifabricatul și itinerarul tehnologic
+
+### M IV – Asamblări mecanice
+- fără laborator tehnologic în planul de învățământ (doar T + IP)
 
 Laboratoarele virtuale alternează cu cele fizice: în laboratorul virtual elevul pregătește, calculează,
 citește desene și instrumente; în laborator/atelier execută piesa (vezi „De lucrat pe hârtie / în atelier”

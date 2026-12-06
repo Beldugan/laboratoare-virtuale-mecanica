@@ -70,3 +70,6 @@ table.grid{table-layout:fixed}table.grid select{max-width:100%;width:100%}table.
 .cat .codebox input{font-size:18px;padding:8px 10px;border-radius:8px;border:2px solid #4a545e;background:#151a1f;color:#fff;text-transform:uppercase;width:10em}
 .cat .mod{display:inline-block;background:#2a3139;border-radius:6px;padding:2px 8px;font-size:12px;margin-right:6px}
 .cat footer{margin-top:30px;color:#8d98a2;font-size:13px;line-height:1.5}
+.cat .modsec{margin-top:26px}.cat .modsec h2{font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #2f3740;padding-bottom:8px}
+.cat .modsec h2 .mod{background:var(--acc);color:#fff;font-size:14px;padding:3px 9px}.cat .modsec h2 small{color:#8d98a2;font-weight:400;font-size:14px;margin-left:auto}
+.cat .modsec .grid2{margin-top:12px}.cat .empty{color:#8d98a2;font-size:14px;padding:10px 0}
