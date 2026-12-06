@@ -36,7 +36,6 @@ function beamScaleTexture(lenMm) {
   }
   ctx.font = `${PX * 1.6}px Arial`; ctx.textAlign = 'left';
   ctx.fillText('0,05 mm', pad - 18 * PX, h * 0.85);
-  ctx.fillText('INOX  150 mm', pad + (lenMm - 40) * PX, h * 0.2);
   return { tex: tex(c), w: w / PX, h: h / PX, zeroOffsetMm: 20 };
 }
 
