@@ -67,3 +67,84 @@ export function pitchLeaf(p) {
   g.userData.n = n;
   return g;
 }
+
+// piese de asamblare filetate (axa = Y, capul sus)
+const hexShape = (s) => { const sh = new THREE.Shape(); const R = s / Math.sqrt(3); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; const p = [Math.cos(a) * R, Math.sin(a) * R]; if (i === 0) sh.moveTo(...p); else sh.lineTo(...p); } sh.closePath(); return sh; };
+export const KEY = { 4: 7, 5: 8, 6: 10, 8: 13, 10: 16, 12: 18, 16: 24 }; // deschiderea cheii (ISO 4032)
+
+function hexPrism(s, k, hole = 0, mat = MAT.steelSatin()) {
+  const sh = hexShape(s);
+  if (hole) { const p = new THREE.Path(); p.absarc(0, 0, hole / 2, 0, Math.PI * 2, true); sh.holes.push(p); }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: k, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4, bevelSegments: 2, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2); g.translate(0, 0, 0);
+  return new THREE.Mesh(g, mat);
+}
+
+export function hexBolt(d, L, { partial = true } = {}) {
+  const g = new THREE.Group(); g.name = `Șurub cu cap hexagonal M${d}×${L}`;
+  const p = METRIC[d]; const k = 0.7 * d;
+  const head = hexPrism(KEY[d], k); head.position.y = 0; g.add(head);
+  const lt = partial && L > 6 * d ? 2 * d + 6 : L;
+  const smooth = L - lt;
+  if (smooth > 0) { const sm = new THREE.Mesh(new THREE.CylinderGeometry(d / 2, d / 2, smooth, 40), MAT.steelTurned()); sm.position.y = -smooth / 2; g.add(sm); }
+  const th = new THREE.Mesh(threadGeometry(d, p, lt), MAT.steelTurned()); th.position.y = -smooth - lt / 2; g.add(th);
+  const end = new THREE.Mesh(new THREE.CircleGeometry(d / 2 - 0.62 * p, 32), MAT.freshCutFace()); end.rotation.x = Math.PI / 2; end.position.y = -L; g.add(end);
+  g.userData = { d, p, L, k };
+  return g;
+}
+export function socketCap(d, L) {
+  const g = new THREE.Group(); g.name = `Șurub cu cap cilindric și locaș hexagonal M${d}×${L}`;
+  const p = METRIC[d];
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.75 * d, 0.75 * d, d, 40), MAT.steelBlack()); head.position.y = d / 2; g.add(head);
+  const sock = hexPrism(d * 0.5 * 1.0, 0.2, 0, new THREE.MeshStandardMaterial({ color: 0x050505 })); sock.position.y = d + 0.02; g.add(sock);
+  const th = new THREE.Mesh(threadGeometry(d, p, L), MAT.steelBlack()); th.position.y = -L / 2; g.add(th);
+  g.userData = { d, p, L };
+  return g;
+}
+export function countersunk(d, L) {
+  const g = new THREE.Group(); g.name = `Șurub cu cap înecat și crestătură M${d}×${L}`;
+  const p = METRIC[d];
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(d, d / 2, d * 0.55, 40), MAT.steelTurned()); head.position.y = -d * 0.275 + d * 0.55; g.add(head);
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(d * 2.05, d * 0.3, d * 0.22), new THREE.MeshStandardMaterial({ color: 0x111111 })); slot.position.y = d * 0.55; g.add(slot);
+  const th = new THREE.Mesh(threadGeometry(d, p, L - d * 0.55), MAT.steelTurned()); th.position.y = -(L - d * 0.55) / 2; g.add(th);
+  g.userData = { d, p, L };
+  return g;
+}
+export function stud(d, L) {
+  const g = new THREE.Group(); g.name = `Prezon M${d}×${L}`;
+  const p = METRIC[d], b1 = 1.25 * d, b2 = 2 * d;
+  const t1 = new THREE.Mesh(threadGeometry(d, p, b1), MAT.steelTurned()); t1.position.y = -b1 / 2; g.add(t1);
+  const mid = L - b1 - b2; const m = new THREE.Mesh(new THREE.CylinderGeometry(d / 2 - 0.4 * p, d / 2 - 0.4 * p, mid, 32), MAT.steelTurned()); m.position.y = mid / 2; g.add(m);
+  const t2 = new THREE.Mesh(threadGeometry(d, p, b2), MAT.steelTurned()); t2.position.y = mid + b2 / 2; g.add(t2);
+  g.userData = { d, p, L, b1, b2 };
+  return g;
+}
+export function hexNut(d, { castle = false } = {}) {
+  const g = new THREE.Group(); g.name = castle ? `Piuliță crenelată M${d}` : `Piuliță hexagonală M${d}`;
+  const m = 0.8 * d;
+  const n = hexPrism(KEY[d], m, d * 0.85); g.add(n);
+  const bore = new THREE.Mesh(threadGeometry(d * 0.86, METRIC[d], m - 0.4), MAT.steelGround()); bore.material.side = THREE.BackSide; bore.position.y = m / 2; g.add(bore);
+  if (castle) {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(KEY[d] / 2 * 0.95, KEY[d] / 2 * 0.95, 0.5 * d, 6), MAT.steelSatin()); c.position.y = m + 0.25 * d; c.rotation.y = Math.PI / 6; g.add(c);
+    for (let i = 0; i < 3; i++) { const sl = new THREE.Mesh(new THREE.BoxGeometry(KEY[d] * 1.2, 0.36 * d, 0.3 * d), new THREE.MeshStandardMaterial({ color: 0x101010 })); sl.position.y = m + 0.33 * d; sl.rotation.y = i * Math.PI / 3; g.add(sl); }
+  }
+  g.userData = { d, m: castle ? 1.3 * d : m };
+  return g;
+}
+export function washer(d, { grower = false } = {}) {
+  const g = new THREE.Group(); g.name = grower ? `Șaibă elastică (Grower) ${d}` : `Șaibă plată ${d}`;
+  if (grower) {
+    const s = 0.25 * d, rIn = d / 2 + 0.2, rOut = rIn + 0.35 * d * 1.4;
+    const pts = []; for (let i = 0; i <= 64; i++) { const a = 0.15 + (i / 64) * (Math.PI * 2 - 0.3); pts.push(new THREE.Vector3(Math.cos(a) * (rIn + rOut) / 2, (i / 64) * s * 0.8, Math.sin(a) * (rIn + rOut) / 2)); }
+    const sh = new THREE.Shape(); const hw = (rOut - rIn) / 2; sh.moveTo(-hw, -s / 2); sh.lineTo(hw, -s / 2); sh.lineTo(hw, s / 2); sh.lineTo(-hw, s / 2); sh.closePath();
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { steps: 120, bevelEnabled: false, extrudePath: new THREE.CatmullRomCurve3(pts) }), MAT.steelBlack()); m.position.y = s / 2; g.add(m);
+    g.userData = { d, h: s * 1.3 };
+  } else {
+    const s = d < 8 ? 1.6 : d < 12 ? 2 : 2.5; const D = 2 * d + (d < 8 ? 0 : 0);
+    const sh = new THREE.Shape(); sh.absarc(0, 0, D / 2, 0, Math.PI * 2, false); const hp = new THREE.Path(); hp.absarc(0, 0, d / 2 + 0.3, 0, Math.PI * 2, true); sh.holes.push(hp);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: s, bevelEnabled: false, curveSegments: 40 }); geo.rotateX(-Math.PI / 2);
+    g.add(new THREE.Mesh(geo, MAT.steelTurned()));
+    g.userData = { d, h: s };
+  }
+  return g;
+}
