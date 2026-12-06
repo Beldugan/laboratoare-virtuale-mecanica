@@ -98,3 +98,48 @@ export function buttWeld({ L = 200, s = 6, zones = [] } = {}) {
   g.userData.zl = zl; g.userData.L = L;
   return g;
 }
+
+// letcon electric (ciocan de lipit) cu vârf de cupru, tub de oțel și mâner de lemn; axa în lungul lui x
+export function solderingIron() {
+  const g = new THREE.Group(); g.name = 'Letcon electric 100 W';
+  const copper = new THREE.MeshPhysicalMaterial({ color: 0xb66a3c, metalness: 1, roughness: 0.35 });
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(3, 4.2, 40, 24), copper); tip.rotation.z = Math.PI / 2; tip.position.x = 20; g.add(tip);
+  const wedge = new THREE.Mesh(new THREE.ConeGeometry(3, 12, 4), new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.25 })); wedge.rotation.z = -Math.PI / 2; wedge.position.x = 46; wedge.scale.z = 0.45; g.add(wedge);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 90, 24), MAT.steelBlued()); tube.rotation.z = Math.PI / 2; tube.position.x = -45; g.add(tube);
+  for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(6.3, 0.6, 6, 24), MAT.steelBlack()); r.rotation.y = Math.PI / 2; r.position.x = -10 - i * 12; g.add(r); }
+  const guard = new THREE.Mesh(new THREE.CylinderGeometry(14, 8, 10, 32), MAT.steelSatin()); guard.rotation.z = Math.PI / 2; guard.position.x = -95; g.add(guard);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(11, 13, 110, 32), MAT.varnishedWood()); handle.rotation.z = Math.PI / 2; handle.position.x = -155; g.add(handle);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-210, 0, 0), new THREE.Vector3(-250, -4, 10), new THREE.Vector3(-300, -8, 40), new THREE.Vector3(-360, -8, 50)]), 40, 3.2, 10), MAT.rubber(0x202020)); g.add(cable);
+  return g;
+}
+
+// fâșii de tablă zincată lipite prin suprapunere; stare: ok | rece | lipsa | exces
+export function solderedStrips(stare = 'ok', { L = 90, w = 25, s = 0.8, ov = 12 } = {}) {
+  const g = new THREE.Group(); g.name = 'Fâșii lipite';
+  const zinc = new THREE.MeshPhysicalMaterial({ color: 0xb9c0c6, metalness: 1, roughness: 0.38 });
+  const a = new THREE.Mesh(chamferBox(L, s, w, 0.1), zinc); a.position.set(-L / 2 + ov / 2, s / 2, 0); g.add(a);
+  const b = new THREE.Mesh(chamferBox(L, s, w, 0.1), zinc); b.position.set(L / 2 - ov / 2, s * 1.5 + 0.1, 0); g.add(b);
+  const shiny = new THREE.MeshPhysicalMaterial({ color: 0xd8dade, metalness: 1, roughness: 0.12 });
+  const dull = new THREE.MeshPhysicalMaterial({ color: 0x9a9da0, metalness: 0.7, roughness: 0.75 });
+  const x = -ov / 2; // muchia fâșiei de sus
+  const segs = stare === 'lipsa' ? [[-w / 2, -w / 6], [w / 8, w / 2]] : [[-w / 2, w / 2]];
+  segs.forEach(([z0, z1]) => {
+    const len = z1 - z0;
+    const fillet = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, len, 16, 1, false, 0, Math.PI / 2), stare === 'rece' ? dull : shiny);
+    fillet.rotation.x = Math.PI / 2; const fg = new THREE.Group(); fg.add(fillet); fg.rotation.z = Math.PI; fg.position.set(x, s, (z0 + z1) / 2); g.add(fg);
+    if (stare === 'rece') for (let i = 0; i < 18; i++) { const gr = new THREE.Mesh(new THREE.SphereGeometry(0.35 + Math.random() * 0.3, 8, 6), dull); gr.position.set(x - 0.6 - Math.random() * 0.8, s + 0.4, z0 + Math.random() * len); g.add(gr); }
+  });
+  if (stare === 'exces') for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1.6 + Math.random(), 16, 12), shiny); d.scale.y = 0.55; d.position.set(x - 2 - Math.random() * 6, s + 0.6, -w / 2 + 3 + i * (w - 6) / 3); g.add(d); }
+  if (stare === 'ok' || stare === 'exces') { const tin = new THREE.Mesh(new THREE.PlaneGeometry(ov + 6, w), new THREE.MeshPhysicalMaterial({ color: 0xcfd3d6, metalness: 1, roughness: 0.18, transparent: true, opacity: 0.55 })); tin.rotation.x = -Math.PI / 2; tin.position.set(x - 3, s + 0.02, 0); g.add(tin); }
+  return g;
+}
+
+export function solderCoil() {
+  const g = new THREE.Group(); g.name = 'Aliaj de lipit (fludor)';
+  const spool = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, 30, 32), MAT.plastic(0x2e5aa8, 0.4)); g.add(spool);
+  const wire = new THREE.Mesh(new THREE.TorusGeometry(20, 1.2, 8, 48), new THREE.MeshPhysicalMaterial({ color: 0xd0d3d6, metalness: 1, roughness: 0.25 }));
+  for (let i = 0; i < 8; i++) { const w = wire.clone(); w.rotation.x = Math.PI / 2; w.position.y = -12 + i * 3.3; g.add(w); }
+  for (const y of [-16, 16]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(30, 30, 2, 40), MAT.plastic(0x2e5aa8, 0.4)); f.position.y = y; g.add(f); }
+  g.position.y = 17;
+  const w = new THREE.Group(); w.add(g); w.name = g.name; return w;
+}
