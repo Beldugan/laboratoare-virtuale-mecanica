@@ -18,7 +18,7 @@ function plateTex(lines, { w = 512, h = 256, bg = '#d8d2c0', fg = '#151515', tit
 export { plateTex };
 
 // burghiu elicoidal: coadă cilindrică + parte activă cu două canale elicoidale și vârf la 118°
-export function twistDrill(d, L = null, { label = true } = {}) {
+export function twistDrill(d, L = null, { label = true, pointAngle = 118, tipOffset = 0 } = {}) {
   const g = new THREE.Group(); g.name = `Burghiu Ø${String(d).replace('.', ',')}`;
   L = L || Math.round(40 + d * 9);
   const lw = L * 0.55, ls = L - lw;
@@ -43,11 +43,13 @@ export function twistDrill(d, L = null, { label = true } = {}) {
   geo.computeVertexNormals();
   const body = new THREE.Mesh(geo, MAT.steelBlued()); body.rotation.x = -Math.PI / 2; body.position.y = 0; g.add(body);
   // vârful conic 118°
-  const tipH = r / Math.tan(59 * Math.PI / 180);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(r * 0.98, tipH, 32), MAT.steelBlued()); tip.rotation.x = Math.PI; tip.position.y = -tipH / 2; g.add(tip);
+  const tipH = r / Math.tan((pointAngle / 2) * Math.PI / 180);
+  const cg = new THREE.ConeGeometry(r * 0.98, tipH, 48, 4);
+  if (tipOffset) { const pp = cg.attributes.position; for (let i = 0; i < pp.count; i++) { const k = (pp.getY(i) + tipH / 2) / tipH; pp.setZ(i, pp.getZ(i) + tipOffset * k); } cg.computeVertexNormals(); }
+  const tip = new THREE.Mesh(cg, MAT.steelBlued()); tip.rotation.x = Math.PI; tip.position.y = -tipH / 2; g.add(tip);
   const shank = new THREE.Mesh(new THREE.CylinderGeometry(r, r, ls, 40), MAT.steelGround()); shank.position.y = lw + ls / 2; g.add(shank);
   const end = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.85, r, 0.6, 40), MAT.steelGround()); end.position.y = L + 0.3; g.add(end);
-  g.userData.L = L; g.userData.d = d;
+  g.userData.L = L; g.userData.d = d; g.userData.tipH = tipH; g.userData.lw = lw;
   return g;
 }
 
