@@ -102,7 +102,7 @@ runLab({
   },
 
   async setup(ctx) {
-    const st = ctx.stage = new Stage(ctx.viewport, { camPos: [60, 430, 520], target: [0, 60, 0] });
+    const st = ctx.stage = new Stage(ctx.viewport, { camPos: [60, 560, 720], target: [0, 40, 30], maxDist: 2000 });
     const sp = st.add(MK.surfacePlate(420, 320, 70));
     const top = sp.userData.topY;
     ctx.top = top;
@@ -138,14 +138,14 @@ runLab({
     const put = (obj, x, y, z, ry = 0, info = '') => { obj.position.set(x, y, z); obj.rotation.y = ry; st.add(obj); tools.push(obj); obj.userData.info = info; return obj; };
     put(MK.scriber(), 95, top + 3, 70, 0.3, 'Ac de trasat: vârf din oțel călit; trage linia o singură dată, înclinat spre direcția de deplasare.');
     put(MK.centerPunch(), 100, top + 5, 105, -0.2, 'Punctator: vârf conic la 60°; se ține perpendicular și se lovește ușor cu ciocanul.');
-    put(MK.hammer200(), 300, 13, 120, -0.4, 'Ciocan de lăcătușerie 200 g: pentru punctare.');
+    put(MK.hammer200(), 170, 10, 205, 0.05, 'Ciocan de lăcătușerie 200 g: pentru punctare.');
     put(MK.dividers(30), -150, top + 4, 95, 0.4, 'Compas de trasat: trasează cercurile, cu un vârf așezat în punctaj.');
     const hg = put(MK.heightGauge(40), 120, top, -60, -0.6, 'Trasator paralel cu coloană gradată: se reglează la cotă și trasează linii paralele cu placa de trasat.');
     put(MK.engineerSquare(), -160, top + 1, -40, 0.2, 'Echer 90°: verifică perpendicularitatea și ghidează acul la linii perpendiculare pe bază.');
     put(MK.steelRule(), -40, top + 0.5, 110, 0.04, 'Riglă de oțel 300 mm.');
     const cal = MS.caliper({ opening: 60 }); cal.rotation.x = -Math.PI / 2;
     const calW = new THREE.Group(); calW.add(cal); calW.name = 'Șubler';
-    put(calW, 290, 2, -40, 0.3, 'Șubler 0,05 mm: controlul distanțelor dintre centre (60 și 25 mm, ±0,2).');
+    put(calW, -290, 2, 200, Math.PI / 2, 'Șubler 0,05 mm: controlul distanțelor dintre centre (60 și 25 mm, ±0,2).');
     put(MK.copperSulfateJar(), -330, 0, -120, 0, 'Soluție de sulfat de cupru: se aplică pe suprafața curată de oțel; dă un strat arămiu pe care liniile trasate se văd clar.');
     tools.forEach((t) => st.pickable(t, (o) => ctx.info(o.name, o.userData.info)));
     ctx.hg = hg;
@@ -166,7 +166,7 @@ runLab({
           el.append(h('div', { class: 'q' }, q.q), h('div', {}, a, q.two ? ' × ' : '', b));
           return [a, b];
         });
-        ctx.stage.view([60, 430, 520], [0, 60, 0]);
+        ctx.stage.view([60, 560, 720], [0, 40, 30]);
         return { inputs };
       },
       check(ctx, api) {

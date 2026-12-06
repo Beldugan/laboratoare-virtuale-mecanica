@@ -20,23 +20,27 @@ function steelBg(ctx, w, h) {
 // ---------------- ȘUBLER ----------------
 const PX = 20; // pixeli pe mm în texturi
 
-function beamScaleTexture(lenMm) {
+function beamScaleTexture(lenMm, beamL) {
+  // fața riglei (16 mm înălțime): gradațiile pornesc de la muchia de jos, cifrele (în mm: 0, 10, 20 …) deasupra
   const pad = 20 * PX;
-  const w = Math.min(8192, (lenMm + 20 + 15) * PX), h = 16 * PX / 2;
+  const w = Math.min(8192, beamL * PX), h = 16 * PX;
   const c = canvas(w, h); const ctx = c.getContext('2d');
   steelBg(ctx, w, h);
-  ctx.fillStyle = '#111';
-  ctx.textAlign = 'center';
-  ctx.font = `bold ${PX * 3}px Arial`;
+  ctx.fillStyle = '#151515';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `${PX * 3.1}px "Arial Narrow", Arial`;
   for (let mm = 0; mm <= lenMm; mm++) {
     const x = pad + mm * PX;
-    const L = mm % 10 === 0 ? 0.42 : mm % 5 === 0 ? 0.3 : 0.2;
-    ctx.fillRect(x - 1.5, h * (1 - L), 3, h * L);
-    if (mm % 10 === 0) ctx.fillText(String(mm / 10), x, h * 0.45);
+    const L = mm % 10 === 0 ? 4.6 : mm % 5 === 0 ? 3.4 : 2.4; // mm
+    ctx.fillRect(x - 1.2, h - L * PX, 2.4, L * PX);
+    if (mm % 10 === 0) ctx.fillText(String(mm), x, h - 5.6 * PX);
   }
-  ctx.font = `${PX * 1.6}px Arial`; ctx.textAlign = 'left';
-  ctx.fillText('0,05 mm', pad - 18 * PX, h * 0.85);
-  return { tex: tex(c), w: w / PX, h: h / PX, zeroOffsetMm: 20 };
+  // inscripții pe capul fix
+  ctx.font = `bold ${PX * 2.6}px Arial`; ctx.textAlign = 'center';
+  ctx.fillText('INOX', pad - 11 * PX, h - 8.2 * PX);
+  ctx.font = `${PX * 1.3}px Arial`;
+  ctx.fillText('HARDENED', pad - 11 * PX, h - 5.8 * PX);
+  return { tex: tex(c), w: w / PX, h: h / PX };
 }
 
 function vernierTexture(resolution) {
@@ -44,94 +48,110 @@ function vernierTexture(resolution) {
   const n = resolution === 0.05 ? 20 : 10;
   const span = resolution === 0.05 ? 39 : 19;
   const pad = 3 * PX;
-  const w = (span + 6) * PX, h = 8 * PX;
+  const w = (span + 14) * PX, h = 8 * PX;
   const c = canvas(w, h); const ctx = c.getContext('2d');
   steelBg(ctx, w, h);
-  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.font = `bold ${PX * 2.2}px Arial`;
+  ctx.fillStyle = '#151515'; ctx.textAlign = 'center'; ctx.font = `${PX * 2.4}px "Arial Narrow", Arial`;
   for (let i = 0; i <= n; i++) {
     const x = pad + (i * span / n) * PX;
-    const major = resolution === 0.05 ? i % 2 === 0 : true;
-    const L = (i % (resolution === 0.05 ? 10 : 5) === 0) ? 0.5 : major ? 0.38 : 0.26;
-    ctx.fillRect(x - 1.5, 0, 3, h * L);
-    if (resolution === 0.05 && i % 2 === 0) ctx.fillText(String(i / 2), x, h * 0.85);
-    if (resolution === 0.1 && (i % 2 === 0)) ctx.fillText(String(i), x, h * 0.85);
+    const L = (i % (resolution === 0.05 ? 10 : 5) === 0) ? 3.4 : (resolution === 0.05 ? i % 2 === 0 : true) ? 2.6 : 1.9;
+    ctx.fillRect(x - 1.2, 0, 2.4, L * PX);
+    if (resolution === 0.05 && i % 2 === 0) ctx.fillText(String(i / 2), x, h - 1.4 * PX);
+    if (resolution === 0.1 && i % 2 === 0) ctx.fillText(String(i), x, h - 1.4 * PX);
   }
+  ctx.font = `${PX * 1.6}px Arial`; ctx.textAlign = 'left';
+  ctx.fillText(resolution === 0.05 ? '0.05 mm' : '0.1 mm', pad + (span + 1.6) * PX, 2.6 * PX);
   return { tex: tex(c), w: w / PX, h: h / PX, padMm: 3 };
 }
 
+// Șubler de 150 mm, după modelul clasic (vezi fotografia de referință): cap fix lat, fălci de exterior
+// lungi, trapezoidale, cu vârfurile călite (mai închise), cioc de interior subțiri deasupra riglei,
+// cursor cu bară de ghidare sus și șurub moletat de blocare, plăcuța vernierului sub scala riglei
+// și rola de deplasare jos, în dreapta. x = 0 este fața de măsurare a fălcii fixe.
 export function caliper({ resolution = 0.05, opening = 0 } = {}) {
   const g = new THREE.Group();
   g.name = 'Șubler';
   const steel = MAT.steelSatin();
+  const tipMat = new THREE.MeshPhysicalMaterial({ color: 0x75797d, metalness: 0.95, roughness: 0.26 });
   const lenMm = 150;
-  const beamL = lenMm + 20 + 15;
-  // rigla (corpul) cu scala principală
-  const beam = new THREE.Mesh(chamferBox(beamL, 16, 3.5, 0.3), steel);
-  beam.position.set(beamL / 2 - 20, 0, 0);
+  const x0 = -24, beamL = lenMm + 24 + 30; // rigla: de la x = −24 până la 180 mm
+  const T = 3.6; // grosimea riglei
+  // rigla
+  const beam = new THREE.Mesh(chamferBox(beamL, 16, T, 0.35), steel);
+  beam.position.set(x0 + beamL / 2, 0, 0);
   g.add(beam);
-  const bs = beamScaleTexture(lenMm);
-  const beamFace = new THREE.Mesh(new THREE.PlaneGeometry(bs.w, 8), new THREE.MeshPhysicalMaterial({ map: bs.tex, metalness: 0.8, roughness: 0.3 }));
-  beamFace.position.set(bs.w / 2 - 20, -4, 1.76);
+  const bs = beamScaleTexture(lenMm, beamL);
+  const faceMat = new THREE.MeshPhysicalMaterial({ map: bs.tex, metalness: 0.75, roughness: 0.34 });
+  const beamFace = new THREE.Mesh(new THREE.PlaneGeometry(bs.w, 15.4), faceMat);
+  beamFace.position.set(x0 + bs.w / 2 + 4, 0, T / 2 + 0.02);
+  beamFace.material.map.offset.x = 0; // începutul texturii = x0 + 4 → zero la x = 0 (pad 20 mm − 4 − 24 = −8)
+  // texturile încep cu 20 mm înainte de zero: le aliniem exact
+  beamFace.position.x = -20 + bs.w / 2;
   g.add(beamFace);
-  // falca fixă (exterior) și ciocul fix (interior)
-  const fixedJaw = new THREE.Shape();
-  fixedJaw.moveTo(-20, -8); fixedJaw.lineTo(0, -8); fixedJaw.lineTo(0, -46); fixedJaw.lineTo(-3, -50);
-  fixedJaw.lineTo(-8, -50); fixedJaw.quadraticCurveTo(-20, -30, -20, -8);
-  const fj = new THREE.Mesh(extrude(fixedJaw, 3.5, 0.25, 12), steel);
-  g.add(fj);
-  const fixedUp = new THREE.Shape();
-  fixedUp.moveTo(-9, 8); fixedUp.lineTo(0, 8); fixedUp.lineTo(0, 22); fixedUp.lineTo(-2, 24); fixedUp.quadraticCurveTo(-9, 16, -9, 8);
-  const fu = new THREE.Mesh(extrude(fixedUp, 2.4, 0.2, 8), steel);
-  g.add(fu);
+  const capEnd = new THREE.Mesh(chamferBox(2, 16.2, T + 0.4, 0.3), steel); capEnd.position.set(x0 + beamL + 1, 0, 0); g.add(capEnd);
 
-  // cursorul
+  // capul fix + falca de exterior (o singură piesă, mai groasă decât rigla)
+  const head = new THREE.Shape();
+  head.moveTo(x0, 8); head.lineTo(-4.5, 8); head.lineTo(-4.5, -8.4); head.lineTo(0, -8.4); head.lineTo(0, -42); // fața de măsurare (verticală)
+  head.lineTo(-1.2, -47); head.lineTo(-6.2, -47); // vârful
+  head.lineTo(-11, -16); head.quadraticCurveTo(-13.5, -11, -17, -9.5);
+  head.lineTo(x0, -9.5); head.closePath();
+  const hm = new THREE.Mesh(extrude(head, T + 1.4, 0.35, 16), steel); g.add(hm);
+  const ft = new THREE.Shape(); ft.moveTo(0, -38); ft.lineTo(0, -42); ft.lineTo(-1.2, -47); ft.lineTo(-6.2, -47); ft.lineTo(-6.85, -42.8); ft.lineTo(-7.4, -38); ft.closePath();
+  const ftm = new THREE.Mesh(extrude(ft, T + 1.5, 0.2, 4), tipMat); g.add(ftm);
+  // ciocul fix de interior (sus): latura dreaptă dreaptă, stânga curbă, vârf îngust
+  const up = new THREE.Shape();
+  up.moveTo(-7.5, 8); up.lineTo(-0.2, 8); up.lineTo(-0.6, 24); up.lineTo(-2.4, 26); up.lineTo(-3.4, 25.5);
+  up.quadraticCurveTo(-4.2, 14, -7.5, 8);
+  g.add(new THREE.Mesh(extrude(up, 2.4, 0.2, 12), steel));
+
+  // ---- cursorul
   const slider = new THREE.Group();
-  // cursorul înconjoară rigla: placă în spate, punte sus, corp jos (scala riglei rămâne vizibilă)
-  const back = new THREE.Mesh(chamferBox(62, 24, 2.2, 0.4), steel);
-  back.position.set(31, -2, -3.0);
-  slider.add(back);
-  const topBridge = new THREE.Mesh(chamferBox(62, 3.2, 7.6, 0.5), steel);
-  topBridge.position.set(31, 9.6, -0.4);
-  slider.add(topBridge);
-  const lower = new THREE.Mesh(chamferBox(62, 10, 7.6, 0.8), steel);
-  lower.position.set(31, -13, -0.4);
-  slider.add(lower);
+  const SL = 58; // lungimea cursorului
+  // corpul din spate (înconjoară rigla)
+  const back = new THREE.Mesh(chamferBox(SL, 26, 2.2, 0.4), steel); back.position.set(SL / 2, -1.5, -T / 2 - 1.15); slider.add(back);
+  // bara de ghidare de sus (deasupra riglei)
+  const gib = new THREE.Mesh(chamferBox(SL, 5.2, T + 3.4, 0.6), steel); gib.position.set(SL / 2, 10.6, 0); slider.add(gib);
+  const gibTop = new THREE.Mesh(chamferBox(SL - 8, 1.2, T + 1.6, 0.3), MAT.steelGround()); gibTop.position.set(SL / 2 + 2, 13.8, 0); slider.add(gibTop);
+  // corpul de jos, în care e prinsă plăcuța vernierului
+  const lower = new THREE.Mesh(chamferBox(SL, 9.5, T + 3.4, 0.7), steel); lower.position.set(SL / 2, -12.6, 0); slider.add(lower);
   const vs = vernierTexture(resolution);
-  // fereastra vernierului (sub scala riglei)
-  const vplate = new THREE.Mesh(chamferBox(vs.w + 2, 9, 1, 0.2), steel);
-  vplate.position.set(vs.w / 2 - vs.padMm, -12.2, 3.6);
+  const vplate = new THREE.Mesh(chamferBox(vs.w, 8.2, 0.9, 0.25), steel);
+  vplate.position.set(vs.w / 2 - vs.padMm, -12.1, T / 2 + 1.7 + 0.45);
   slider.add(vplate);
-  const vface = new THREE.Mesh(new THREE.PlaneGeometry(vs.w, vs.h), new THREE.MeshPhysicalMaterial({ map: vs.tex, metalness: 0.8, roughness: 0.3 }));
-  vface.position.set(vs.w / 2 - vs.padMm, -8 - vs.h / 2, 4.15);
+  const vface = new THREE.Mesh(new THREE.PlaneGeometry(vs.w - 0.4, 7.8), new THREE.MeshPhysicalMaterial({ map: vs.tex, metalness: 0.75, roughness: 0.34 }));
+  vface.position.set(vs.w / 2 - vs.padMm, -12.1, T / 2 + 1.7 + 0.92);
   slider.add(vface);
-  // falca mobilă
-  const movJaw = new THREE.Shape();
-  movJaw.moveTo(0, -18); movJaw.lineTo(22, -18); movJaw.quadraticCurveTo(14, -36, 3, -50);
-  movJaw.lineTo(0.0, -46); movJaw.closePath();
-  const mj = new THREE.Mesh(extrude(movJaw, 3.5, 0.25, 12), steel);
-  slider.add(mj);
-  const movUp = new THREE.Shape();
-  movUp.moveTo(0, 8); movUp.lineTo(9, 8); movUp.quadraticCurveTo(9, 16, 2, 24); movUp.lineTo(0, 22); movUp.closePath();
-  const mu = new THREE.Mesh(extrude(movUp, 2.4, 0.2, 8), steel);
-  slider.add(mu);
-  // rola de deplasare și șurubul de blocare
-  const roller = new THREE.Mesh(knurledCylinder(4.2, 4, { pitch: 0.9 }), MAT.steelTurned());
-  roller.rotation.x = Math.PI / 2; roller.position.set(50, -19, 0.5);
-  slider.add(roller);
-  const lock = new THREE.Mesh(knurledCylinder(3.4, 6, { pitch: 0.9 }), MAT.steelTurned());
-  lock.position.set(40, 14, -0.4);
-  slider.add(lock);
+  // falca mobilă de exterior: latura stângă verticală (fața de măsurare), dreapta oblică, vârf călit
+  const mj = new THREE.Shape();
+  mj.moveTo(0, -17.3); mj.lineTo(15, -17.3); mj.lineTo(15, -19);
+  mj.lineTo(6.2, -47); mj.lineTo(1.2, -47); mj.lineTo(0, -42); mj.closePath();
+  slider.add(new THREE.Mesh(extrude(mj, T + 1.4, 0.35, 8), steel));
+  const mt = new THREE.Shape(); mt.moveTo(0, -38); mt.lineTo(7.4, -38); mt.lineTo(6.2, -47); mt.lineTo(1.2, -47); mt.lineTo(0, -42); mt.closePath();
+  slider.add(new THREE.Mesh(extrude(mt, T + 1.5, 0.2, 4), tipMat));
+  // ciocul mobil de interior: latura dreaptă = fața de măsurare la interior (x = −0 față de cursor)
+  const mu = new THREE.Shape();
+  mu.moveTo(-1, 13.2); mu.lineTo(4, 13.2); mu.quadraticCurveTo(1.2, 17, 0.6, 25.5); mu.lineTo(-0.4, 26); mu.lineTo(-2.2, 24); mu.lineTo(-2.6, 13.2); mu.closePath();
+  slider.add(new THREE.Mesh(extrude(mu, 2.4, 0.2, 12), steel));
+  // șurubul de blocare moletat, pe bara de sus
+  const lockBase = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 2, 20), MAT.steelGround()); lockBase.position.set(30, 15.2, 0); slider.add(lockBase);
+  const lock = new THREE.Mesh(knurledCylinder(3.3, 5.5, { pitch: 0.8 }), MAT.steelTurned()); lock.position.set(30, 19, 0); slider.add(lock);
+  const lockCap = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.3, 0.6, 32), MAT.steelTurned()); lockCap.position.set(30, 22.05, 0); slider.add(lockCap);
+  // rola de deplasare (disc moletat), jos în dreapta, în spatele plăcuței
+  const roller = new THREE.Mesh(knurledCylinder(5, 3, { pitch: 0.7 }), MAT.steelTurned());
+  roller.rotation.x = Math.PI / 2; roller.position.set(SL - 6, -18.5, -0.6); slider.add(roller);
+  const rollerFace = new THREE.Mesh(new THREE.CircleGeometry(4.8, 40), MAT.steelGround()); rollerFace.position.set(SL - 6, -18.5, 0.92); slider.add(rollerFace);
   g.add(slider);
-  // tija de adâncime
-  const rod = new THREE.Mesh(chamferBox(1, 1.6, 1.6, 0.1), steel);
-  rod.position.set(0, 0, -2.2);
+  // tija de adâncime (iese prin capătul riglei)
+  const rod = new THREE.Mesh(chamferBox(1, 1.6, 1.4, 0.1), steel);
+  rod.position.set(0, 0, -T / 2 + 0.6);
   g.add(rod);
 
   g.userData.resolution = resolution;
   g.userData.setOpening = (mm) => {
     slider.position.x = mm;
     rod.scale.x = Math.max(0.001, mm);
-    rod.position.x = beamL - 20 + mm / 2;
+    rod.position.x = x0 + beamL + 2 + mm / 2;
     g.userData.opening = mm;
   };
   g.userData.setOpening(opening);
