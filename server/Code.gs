@@ -151,6 +151,84 @@ const PORTAL = {
           "t": "Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)"
         }
       ]
+    },
+    "M4": {
+      "nume": "Modulul IV – Asamblări mecanice",
+      "scurt": "M IV",
+      "an": "clasa a IX-a E",
+      "sem": 1,
+      "cod": "M IV",
+      "tip": "Instruire practică – pregătire virtuală",
+      "dosar": "m4",
+      "indrumar": "Manualul integrat al Modulului IV (2026–2027)",
+      "endpoint": "",
+      "lucrari": [
+        {
+          "id": "m4-01-nituire-sudura",
+          "data": "2026-12-07",
+          "t": "Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)"
+        },
+        {
+          "id": "m4-02-lipire",
+          "data": "2026-12-14",
+          "t": "Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)"
+        },
+        {
+          "id": "m4-03-incleiere",
+          "data": "2027-01-11",
+          "t": "Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)"
+        },
+        {
+          "id": "m4-04-organe-filetate",
+          "data": "2027-01-25",
+          "t": "Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)"
+        },
+        {
+          "id": "m4-05-cheie-dinamometrica",
+          "data": "2027-02-01",
+          "t": "Strângerea cu cheia dinamometrică, în ordinea corectă (IP)"
+        },
+        {
+          "id": "m4-06-asigurari",
+          "data": "2027-02-08",
+          "t": "Asigurarea piulițelor împotriva autodesfacerii (IP)"
+        },
+        {
+          "id": "m4-07-prezoane",
+          "data": "2027-03-08",
+          "t": "Montarea prezoanelor și controlul asamblării filetate (IP · E5)"
+        },
+        {
+          "id": "m4-08-pana",
+          "data": "2027-03-22",
+          "t": "Montarea și demontarea roții pe arbore cu pană paralelă (IP)"
+        },
+        {
+          "id": "m4-09-caneluri",
+          "data": "2027-03-29",
+          "t": "Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)"
+        },
+        {
+          "id": "m4-10-stifturi-bolturi",
+          "data": "2027-04-05",
+          "t": "Poziționarea cu știfturi și articularea pe bolț (IP)"
+        },
+        {
+          "id": "m4-11-con-inele",
+          "data": "2027-04-12",
+          "t": "Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)"
+        },
+        {
+          "id": "m4-12-arcuri",
+          "data": "2027-05-17",
+          "t": "Montarea arcurilor elicoidale de tracțiune și compresiune (IP)"
+        },
+        {
+          "id": "m4-13-panou",
+          "data": "2027-05-24",
+          "t": "Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)"
+        }
+      ]
     }
   }
 };
@@ -200,7 +278,7 @@ function configurare() {
   try {
     const ui = SpreadsheetApp.getUi();
     const lista = Object.keys(PORTAL.discipline).map(k => k + " – " + PORTAL.discipline[k].nume).join("\n");
-    const r = ui.prompt("Modulul acestei foi", lista + "\n\nCodul modulului (M1, M2 sau M3):" + (d ? " (actual: " + d + ")" : ""), ui.ButtonSet.OK_CANCEL);
+    const r = ui.prompt("Modulul acestei foi", lista + "\n\nCodul modulului (M1, M2, M3 sau M4):" + (d ? " (actual: " + d + ")" : ""), ui.ButtonSet.OK_CANCEL);
     if (r.getSelectedButton() === ui.Button.OK && r.getResponseText().trim()) d = r.getResponseText().trim().toUpperCase();
   } catch (e) { }
   if (!PORTAL.discipline[d]) d = "M1";
@@ -218,6 +296,7 @@ function configurare() {
 function configurareM1() { props_().setProperty("DISCIPLINA", "M1"); configurare(); }
 function configurareM2() { props_().setProperty("DISCIPLINA", "M2"); configurare(); }
 function configurareM3() { props_().setProperty("DISCIPLINA", "M3"); configurare(); }
+function configurareM4() { props_().setProperty("DISCIPLINA", "M4"); configurare(); }
 
 /* ============================== codul de sesiune */
 const ALFABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -432,7 +511,7 @@ function creeazaDoc_(lab, d) {
   const b = doc.getBody();
   b.setMarginTop(50).setMarginBottom(50).setMarginLeft(60).setMarginRight(60);
   b.appendParagraph(PORTAL.univ + " · " + PORTAL.facultate + " · " + PORTAL.program + ", clasa " + PORTAL.clasa).editAsText().setFontSize(9).setForegroundColor("#555555");
-  b.appendParagraph(inf.nume + " – laborator tehnologic").editAsText().setFontSize(9).setForegroundColor("#555555");
+  b.appendParagraph(inf.nume + " – " + (inf.tip || "laborator tehnologic").toLowerCase()).editAsText().setFontSize(9).setForegroundColor("#555555");
   b.appendParagraph(`Referat – Lucrarea ${lab}. ${titluLab_(lab)}`).setHeading(DocumentApp.ParagraphHeading.HEADING1);
   b.appendTable([["Elev", st.nume || ""], ["E-mail", st.email || ""], ["Clasa", st.grupa || ""],
     ["Începutul lucrării (prezență)", Utilities.formatDate(new Date(d.start), TZ, "dd.MM.yyyy HH:mm")], ["Trimis la", Utilities.formatDate(new Date(), TZ, "dd.MM.yyyy HH:mm")]]

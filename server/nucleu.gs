@@ -43,7 +43,7 @@ function configurare() {
   try {
     const ui = SpreadsheetApp.getUi();
     const lista = Object.keys(PORTAL.discipline).map(k => k + " – " + PORTAL.discipline[k].nume).join("\n");
-    const r = ui.prompt("Modulul acestei foi", lista + "\n\nCodul modulului (M1, M2 sau M3):" + (d ? " (actual: " + d + ")" : ""), ui.ButtonSet.OK_CANCEL);
+    const r = ui.prompt("Modulul acestei foi", lista + "\n\nCodul modulului (M1, M2, M3 sau M4):" + (d ? " (actual: " + d + ")" : ""), ui.ButtonSet.OK_CANCEL);
     if (r.getSelectedButton() === ui.Button.OK && r.getResponseText().trim()) d = r.getResponseText().trim().toUpperCase();
   } catch (e) { }
   if (!PORTAL.discipline[d]) d = "M1";
@@ -61,6 +61,7 @@ function configurare() {
 function configurareM1() { props_().setProperty("DISCIPLINA", "M1"); configurare(); }
 function configurareM2() { props_().setProperty("DISCIPLINA", "M2"); configurare(); }
 function configurareM3() { props_().setProperty("DISCIPLINA", "M3"); configurare(); }
+function configurareM4() { props_().setProperty("DISCIPLINA", "M4"); configurare(); }
 
 /* ============================== codul de sesiune */
 const ALFABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -275,7 +276,7 @@ function creeazaDoc_(lab, d) {
   const b = doc.getBody();
   b.setMarginTop(50).setMarginBottom(50).setMarginLeft(60).setMarginRight(60);
   b.appendParagraph(PORTAL.univ + " · " + PORTAL.facultate + " · " + PORTAL.program + ", clasa " + PORTAL.clasa).editAsText().setFontSize(9).setForegroundColor("#555555");
-  b.appendParagraph(inf.nume + " – laborator tehnologic").editAsText().setFontSize(9).setForegroundColor("#555555");
+  b.appendParagraph(inf.nume + " – " + (inf.tip || "laborator tehnologic").toLowerCase()).editAsText().setFontSize(9).setForegroundColor("#555555");
   b.appendParagraph(`Referat – Lucrarea ${lab}. ${titluLab_(lab)}`).setHeading(DocumentApp.ParagraphHeading.HEADING1);
   b.appendTable([["Elev", st.nume || ""], ["E-mail", st.email || ""], ["Clasa", st.grupa || ""],
     ["Începutul lucrării (prezență)", Utilities.formatDate(new Date(d.start), TZ, "dd.MM.yyyy HH:mm")], ["Trimis la", Utilities.formatDate(new Date(), TZ, "dd.MM.yyyy HH:mm")]]

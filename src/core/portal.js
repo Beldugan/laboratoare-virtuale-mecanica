@@ -53,6 +53,26 @@ export const PORTAL = {
         { id: 'm3-s27-rulmenti', data: '2027-04-07', t: 'Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)' },
       ],
     },
+    M4: {
+      nume: 'Modulul IV – Asamblări mecanice', scurt: 'M IV', an: 'clasa a IX-a E', sem: 1, cod: 'M IV', tip: 'Instruire practică – pregătire virtuală', dosar: 'm4',
+      indrumar: 'Manualul integrat al Modulului IV (2026–2027)',
+      endpoint: '',
+      lucrari: [
+        { id: 'm4-01-nituire-sudura', data: '2026-12-07', t: 'Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)' },
+        { id: 'm4-02-lipire', data: '2026-12-14', t: 'Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)' },
+        { id: 'm4-03-incleiere', data: '2027-01-11', t: 'Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)' },
+        { id: 'm4-04-organe-filetate', data: '2027-01-25', t: 'Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)' },
+        { id: 'm4-05-cheie-dinamometrica', data: '2027-02-01', t: 'Strângerea cu cheia dinamometrică, în ordinea corectă (IP)' },
+        { id: 'm4-06-asigurari', data: '2027-02-08', t: 'Asigurarea piulițelor împotriva autodesfacerii (IP)' },
+        { id: 'm4-07-prezoane', data: '2027-03-08', t: 'Montarea prezoanelor și controlul asamblării filetate (IP · E5)' },
+        { id: 'm4-08-pana', data: '2027-03-22', t: 'Montarea și demontarea roții pe arbore cu pană paralelă (IP)' },
+        { id: 'm4-09-caneluri', data: '2027-03-29', t: 'Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)' },
+        { id: 'm4-10-stifturi-bolturi', data: '2027-04-05', t: 'Poziționarea cu știfturi și articularea pe bolț (IP)' },
+        { id: 'm4-11-con-inele', data: '2027-04-12', t: 'Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)' },
+        { id: 'm4-12-arcuri', data: '2027-05-17', t: 'Montarea arcurilor elicoidale de tracțiune și compresiune (IP)' },
+        { id: 'm4-13-panou', data: '2027-05-24', t: 'Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)' },
+      ],
+    },
   },
 };
 
