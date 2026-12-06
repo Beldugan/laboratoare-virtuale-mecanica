@@ -1,61 +1,67 @@
 # Laboratoare virtuale de mecanică
 
 Laboratoare virtuale 3D pentru Catedra de Mecanică a Liceului Tehnologic „Lazăr Edeleanu” Năvodari.
-Sculele, dispozitivele și instrumentele de măsură sunt modelate la dimensiuni reale, cu materiale
-fizice (oțel strunjit, rectificat, laminat cu țunder, fontă șăbuită) și luminate cu panorama HDR a unui
-atelier real. Scalele șublerului, micrometrului și riglelor sunt trasate la scară, deci citirea din 3D
-este cea reală.
+Sculele, dispozitivele, mașinile și instrumentele de măsură sunt modelate la dimensiuni reale, cu materiale
+fizice și luminate cu panorama HDR a unui atelier real. Scalele șublerului, micrometrului, comparatorului,
+dinamometrului, durimetrului și riglelor sunt trasate la scară, deci citirea din 3D este cea reală.
 
 **Site:** https://beldugan.github.io/laboratoare-virtuale-mecanica/
 
-## Clasa a IX-a E (2026–2027)
+## Clasa a IX-a E (2026–2027) – toate cele 20 de laboratoare tehnologice
 
 ### M I – Bazele desenului tehnic
-- 13.01.2027 · LL14 + LL15 – Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare
+- 13.01.2027 · [Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare (LL14 + LL15)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll14-15-cotare/)
+- 27.01.2027 · [Abateri dimensionale și toleranțe. Înscrierea pe desen (LL17)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll17-tolerante/)
+- 03.02.2027 · [Abateri de formă și de poziție. Înscrierea pe desen (LL18)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll18-forma-pozitie/)
+- 31.03.2027 · [Rugozitatea suprafețelor: parametri, simboluri, înscrierea pe desen (LL22 + LL23)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll22-23-rugozitate/)
+- 05.05.2027 · [Notarea tratamentului termic pe desen (LL27)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll27-tratament/)
+- 19.05.2027 · [Scări de reprezentare. Alegerea scării și a formatului (LL28)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll28-scari/)
 
 ### M II – Lăcătușărie generală
-- 07.12.2026 · S13 – Placa-reper: citirea desenului, bazele și fișa de trasare (cu trasare virtuală)
-- 11.01.2027 · S16 – Fierăstrăul de mână: alegerea pânzei și lungimile de debitare pentru clemă
+- 07.12.2026 · [Placa-reper: citirea desenului, bazele și fișa de trasare (S13)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s13-placa-reper/)
+- 11.01.2027 · [Fierăstrăul de mână: alegerea pânzei și lungimile de debitare (S16)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s16-debitare/)
+- 18.01.2027 · [Analiza defectelor de debitare. Fișa de control (S17)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s17-defecte-debitare/)
+- 25.01.2027 · [Îndoirea: fibra neutră și lungimile desfășurate (S18)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s18-lungimi-desfasurate/)
+- 08.03.2027 · [Calculul regimului de așchiere pentru găurire și polizare (S23)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s23-regim-aschiere/)
+- 05.04.2027 · [Polizorul: marcajul pietrelor, turația maximă admisă, montarea (S27)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s27-polizor/)
+- 12.04.2027 · [Găurirea: turațiile de lucru și verificarea ascuțirii burghiului (S28)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s28-gaurire/)
+- 17.05.2027 · [Rebuturile la găurire; diametrul tijei și al găurii pentru filetare (S30 + S32)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s30-32-rebuturi-filetare/)
 
 ### M III – Organe de mașini
-- 09.12.2026 · S13 – Arborele standului: părțile componente, măsurarea, clasificarea arborilor
-- 16.12.2026 · S14 – Arborele standului: materialul, semifabricatul și itinerarul tehnologic
+- 09.12.2026 · [Arborele standului: părțile componente, măsurarea și clasificarea arborilor (S13)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s13-arbori/)
+- 16.12.2026 · [Arborele standului: materialul, semifabricatul și itinerarul tehnologic (S14)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s14-itinerar/)
+- 13.01.2027 · [Bătaia radială cu comparatorul. Recunoașterea cuplajelor (S15 + S16)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s15-16-bataie-cuplaje/)
+- 10.02.2027 · [Lagăre cu alunecare: recunoaștere, frecarea de alunecare și de rostogolire (S20)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s20-lagare/)
+- 24.03.2027 · [Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul (S25)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s25-ungere/)
+- 07.04.2027 · [Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)](https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s27-rulmenti/)
 
 ### M IV – Asamblări mecanice
 - fără laborator tehnologic în planul de învățământ (doar T + IP)
 
-Laboratoarele virtuale alternează cu cele fizice: în laboratorul virtual elevul pregătește, calculează,
-citește desene și instrumente; în laborator/atelier execută piesa (vezi „De lucrat pe hârtie / în atelier”
-din fișa fiecărui laborator).
+## Cum lucrează elevul (ca la portalul Autovehicule rutiere)
 
-## Cum funcționează pentru elev
+1. Deschide linkul laboratorului, scrie **numele, e-mailul de Classroom, clasa** și **codul de sesiune** afișat de profesor (codul se schimbă la 2 ore). Fără cod se poate lucra în **mod demonstrativ** (nu se trimite nimic).
+2. Prezența se înregistrează automat în foaia Google a modulului; fiecare elev primește **alte date** (seed individual).
+3. Fiecare pas se verifică pe loc: 3 încercări (100% / 70% / 40%).
+4. **Referatul**: tabelele și rezultatele se completează automat; răspunsurile la întrebări și concluziile se **tastează** (lipirea textului e blocată, ritmul tastării e analizat).
+5. „Trimite referatul” creează un Google Doc în Drive-ul profesorului; elevul îl atașează în Classroom („Share to Classroom”).
 
-1. Deschide linkul laboratorului și introduce **codul de elev** (de ex. `9E-07`). Codul nu conține numele.
-2. Fiecare cod primește **alte date** (dimensiuni, cote, exerciții), așa că rezultatele nu se pot copia.
-3. Fiecare pas se verifică pe loc: 3 încercări (100% / 70% / 40% din punctaj), apoi se arată rezolvarea.
-4. La final: **fișa de laborator** cu punctajul și nota orientativă — se tipărește / salvează PDF sau se descarcă (.json).
-5. Progresul se păstrează în browser (se poate continua mai târziu pe același calculator).
+## Varianta profesorului
 
-Opțional: în `src/core/config.js`, `SUBMIT_URL` poate primi adresa unui Google Apps Script (Web App);
-atunci apare butonul „Trimite profesorului”.
+Linkul cu `?profesor=CHEIE` deschide laboratorul **fără înregistrare**, cu datele exemplului de demonstrație și butonul „Rezolvarea – profesor” la fiecare pas. Cheia nu se dă elevilor (în cod se păstrează doar amprenta SHA-256). Linkurile pentru fiecare oră sunt în descrierea evenimentelor [LT] din Google Calendar.
 
-## Pentru profesor / dezvoltare
+## Serverul (Google Apps Script)
+
+O foaie Google pentru fiecare modul (M1, M2, M3): Extensii → Apps Script → se lipește `server/Code.gs` → se rulează `configurare` → Implementare ca aplicație web (Execută ca: Eu; Acces: Oricine). Adresa /exec se trece în `src/core/portal.js` (câmpul `endpoint` al modulului). Meniul „Laborator” din foaie afișează codul de sesiune și importă lista elevilor.
+
+## Dezvoltare
 
 ```
 npm install
-npm run build        # construiește clasa-9/<laborator>/app.js și paginile de catalog
+npm run build                  # toate laboratoarele + catalogul + server/Code.gs
+LAB=m2-s28-gaurire node build.mjs .   # doar un laborator
 ```
 
-- `src/core/` – scena 3D (Stage), materiale și texturi procedurale, geometrie (CSG), platforma de pași (ui.js), desen tehnic SVG.
-- `src/models/` – scule și instrumente: trasare (placă, ac, punctator, ciocan, compas, trasator paralel, echer, riglă), măsurare (șubler, micrometre), arbori, fierăstrău și pânze, semifabricate, prisme, menghină.
-- `src/labs/` – câte un fișier pe laborator + `catalog.json` (lista laboratoarelor).
-
-Pentru o clasă nouă (de ex. a X-a): adaugă laboratoarele în `src/labs/`, trece-le în `catalog.json` cu
-`"class": "clasa-10"` și adaugă clasa în `CLASSES` din `build.mjs`.
-
-## Licențe și resurse
-
-- Cod: MIT.
-- [three.js](https://threejs.org) (MIT), [three-bvh-csg](https://github.com/gkjohnson/three-bvh-csg) (MIT).
-- Panorama HDR „workshop” – [Poly Haven](https://polyhaven.com), CC0, prin `@pmndrs/assets`.
-- Toate modelele 3D sunt generate procedural în cod (fără fișiere preluate).
+- `src/core/` – scena 3D (Stage), materiale și texturi procedurale, geometrie (CSG), platforma (ui.js: pași, referat, integritate), desen tehnic SVG, portal.js.
+- `src/models/` – trasare, măsurare (șubler, micrometre, comparator), arbori, fierăstrău, prisme și menghină, cuplaje, lagăre, rulmenți, mașina de găurit, polizorul, burghie, filete reale, calibre.
+- `src/labs/` – câte un fișier pentru fiecare laborator.
