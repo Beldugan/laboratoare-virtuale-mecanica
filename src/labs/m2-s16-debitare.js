@@ -18,13 +18,28 @@ const GRIP = ['menghină, fălci obișnuite', 'menghină cu prisme sau fălci mo
 function fmt(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
 
 runLab({
-  id: 'ix-m2-s16-debitare',
+  id: 'm2-s16-debitare',
   module: 'Modulul II – Lăcătușărie generală',
   week: 'S16',
   date: '11.01.2027',
   title: 'Fierăstrăul de mână: alegerea pânzei și lungimile de debitare pentru clemă',
   goal: 'Montezi corect pânza, alegi pasul dinților după regula celor 3 dinți în contact și calculezi lungimile de debitare, cu adaosuri, pentru piesele clemei.',
   paperTask: 'Treci fișa de debitare în caietul de practică; în atelier (IP) debitezi semifabricatele R1 și R2 cu fierăstrăul de mână.',
+  teorie: `<p><b>Fierăstrăul de mână</b> are rama (fixă sau reglabilă), mânerul, pânza și dispozitivul de întindere (șurub-fluture). Pânza are 300 mm între găurile de fixare și se montează cu <b>dinții orientați spre înainte</b> – tăierea se face la împingere.</p>
+<p>Dinții sunt <b>ceaprazuiți</b> (îndoiți alternativ stânga–dreapta), ca tăietura să fie mai lată decât pânza și aceasta să nu se înțepenească. Pasul se alege după material și grosime: la tăiere trebuie să fie în contact <b>cel puțin 3 dinți</b>.</p>
+<table class="tabel"><tr><th>Pas</th><th>Dinți/țol</th><th>Se folosește la</th></tr><tr><td>1,8 mm</td><td>14</td><td>materiale moi, secțiuni groase</td></tr><tr><td>1,4 mm</td><td>18</td><td>oțel obișnuit, profile</td></tr><tr><td>1,0 mm</td><td>24</td><td>țevi și profile cu pereți subțiri</td></tr><tr><td>0,8 mm</td><td>32</td><td>table și țevi foarte subțiri</td></tr></table>
+<h3>Tehnica tăierii</h3><p>Piesa se prinde în menghină cu linia de tăiere la 10…15 mm de fălci; tăietura se începe ușor înclinat, pe o crestătură făcută cu pila; se lucrează cu toată lungimea pânzei, cu 40…60 de curse pe minut; se apasă numai la împingere. Lățimea tăieturii este de circa 1,5…2 mm și se lasă <b>în afara liniei trasate</b>.</p>
+<div class="nssm"><h3>NSSM</h3><ul><li>Pânza bine întinsă – o pânză slabă se rupe și poate răni mâna.</li><li>Piesa bine strânsă; spre sfârșitul tăieturii se susține capătul care cade.</li></ul></div>`,
+  intrebari(ctx) {
+    const r = ctx.rng;
+    const t = r.pick([3, 4, 5, 6]), L = r.pick([48, 56, 64, 85]), a = r.pick([1, 1.5]), B = r.pick([600, 900, 1200]);
+    const Ld = L + 2 * a;
+    return [
+      { id: 'pmax', text: `Un profil are grosimea în contact de ${t} mm. Care este pasul maxim al pânzei care respectă regula celor 3 dinți? (grosime / 3)`, u: 'mm', ans: Math.round(t / 3 * 100) / 100, tol: 0.011 },
+      { id: 'ld', text: `Piesa finită are ${L} mm, cu adaos de ${String(a).replace('.', ',')} mm la fiecare capăt. Lungimea de debitat:`, u: 'mm', ans: Ld, tol: 0.01 },
+      { id: 'n', text: `Câte piese de ${String(Ld).replace('.', ',')} mm ies dintr-o bară de ${B} mm, dacă fiecare tăietură consumă 2 mm?`, u: 'buc.', ans: Math.floor(B / (Ld + 2)), tol: 0.01 },
+    ];
+  },
   data(rng) {
     const ex = [];
     for (let i = 0; i < 3; i++) {

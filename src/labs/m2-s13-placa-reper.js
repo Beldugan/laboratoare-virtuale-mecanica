@@ -72,13 +72,29 @@ const QUESTIONS = [
 const TOL_COTES = [15, 25, 40, 45, 55, 60, 75, 90];
 
 runLab({
-  id: 'ix-m2-s13-placa-reper',
+  id: 'm2-s13-placa-reper',
   module: 'Modulul II – Lăcătușărie generală',
   week: 'S13',
   date: '07.12.2026',
   title: 'Placa-reper: citirea desenului, bazele și fișa de trasare',
   goal: 'Citești desenul plăcii-reper, alegi bazele de trasare, stabilești ordinea fazelor și SDV-urile și trasezi virtual liniile cu trasatorul paralel.',
   paperTask: 'Fișa de trasare (nr. – faza – SDV – cota – controlul) se trece în caietul de practică; în atelier (IP) trasezi placa-reper reală pe semifabricatul 92 × 57 × 6.',
+  teorie: `<p><b>Trasarea</b> este operația prin care se transpun pe semifabricat, prin linii și puncte, contururile și axele piesei din desen. Liniile trasate arată unde se taie, se pilește sau se găurește. Trasarea poate fi <b>plană</b> (pe o singură suprafață – plăci, table) sau <b>spațială</b> (pe mai multe fețe ale unei piese).</p>
+<h3>SDV-uri pentru trasare</h3><ul><li><b>placa (masa) de trasat</b> – suprafața de referință, din fontă șăbuită;</li><li><b>acul de trasat</b> – vârf din oțel călit;</li><li><b>punctatorul</b> – vârf conic la 60°, pentru marcarea liniilor și a centrelor găurilor;</li><li><b>compasul de trasat</b> – pentru cercuri, cu un vârf în punctaj;</li><li><b>trasatorul paralel</b> – ac reglabil pe o coloană gradată, trasează linii paralele cu placa;</li><li>echerul, rigla, șublerul; prisme și cale; ciocanul de 200 g.</li></ul>
+<h3>Pregătirea semifabricatului</h3><p>Curățare, îndreptare, apoi vopsirea suprafeței ca liniile să se vadă: soluție de cretă (suprafețe brute), <b>soluție de sulfat de cupru</b> (suprafețe prelucrate de oțel – strat arămiu), lac de trasare (piese precise).</p>
+<h3>Bazele de trasare</h3><p>Linii sau suprafețe de la care se măsoară toate cotele – de regulă o muchie prelucrată sau o axă de simetrie. <b>Trasarea pornește de la aceeași bază ca și cotarea</b> (legătura cu Modulul I).</p>
+<div class="nssm"><h3>NSSM</h3><ul><li>Acul de trasat se ține cu protecția pe vârf când nu se folosește.</li><li>Punctatorul se ține perpendicular; se lovește ușor.</li></ul></div>`,
+  intrebari(ctx) {
+    const r = ctx.rng;
+    const dx = r.pick([50, 60, 70, 80]), dy = r.pick([20, 25, 30, 40]);
+    const a = r.pick([1, 1.5, 2]), L = r.pick([80, 90, 100]), B = r.pick([40, 50, 60]);
+    const c = r.pick([12, 15, 16, 18]);
+    return [
+      { id: 'diag', text: `Două găuri au centrele la ${dx} mm pe orizontală și ${dy} mm pe verticală una față de alta. Cât este distanța dintre centre (Pitagora), rotunjită la 0,1 mm?`, u: 'mm', ans: Math.round(Math.hypot(dx, dy) * 10) / 10, tol: 0.11 },
+      { id: 'semi', text: `O placă finită are ${L} × ${B} mm, iar adaosul de prelucrare este ${String(a).replace('.', ',')} mm pe fiecare latură. Ce lungime are semifabricatul?`, u: 'mm', ans: L + 2 * a, tol: 0.01 },
+      { id: 'h', text: `Semifabricatul are 1 mm adaos pe latură. La ce înălțime reglezi trasatorul paralel pentru o linie aflată la ${c} mm de baza piesei finite?`, u: 'mm', ans: c + 1, tol: 0.01 },
+    ];
+  },
   data(rng) {
     const qs = rng.shuffle(QUESTIONS).slice(0, 5);
     const tol = rng.shuffle(TOL_COTES).slice(0, 3);

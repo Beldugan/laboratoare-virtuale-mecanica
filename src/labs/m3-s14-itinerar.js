@@ -28,13 +28,27 @@ const OPS = [
 const MACH = ['fierăstrău mecanic alternativ', 'mașină de frezat și centruit', 'strung normal (între vârfuri)', 'cuptor de tratament termic', 'mașină de frezat cu freză deget', 'mașină de rectificat rotund', 'șubler, micrometru, comparator', 'mașină de găurit cu coloană'];
 
 runLab({
-  id: 'ix-m3-s14-itinerar',
+  id: 'm3-s14-itinerar',
   module: 'Modulul III – Organe de mașini',
   week: 'S14',
   date: '16.12.2026',
   title: 'Arborele standului: materialul, semifabricatul și itinerarul tehnologic',
   goal: 'Pe baza arborelui măsurat la S13 alegi semifabricatul și materialul și ordonezi operațiile tehnologice, cu mașina-unealtă pentru fiecare.',
   paperTask: 'Treci în caiet fișa: material, semifabricat (Ø × lungime) și itinerarul tehnologic cu mașinile-unelte.',
+  teorie: `<p>Materialul arborelui se alege după solicitări, turație, uzura fusurilor și cost:</p><ul><li>oțeluri carbon de uz general (S275, E295, E335) – arbori puțin solicitați, fără tratament;</li><li>oțeluri carbon de calitate (C35, <b>C45</b>) – cei mai folosiți; se îmbunătățesc (călire + revenire înaltă); fusurile se pot căli superficial (CIF);</li><li>oțeluri aliate (41Cr4, 42CrMo4; 16MnCr5 pentru cementare) – arbori puternic solicitați;</li><li>fonte cu grafit nodular – arbori cotiți mari, turnați.</li></ul>
+<p><b>Semifabricatele</b>: bare laminate (diferențe mici de diametru), piese forjate (trepte mari), piese turnate. Bara se alege cu diametrul imediat superior diametrului maxim, cu un adaos de 2…5 mm pe diametru; lungimea de debitare = lungimea arborelui + 2…3 mm la fiecare capăt.</p>
+<h3>Itinerarul tehnologic al unui arbore în trepte</h3><ol><li>debitarea semifabricatului (fierăstrău);</li><li>frezarea capetelor și centruirea;</li><li>strunjirea de degroșare între vârfuri;</li><li>tratamentul termic de îmbunătățire;</li><li>strunjirea de finisare, teșiri, racordări;</li><li>frezarea canalelor de pană;</li><li>rectificarea fusurilor și a porțiunilor de calare;</li><li>controlul final.</li></ol><p>Rectificarea se face <b>după</b> tratamentul termic (care deformează piesa); canalul de pană se frezează <b>înaintea</b> rectificării.</p>`,
+  intrebari(ctx) {
+    const r = ctx.rng;
+    const dmax = r.pick([28, 32, 38, 42]), L = r.pick([180, 210, 260, 320]), a = r.pick([2, 2.5, 3]);
+    const bars = [25, 30, 32, 35, 36, 40, 45, 50];
+    const bar = bars.find((b) => b - dmax >= 2);
+    return [
+      { id: 'bar', text: `Un arbore are diametrul maxim Ø${dmax}. Din barele Ø${bars.join(', Ø')} alegi bara cea mai mică cu adaos de cel puțin 2 mm pe diametru. Ce diametru are?`, u: 'mm', ans: bar, tol: 0.01 },
+      { id: 'L', text: `Arborele are ${L} mm lungime și lași ${String(a).replace('.', ',')} mm adaos la fiecare capăt. Lungimea de debitare:`, u: 'mm', ans: L + 2 * a, tol: 0.01 },
+    ];
+  },
+  varianta: (ctx) => `Arborele tău: ${ctx.data.sh.spec.map((s) => `Ø${s.d}×${s.l}`).join(' · ')} (L = ${ctx.data.sh.L} mm)`,
   data(rng, code) { return { sh: studentShaft(code) }; },
 
   async setup(ctx) {

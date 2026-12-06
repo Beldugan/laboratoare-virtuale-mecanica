@@ -34,13 +34,27 @@ const O_TIP = ['arbore (transmite moment de torsiune)', 'osie (doar susține, nu
 const O_EX = ['transmisie lungă (linie de transport cu role)', 'cutie de viteze', 'reductor cu roți dințate', 'compresor cu piston', 'motor cu ardere internă', 'polizor de mână cu ax flexibil', 'arborele cardanic al autovehiculului', 'osia montată a unui vagonet'];
 
 runLab({
-  id: 'ix-m3-s13-arbori',
+  id: 'm3-s13-arbori',
   module: 'Modulul III – Organe de mașini',
   week: 'S13',
   date: '09.12.2026',
   title: 'Arborele standului: părțile componente, măsurarea și clasificarea arborilor',
   goal: 'Identifici pe arborele standului părțile componente, le măsori cu șublerul și cu micrometrul potrivit și clasifici arborii din colecția laboratorului.',
   paperTask: 'Cu valorile măsurate (tabelul de mai sus) desenezi în caiet schița cotată a arborelui, cu denumirea porțiunilor și locul rulmenților, al roții de curea și al semicuplajului.',
+  teorie: `<p><b>Arborii</b> sunt organe de mașini în mișcare de rotație care susțin piesele montate pe ei (roți dințate, roți de curea, cuplaje) și transmit moment de torsiune. Sunt solicitați la <b>torsiune și încovoiere</b>. <b>Osiile</b> susțin piese în mișcare de rotație, dar nu transmit moment; sunt solicitate numai la încovoiere (fixe sau rotitoare).</p>
+<h3>Părțile componente ale unui arbore</h3><ul><li><b>fusurile</b> – porțiunile cu care arborele se sprijină în lagăre (rulmenți, cuzineți); cele mai precise și netede (rectificate);</li><li><b>porțiunile de calare</b> – pe care se montează roțile, cuplajele; au canale de pană sau caneluri;</li><li><b>capetele de arbore</b> – la extremități, pentru roata de curea sau semicuplaj;</li><li><b>umerii și gulerele</b> – salturi de diametru care fixează axial piesele;</li><li><b>racordările</b> și degajările – la trecerea de la un diametru la altul, reduc concentrarea tensiunilor;</li><li><b>teșiturile</b> – ușurează montarea, protejează muchiile;</li><li><b>găurile de centrare</b> – pentru prelucrarea și verificarea între vârfuri.</li></ul>
+<h3>Clasificarea arborilor</h3><ul><li>după forma axei: drepți, cotiți (motoare, compresoare), flexibili;</li><li>după forma exterioară: netezi, în trepte, canelați, arbori-pinion;</li><li>după secțiune: plini și tubulari (arborele cardanic);</li><li>după rol: principali, intermediari, secundari.</li></ul>
+<h3>Citirea instrumentelor</h3><p><b>Șublerul 0,05</b>: milimetrii întregi pe riglă, la stânga lui 0 de pe vernier, + diviziunea vernierului aliniată × 0,05. <b>Micrometrul 0,01</b>: milimetrii și jumătățile pe manșon + diviziunea tamburului din dreptul liniei de referință × 0,01.</p>`,
+  intrebari(ctx) {
+    const r = ctx.rng;
+    const mm = r.int(12, 22), v = r.int(1, 19);
+    const mm2 = r.int(5, 22), half = r.pick([0, 0.5]), t = r.int(1, 49);
+    return [
+      { id: 'sub', text: `La un șubler 0,05: zero-ul vernierului este între ${mm} și ${mm + 1} mm, iar diviziunea ${v} a vernierului se aliniază cu rigla. Ce valoare citești?`, u: 'mm', ans: Math.round((mm + v * 0.05) * 100) / 100, tol: 0.001 },
+      { id: 'mic', text: `La un micrometru: pe manșon se văd ${mm2} mm${half ? ' și diviziunea de jumătate' : ''}, iar pe tambur diviziunea ${t} este în dreptul liniei de referință. Ce valoare citești?`, u: 'mm', ans: Math.round((mm2 + half + t * 0.01) * 100) / 100, tol: 0.001 },
+    ];
+  },
+  varianta: (ctx) => `Arborele tău: ${ctx.data.sh.spec.map((s) => `Ø${s.d}×${s.l}`).join(' · ')} (L = ${ctx.data.sh.L} mm)`,
   data(rng, code) {
     const sh = studentShaft(code);
     const askParts = rng.shuffle(['fus', 'capat', 'guler', 'racordare', 'tesitura', 'canal', 'gaura']).slice(0, 6);

@@ -34,13 +34,28 @@ function shaftWithSquare(d) {
 }
 
 runLab({
-  id: 'ix-m1-ll14-15-cotare',
+  id: 'm1-ll14-15-cotare',
   module: 'Modulul I – Bazele desenului tehnic',
   week: 'S16 (LL14 + LL15)',
   date: '13.01.2027',
   title: 'Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare',
   goal: 'Folosești simbolurile de cotare (Ø, □, R, teșitură, conicitate, înclinare), recunoști metodele de dispunere a cotelor și găsești greșelile de cotare.',
   paperTask: 'Pe format A4: desenezi și cotezi piesa a) cu simbolurile corecte, apoi redesenezi corect placa din exercițiul cu greșeli (LL15).',
+  teorie: `<p>Simbolul se scrie <b>înaintea</b> cotei, cu aceeași înălțime: <b>Ø</b> diametru; <b>R</b> rază; <b>□</b> latura unui pătrat; <b>SØ</b> diametrul unei sfere; <b>SR</b> raza unei sfere.</p>
+<p>Teșitura la 45° se cotează simplificat: lungimea × unghiul, de exemplu <b>2 × 45°</b>; teșiturile la alte unghiuri se cotează cu două cote (lungimea și unghiul).</p>
+<p><b>Conicitatea</b> C = (D − d) / L și <b>înclinarea</b> I = (H − h) / L se notează ca raport 1 : x, cu simbolul grafic orientat spre capătul mic (conicitate) sau în sensul înclinării.</p>
+<h3>Metode de dispunere a cotelor</h3><ul><li><b>În serie (în lanț)</b>: cotele se înșiră una după alta; simplă, dar erorile de execuție se adună.</li><li><b>Față de o bază comună (în paralel)</b>: toate cotele pornesc de la aceeași suprafață de referință; erorile nu se mai adună.</li><li><b>Mixtă</b>: combinația celor două – cea mai folosită.</li></ul>
+<p>Un lanț de cote <b>nu se închide</b>: dacă ai cotat toate treptele, nu mai cotezi și lungimea totală (sau lași una dintre trepte necotată). Altfel piesa este <b>supracotată</b>.</p>`,
+  intrebari(ctx) {
+    const r = ctx.rng;
+    const D = r.pick([30, 40, 50]), k = r.pick([5, 10, 20]), L = r.pick([40, 60, 80, 100]);
+    const d = D - L / k;
+    const n = r.pick([3, 4, 5]), p = r.pick([12, 15, 20, 25]);
+    return [
+      { id: 'd', text: `Un con are D = ${D} mm, lungimea L = ${L} mm și conicitatea 1 : ${k}. Cât este diametrul mic d?`, u: 'mm', ans: d, tol: 0.01 },
+      { id: 'L', text: `O piesă are ${n} trepte egale, fiecare de ${p} mm, cotate în serie. Ce lungime totală are piesa (cota care NU se mai trece pe desen)?`, u: 'mm', ans: n * p, tol: 0.01 },
+    ];
+  },
   data(rng) {
     const a = { s: rng.pick([16, 18, 20, 22]), D: rng.pick([28, 30, 32]), L: rng.pick([80, 85, 90]), Lsq: rng.pick([20, 25, 30]), ch: rng.pick([1, 1.5, 2]), R: rng.pick([2, 3]) };
     const k = rng.pick([5, 10]), Lc = rng.pick([40, 50, 60]), dc = rng.pick([16, 20, 24]);
