@@ -214,6 +214,11 @@ function configurare() {
   anunta_("Configurare încheiată pentru " + PORTAL.discipline[d].nume + ".\n\nPublicați scriptul: Implementare → Implementare nouă → Aplicație web (Execută ca: Eu, Acces: Oricine) și trimiteți adresa /exec, ca să fie trecută în src/core/portal.js la modulul " + d + ".\n\nDosarul referatelor: " + DriveApp.getFolderById(props_().getProperty("FOLDER_ID")).getUrl());
 }
 
+/* rulare directă din editorul Apps Script (acolo nu se pot afișa ferestre de dialog) */
+function configurareM1() { props_().setProperty("DISCIPLINA", "M1"); configurare(); }
+function configurareM2() { props_().setProperty("DISCIPLINA", "M2"); configurare(); }
+function configurareM3() { props_().setProperty("DISCIPLINA", "M3"); configurare(); }
+
 /* ============================== codul de sesiune */
 const ALFABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function codSesiune_(lab, data) {
