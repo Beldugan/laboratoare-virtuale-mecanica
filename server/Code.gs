@@ -22,7 +22,7 @@ const PORTAL = {
       "tip": "Laborator tehnologic",
       "dosar": "m1",
       "indrumar": "Manualul de lucrări de laborator al Modulului I (2026–2027)",
-      "endpoint": "",
+      "endpoint": "https://script.google.com/macros/s/AKfycbymkDZmm8TW3O77htmFdlnvlU-hSU5EaUOBXV8m0C7Gy8pjFj4jdEK84xiyoTbVbWFQFQ/exec",
       "lucrari": [
         {
           "id": "m1-ll14-15-cotare",
@@ -65,7 +65,7 @@ const PORTAL = {
       "tip": "Laborator tehnologic",
       "dosar": "m2",
       "indrumar": "Manualul integrat al Modulului II (2026–2027)",
-      "endpoint": "",
+      "endpoint": "https://script.google.com/macros/s/AKfycbxw3j1pW1EEmoTte176-O9VXSjbDwxzRQIufz07SGuqAA4zHbKkRr-7sv4-9o8edyX1aQ/exec",
       "lucrari": [
         {
           "id": "m2-s13-placa-reper",
@@ -118,7 +118,7 @@ const PORTAL = {
       "tip": "Laborator tehnologic",
       "dosar": "m3",
       "indrumar": "Manualul integrat al Modulului III (2026–2027)",
-      "endpoint": "",
+      "endpoint": "https://script.google.com/macros/s/AKfycbx-gK35kFdB9oDbHgJf25S2Mfrro1pJ41aUdT-seQ1KpcpZ4FSVoD7IjHjwOwwIX-0k/exec",
       "lucrari": [
         {
           "id": "m3-s13-arbori",

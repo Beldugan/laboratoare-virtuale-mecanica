@@ -15,7 +15,7 @@ export const PORTAL = {
     M1: {
       nume: 'Modulul I – Bazele desenului tehnic', scurt: 'M I', an: 'clasa a IX-a E', sem: 1, cod: 'M I', tip: 'Laborator tehnologic', dosar: 'm1',
       indrumar: 'Manualul de lucrări de laborator al Modulului I (2026–2027)',
-      endpoint: '',
+      endpoint: 'https://script.google.com/macros/s/AKfycbymkDZmm8TW3O77htmFdlnvlU-hSU5EaUOBXV8m0C7Gy8pjFj4jdEK84xiyoTbVbWFQFQ/exec',
       lucrari: [
         { id: 'm1-ll14-15-cotare', data: '2027-01-13', t: 'Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare (LL14 + LL15)' },
         { id: 'm1-ll17-tolerante', data: '2027-01-27', t: 'Abateri dimensionale și toleranțe. Înscrierea pe desen (LL17)' },
@@ -28,7 +28,7 @@ export const PORTAL = {
     M2: {
       nume: 'Modulul II – Lăcătușărie generală', scurt: 'M II', an: 'clasa a IX-a E', sem: 1, cod: 'M II', tip: 'Laborator tehnologic', dosar: 'm2',
       indrumar: 'Manualul integrat al Modulului II (2026–2027)',
-      endpoint: '',
+      endpoint: 'https://script.google.com/macros/s/AKfycbxw3j1pW1EEmoTte176-O9VXSjbDwxzRQIufz07SGuqAA4zHbKkRr-7sv4-9o8edyX1aQ/exec',
       lucrari: [
         { id: 'm2-s13-placa-reper', data: '2026-12-07', t: 'Placa-reper: citirea desenului, bazele și fișa de trasare (S13)' },
         { id: 'm2-s16-debitare', data: '2027-01-11', t: 'Fierăstrăul de mână: alegerea pânzei și lungimile de debitare (S16)' },
@@ -43,7 +43,7 @@ export const PORTAL = {
     M3: {
       nume: 'Modulul III – Organe de mașini', scurt: 'M III', an: 'clasa a IX-a E', sem: 1, cod: 'M III', tip: 'Laborator tehnologic', dosar: 'm3',
       indrumar: 'Manualul integrat al Modulului III (2026–2027)',
-      endpoint: '',
+      endpoint: 'https://script.google.com/macros/s/AKfycbx-gK35kFdB9oDbHgJf25S2Mfrro1pJ41aUdT-seQ1KpcpZ4FSVoD7IjHjwOwwIX-0k/exec',
       lucrari: [
         { id: 'm3-s13-arbori', data: '2026-12-09', t: 'Arborele standului: părțile componente, măsurarea și clasificarea arborilor (S13)' },
         { id: 'm3-s14-itinerar', data: '2026-12-16', t: 'Arborele standului: materialul, semifabricatul și itinerarul tehnologic (S14)' },
