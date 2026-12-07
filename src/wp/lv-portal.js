@@ -1,8 +1,7 @@
 /* Laboratoare virtuale – secțiunea de pe ltedeleanu.ro
    Navigare: specializare → clasă → disciplină (derulantă) → lucrări.
    Se încarcă pe pagina WordPress cu:
-     <div id="lv-portal"></div>
-     <script src="https://beldugan.github.io/laboratoare-virtuale-mecanica/wp/lv-portal.js" defer></script>
+     un element div cu id="lv-portal" și acest fișier încărcat cu un tag script (src = .../wp/lv-portal.js, defer)
    Datele vin din catalog.json (actualizat automat la fiecare laborator nou); dacă nu se poate citi,
    se folosește copia inclusă mai jos. Fișier generat de build.mjs din src/wp/lv-portal.js. */
 (function () {
