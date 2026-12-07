@@ -72,3 +72,30 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Laboratoare virtuale de mec
 fs.mkdirSync(path.join(OUT, 'server'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'server', 'Code.gs'), `/* GENERAT AUTOMAT din src/core/portal.js + server/nucleu.gs (node build.mjs) – nu editați aici */\nconst PORTAL = ${JSON.stringify(PORTAL, null, 2)};\n\n` + fs.readFileSync('server/nucleu.gs', 'utf8'));
 console.log('portal + server ok');
+
+// ---------- secțiunea „Laboratoare virtuale” de pe ltedeleanu.ro (WordPress) ----------
+// catalog.json (citit de pagină la fiecare vizită) + wp/lv-portal.js (scriptul inclus în pagina WordPress)
+{
+  const { SCOALA } = await import('./src/core/scoala.js');
+  const NUME = { 9: 'Clasa a IX-a', 10: 'Clasa a X-a', 11: 'Clasa a XI-a', 12: 'Clasa a XII-a' };
+  const disciplinePortal = () => Object.values(PORTAL.discipline).map((d) => ({
+    id: d.dosar, scurt: d.scurt, nume: d.nume.replace(/^Modulul [IV]+ – /, ''), tip: d.tip,
+    lucrari: d.lucrari.map((l) => ({ t: l.t, data: l.data, disponibil: ready(l.id), url: ready(l.id) ? `${SCOALA.baza}${CLS}/${l.id}/` : '' })),
+  }));
+  const catalog = {
+    titlu: SCOALA.titlu, liceu: SCOALA.liceu, an: SCOALA.an, generat: new Date().toISOString(), grupuri: SCOALA.grupuri,
+    specializari: SCOALA.specializari.map((s) => ({
+      id: s.id, grup: s.grup, nume: s.nume, detaliu: s.detaliu, icon: s.icon,
+      clase: s.clase.map((c) => ({ id: c, nume: NUME[c], discipline: s.din && s.din[c] === 'portal' ? disciplinePortal() : [] })),
+    })),
+  };
+  fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 1));
+  const css = fs.readFileSync('src/wp/lv-portal.css', 'utf8').trim();
+  const js = fs.readFileSync('src/wp/lv-portal.js', 'utf8')
+    .replace("'__BAZA__'", JSON.stringify(SCOALA.baza)).replace('__CATALOG__', () => JSON.stringify(catalog)).replace('__CSS__', () => JSON.stringify(css));
+  fs.mkdirSync(path.join(OUT, 'wp'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'wp', 'lv-portal.js'), js);
+  // previzualizare: pagina așa cum va arăta în WordPress
+  fs.writeFileSync(path.join(OUT, 'wp', 'index.html'), `<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratoare virtuale – previzualizare pagină ltedeleanu.ro</title><style>body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff}.bara{border-bottom:1px solid #e5e7eb;padding:18px 24px;color:#444;font-size:15px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}.bara b{color:#1d3d78}main{padding:28px 20px}</style></head><body><div class="bara"><span>Acasa</span><span>Despre noi</span><span>Profesori &amp; Elevi</span><span>Examene &amp; Atestate</span><span>Activități</span><span>Proiecte europene</span><b>Laboratoare virtuale</b><span>Contact</span></div><main><div id="lv-portal"></div></main><script src="lv-portal.js"></script></body></html>`);
+  console.log('wordpress ok');
+}

@@ -1,0 +1,523 @@
+{
+ "titlu": "Laboratoare virtuale",
+ "liceu": "Liceul Tehnologic „Lazăr Edeleanu” Năvodari",
+ "an": "2026-2027",
+ "generat": "2026-12-07T14:58:08.916Z",
+ "grupuri": [
+  {
+   "id": "teoretic",
+   "nume": "Filiera teoretică"
+  },
+  {
+   "id": "tehnologic",
+   "nume": "Filiera tehnologică"
+  },
+  {
+   "id": "profesional",
+   "nume": "Învățământ profesional și dual"
+  }
+ ],
+ "specializari": [
+  {
+   "id": "uman",
+   "grup": "teoretic",
+   "nume": "Uman",
+   "detaliu": "Profil umanist · specializarea Filologie",
+   "icon": "carte",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "grup": "teoretic",
+   "nume": "Real",
+   "detaliu": "Profil real · specializarea Științe ale naturii",
+   "icon": "atom",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "mecanica",
+   "grup": "tehnologic",
+   "nume": "Mecanică",
+   "detaliu": "Profil tehnic · Tehnician mecanic pentru întreținere și reparații",
+   "icon": "roata",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": [
+      {
+       "id": "m1",
+       "scurt": "M I",
+       "nume": "Bazele desenului tehnic",
+       "tip": "Laborator tehnologic",
+       "lucrari": [
+        {
+         "t": "Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare (LL14 + LL15)",
+         "data": "2027-01-13",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll14-15-cotare/"
+        },
+        {
+         "t": "Abateri dimensionale și toleranțe. Înscrierea pe desen (LL17)",
+         "data": "2027-01-27",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll17-tolerante/"
+        },
+        {
+         "t": "Abateri de formă și de poziție. Înscrierea pe desen (LL18)",
+         "data": "2027-02-03",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll18-forma-pozitie/"
+        },
+        {
+         "t": "Rugozitatea suprafețelor: parametri, simboluri, înscrierea pe desen (LL22 + LL23)",
+         "data": "2027-03-31",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll22-23-rugozitate/"
+        },
+        {
+         "t": "Notarea tratamentului termic pe desen (LL27)",
+         "data": "2027-05-05",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll27-tratament/"
+        },
+        {
+         "t": "Scări de reprezentare. Alegerea scării și a formatului (LL28)",
+         "data": "2027-05-19",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll28-scari/"
+        }
+       ]
+      },
+      {
+       "id": "m2",
+       "scurt": "M II",
+       "nume": "Lăcătușărie generală",
+       "tip": "Laborator tehnologic",
+       "lucrari": [
+        {
+         "t": "Placa-reper: citirea desenului, bazele și fișa de trasare (S13)",
+         "data": "2026-12-07",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s13-placa-reper/"
+        },
+        {
+         "t": "Fierăstrăul de mână: alegerea pânzei și lungimile de debitare (S16)",
+         "data": "2027-01-11",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s16-debitare/"
+        },
+        {
+         "t": "Analiza defectelor de debitare. Fișa de control (S17)",
+         "data": "2027-01-18",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s17-defecte-debitare/"
+        },
+        {
+         "t": "Îndoirea: fibra neutră și lungimile desfășurate (S18)",
+         "data": "2027-01-25",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s18-lungimi-desfasurate/"
+        },
+        {
+         "t": "Calculul regimului de așchiere pentru găurire și polizare (S23)",
+         "data": "2027-03-08",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s23-regim-aschiere/"
+        },
+        {
+         "t": "Polizorul: marcajul pietrelor, turația maximă admisă, montarea (S27)",
+         "data": "2027-04-05",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s27-polizor/"
+        },
+        {
+         "t": "Găurirea: turațiile de lucru și verificarea ascuțirii burghiului (S28)",
+         "data": "2027-04-12",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s28-gaurire/"
+        },
+        {
+         "t": "Rebuturile la găurire; diametrul tijei și al găurii pentru filetare (S30 + S32)",
+         "data": "2027-05-17",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s30-32-rebuturi-filetare/"
+        }
+       ]
+      },
+      {
+       "id": "m3",
+       "scurt": "M III",
+       "nume": "Organe de mașini",
+       "tip": "Laborator tehnologic",
+       "lucrari": [
+        {
+         "t": "Arborele standului: părțile componente, măsurarea și clasificarea arborilor (S13)",
+         "data": "2026-12-09",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s13-arbori/"
+        },
+        {
+         "t": "Arborele standului: materialul, semifabricatul și itinerarul tehnologic (S14)",
+         "data": "2026-12-16",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s14-itinerar/"
+        },
+        {
+         "t": "Bătaia radială cu comparatorul. Recunoașterea cuplajelor (S15 + S16)",
+         "data": "2027-01-13",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s15-16-bataie-cuplaje/"
+        },
+        {
+         "t": "Lagăre cu alunecare: recunoaștere, frecarea de alunecare și de rostogolire (S20)",
+         "data": "2027-02-10",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s20-lagare/"
+        },
+        {
+         "t": "Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul (S25)",
+         "data": "2027-03-24",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s25-ungere/"
+        },
+        {
+         "t": "Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)",
+         "data": "2027-04-07",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s27-rulmenti/"
+        }
+       ]
+      },
+      {
+       "id": "m4",
+       "scurt": "M IV",
+       "nume": "Asamblări mecanice",
+       "tip": "Instruire practică – pregătire virtuală",
+       "lucrari": [
+        {
+         "t": "Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)",
+         "data": "2026-12-07",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-01-nituire-sudura/"
+        },
+        {
+         "t": "Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)",
+         "data": "2026-12-14",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-02-lipire/"
+        },
+        {
+         "t": "Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)",
+         "data": "2027-01-11",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-03-incleiere/"
+        },
+        {
+         "t": "Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)",
+         "data": "2027-01-25",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-04-organe-filetate/"
+        },
+        {
+         "t": "Strângerea cu cheia dinamometrică, în ordinea corectă (IP)",
+         "data": "2027-02-01",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-05-cheie-dinamometrica/"
+        },
+        {
+         "t": "Asigurarea piulițelor împotriva autodesfacerii (IP)",
+         "data": "2027-02-08",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-06-asigurari/"
+        },
+        {
+         "t": "Montarea prezoanelor și controlul asamblării filetate (IP · E5)",
+         "data": "2027-03-08",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-07-prezoane/"
+        },
+        {
+         "t": "Montarea și demontarea roții pe arbore cu pană paralelă (IP)",
+         "data": "2027-03-22",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-08-pana/"
+        },
+        {
+         "t": "Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)",
+         "data": "2027-03-29",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-09-caneluri/"
+        },
+        {
+         "t": "Poziționarea cu știfturi și articularea pe bolț (IP)",
+         "data": "2027-04-05",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-10-stifturi-bolturi/"
+        },
+        {
+         "t": "Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)",
+         "data": "2027-04-12",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-11-con-inele/"
+        },
+        {
+         "t": "Montarea arcurilor elicoidale de tracțiune și compresiune (IP)",
+         "data": "2027-05-17",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-12-arcuri/"
+        },
+        {
+         "t": "Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)",
+         "data": "2027-05-24",
+         "disponibil": true,
+         "url": "https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-13-panou/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "electric",
+   "grup": "tehnologic",
+   "nume": "Electric",
+   "detaliu": "Profil tehnic · Tehnician în instalații electrice",
+   "icon": "fulger",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "chimie",
+   "grup": "tehnologic",
+   "nume": "Chimie industrială",
+   "detaliu": "Profil resurse naturale · Tehnician chimist de laborator",
+   "icon": "balon",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "turism",
+   "grup": "tehnologic",
+   "nume": "Turism",
+   "detaliu": "Profil servicii · Tehnician în turism",
+   "icon": "glob",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    },
+    {
+     "id": 12,
+     "nume": "Clasa a XII-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "mecanic-utilaje",
+   "grup": "profesional",
+   "nume": "Mecanic utilaje și instalații în industrie",
+   "detaliu": "Învățământ dual · domeniul Mecanică",
+   "icon": "cheie",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "electrician",
+   "grup": "profesional",
+   "nume": "Electrician exploatare joasă tensiune",
+   "detaliu": "Învățământ profesional · domeniul Electric",
+   "icon": "priza",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "sudor",
+   "grup": "profesional",
+   "nume": "Sudor",
+   "detaliu": "Învățământ profesional · domeniul Mecanică",
+   "icon": "flacara",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    }
+   ]
+  },
+  {
+   "id": "hotelier",
+   "grup": "profesional",
+   "nume": "Lucrător hotelier",
+   "detaliu": "Învățământ profesional · domeniul Turism și alimentație",
+   "icon": "cheita",
+   "clase": [
+    {
+     "id": 9,
+     "nume": "Clasa a IX-a",
+     "discipline": []
+    },
+    {
+     "id": 10,
+     "nume": "Clasa a X-a",
+     "discipline": []
+    },
+    {
+     "id": 11,
+     "nume": "Clasa a XI-a",
+     "discipline": []
+    }
+   ]
+  }
+ ]
+}
