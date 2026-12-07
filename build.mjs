@@ -40,8 +40,7 @@ const antet = (rel, titlu, sub, inapoi) => `<header class="antet"><div class="an
 const filtruModule = `<script>(function(){var s=[].slice.call(document.querySelectorAll('.modsec'));var bar=document.getElementById('filtru');function ap(){var h=location.hash.slice(1);var ok=s.some(function(x){return x.id===h});s.forEach(function(x){x.hidden=ok&&x.id!==h});bar.hidden=!ok;document.querySelectorAll('.meniu-module').forEach(function(d){d.open=false})}window.addEventListener('hashchange',ap);ap();document.addEventListener('click',function(e){document.querySelectorAll('.meniu-module[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});})();</script>`;
 const ZILE = ['DUMINICĂ', 'LUNI', 'MARȚI', 'MIERCURI', 'JOI', 'VINERI', 'SÂMBĂTĂ'];
 const ziua = (iso) => ZILE[new Date(iso + 'T12:00:00').getDay()];
-const semestru = (iso) => (iso < '2027-02-01' ? 'I' : 'II');
-// un modul = bară albastră derulantă; în interior semestrele (derulante); în fiecare semestru, cardurile lucrărilor
+// un modul = bară albastră derulantă; la click se desfășoară direct cardurile lucrărilor (fără împărțire pe semestre)
 const blocModul = (k, d, rel) => {
   const gata = d.lucrari.filter((l) => ready(l.id)).length;
   const card = (l, i) => {
@@ -50,11 +49,7 @@ const blocModul = (k, d, rel) => {
       ? `<a class="disc-card" data-data="${l.data}" href="${rel}${l.id}/"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laborator virtual 3D · date individuale · referat</span><div class="progres"><i style="width:100%"></i></div></a>`
       : `<div class="disc-card gol" data-data="${l.data}"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laboratorul virtual este în lucru</span><div class="progres"><i style="width:0"></i></div></div>`;
   };
-  const sem = ['I', 'II'].map((S) => {
-    const ls = d.lucrari.map((l, i) => [l, i]).filter(([l]) => semestru(l.data) === S);
-    return `<details class="semestru" data-sem="${S}"><summary><span class="sageata"></span>Semestrul ${S}<small>${ls.length} lucrări</small></summary>${ls.length ? `<div class="grila-discipline">${ls.map(([l, i]) => card(l, i)).join('')}</div>` : '<p class="semestru-gol">Nicio lucrare în acest semestru.</p>'}</details>`;
-  }).join('');
-  return `<details class="an-studiu modsec" id="${d.dosar}"><summary><span class="sageata"></span>${esc(d.scurt)} · ${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}<small>${d.lucrari.length} lucrări · ${gata} disponibile</small></summary><div class="an-semestre">${sem}</div></details>`;
+  return `<details class="an-studiu modsec" id="${d.dosar}"><summary><span class="sageata"></span>${esc(d.scurt)} · ${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}<small>${d.lucrari.length} lucrări · ${gata} disponibile</small></summary><div class="an-semestre"><div class="grila-discipline">${d.lucrari.map((l, i) => card(l, i)).join('')}</div></div></details>`;
 };
 const sectiuni = Object.entries(PORTAL.discipline).map(([k, d]) => blocModul(k, d, '')).join('');
 // deschide modulul din adresă (#m2) sau, implicit, modulul și semestrul cu următoarea lucrare
