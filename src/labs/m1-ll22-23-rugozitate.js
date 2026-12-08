@@ -131,7 +131,7 @@ runLab({
         const sels = [0, 1, 2].map(() => W.select(SIMB));
         const q = W.choice(['Ra ≤ 3,2 µm, cu îndepărtare de material', 'Ra = 3,2 mm, orice procedeu', 'Ra ≥ 3,2 µm, fără așchiere']);
         el.append(h('table', { class: 'tabel grid' }, [0, 1, 2].map((i) => h('tr', {}, h('td', {}, `${i + 1}`), h('td', {}, sels[i])))), h('div', { class: 'q' }, 'Ce cere simbolul 2?'), q);
-        return { sels, q };
+        return { sels, q, showSolution() { sels.forEach((s, i) => s.set(i)); q.setValue([0]); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx()); const q = api.q.value()[0]; if (v.some((x) => x < 0) || q == null) return { incomplete: true };

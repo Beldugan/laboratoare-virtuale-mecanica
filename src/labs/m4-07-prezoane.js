@@ -1,6 +1,6 @@
 // M IV · IP · 08.03.2027 — Montarea prezoanelor și controlul asamblării filetate (E5)
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox } from '../core/geo.js';
@@ -72,9 +72,9 @@ runLab({
       render(el, ctx) {
         const d = ctx.data; const b = W.number({ width: 5 });
         el.append(W.note(`Prezon <b>M${d.d}</b>, corp din <b>${MATERIAL[d.mi][0]}</b>.`), h('div', { class: 'q' }, 'b₁ ='), b);
-        return { b };
+        return { b, showSolution() { b.set(d.b1); } };
       },
-      check(ctx, api) { const v = api.b.value(); if (Number.isNaN(v)) return { incomplete: true }; return { ok: Math.abs(v - ctx.data.b1) < 0.01, record: v }; },
+      check(ctx, api) { const v = api.b.value(); if (Number.isNaN(v)) return { incomplete: true }; return { ok: Math.abs(v - ctx.data.b1) <= 0.5 /* b₁ ≈ k·d: se acceptă și rotunjit la mm */, record: v }; },
       solution: (ctx) => `b₁ = ${MATERIAL[ctx.data.mi][1] === 1 ? '' : fmt(MATERIAL[ctx.data.mi][1]) + ' · '}${ctx.data.d} = <b>${fmt(ctx.data.b1)} mm</b>`,
     },
     {
@@ -87,8 +87,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORD.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORD.length, frac: good / ORD.length, msg: `${good} din ${ORD.length}.`, record: v };
+        const so = scorOrdine(v, []);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORD.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
@@ -119,7 +119,7 @@ runLab({
         const q1 = W.choice(['se scoate, se verifică gaura și filetul, se remontează perpendicular', 'se îndreaptă cu ciocanul']);
         const q2 = W.choice(['se scoate, se curăță/se refiletează gaura cu tarodul și se reînșurubează', 'se lasă așa, piulița strânge oricum']);
         el.append(h('div', { class: 'q' }, '1. Prezon înclinat:'), q1, h('div', { class: 'q' }, '2. Prezon care nu intră până la lungimea de înșurubare:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

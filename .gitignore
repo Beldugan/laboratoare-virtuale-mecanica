@@ -2,3 +2,5 @@ node_modules/
 out/
 *.log
 server/nucleu.src.gs
+out-test/
+test/rezultat.json

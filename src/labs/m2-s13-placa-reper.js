@@ -1,6 +1,6 @@
 // M II · S13 · 07.12.2026 — Studiul desenului plăcii-reper. Fișa de trasare (LT, 1 oră)
 import * as THREE from 'three';
-import { runLab, h, W } from '../core/ui.js';
+import { runLab, h, W, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import * as MK from '../models/marking.js';
@@ -167,7 +167,7 @@ runLab({
           return [a, b];
         });
         ctx.stage.view([60, 560, 720], [0, 40, 30]);
-        return { inputs };
+        return { inputs, showSolution() { ctx.data.qs.forEach((q, i) => q.ans.forEach((a, k) => inputs[i][k].set(a))); } };
       },
       check(ctx, api) {
         let ok = 0; const n = ctx.data.qs.length;
@@ -212,7 +212,7 @@ runLab({
         });
         refresh();
         st.view([-20, 230, 180], [-20, ctx.top, 20]);
-        return { why, showSolution() { ctx.edges.forEach((e) => { e.userData.selected = ['jos', 'stanga'].includes(e.userData.key); e.material.opacity = e.userData.selected ? 0.75 : 0; }); refresh(); } };
+        return { why, showSolution() { ctx.edges.forEach((e) => { e.userData.selected = ['jos', 'stanga'].includes(e.userData.key); e.material.opacity = e.userData.selected ? 0.75 : 0; }); refresh(); why.setValue([1]); } };
       },
       check(ctx, api) {
         const sel = ctx.edges.filter((e) => e.userData.selected).map((e) => e.userData.key).sort();
@@ -236,8 +236,8 @@ runLab({
         const v = api.w.value();
         if (v.length < PHASES.length) return { incomplete: true, msg: 'Așază toate cele 8 faze.' };
         const seq = v.map((k) => api.order[k].i);
-        const good = seq.filter((x, k) => x === k).length;
-        return { ok: good === PHASES.length, frac: good / PHASES.length, msg: `${good} din 8 faze sunt la locul lor.`, record: seq };
+        const so = scorOrdine(seq, [[2, 3], [2, 4], [3, 4], [3, 5], [4, 5], [3, 6], [4, 6]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: seq };
       },
       solution: () => '<ol>' + PHASES.map((p) => `<li>${p}</li>`).join('') + '</ol>',
     },
@@ -266,7 +266,7 @@ runLab({
         const rows = ctx.data.tol.map((c) => ({ c, mx: W.number(), mn: W.number() }));
         el.append(h('table', { class: 'grid' }, h('tr', {}, h('th', {}, 'Cota nominală'), h('th', {}, 'Maximă'), h('th', {}, 'Minimă')),
           rows.map((r) => h('tr', {}, h('td', {}, `${r.c} ± 0,2`), h('td', {}, r.mx), h('td', {}, r.mn)))));
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.mx.set(+(r.c + 0.2).toFixed(1)); r.mn.set(+(r.c - 0.2).toFixed(1)); }); } };
       },
       check(ctx, api) {
         let good = 0;

@@ -1,6 +1,6 @@
 // M III · S25 · 24.03.2027 — Ungerea lagărelor cu alunecare. Alegerea lubrifiantului. Ungerea cu gresorul (LT)
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox, sharpLathe } from '../core/geo.js';
@@ -172,8 +172,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORDINE.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORDINE.length, frac: good / ORDINE.length, msg: `${good} din ${ORDINE.length} în poziția corectă.`, record: v };
+        const so = scorOrdine(v, []);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORDINE.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
@@ -197,11 +197,11 @@ runLab({
         const k = W.number({ unit: 'curse', width: 4 });
         el.append(h('div', { class: 'chips' }, couple, press, cnt), h('div', { class: 'q' }, '1. După câte curse a apărut unsoarea proaspătă?'), k, h('div', { class: 'q' }, '2. Când te oprești din pompat?'), stop);
         ctx.stage.view([60, 220, 380], [-60, 80, 120]);
-        return { k, stop, get n() { return n; }, showSolution() { k.set(d.strokes); stop.setValue([1]); } };
+        return { k, stop, get n() { return n; }, showSolution() { coupled = true; ctx.gun.visible = true; n = d.strokes; upd(); k.set(d.strokes); stop.setValue([1]); } };
       },
       check(ctx, api) {
         const k = api.k.value(), s = api.stop.value()[0]; if (Number.isNaN(k) || s == null) return { incomplete: true };
-        const good = (k === ctx.data.strokes) + (s === 1) + (api.n >= ctx.data.strokes && api.n <= ctx.data.strokes + 1);
+        const good = (k === ctx.data.strokes || (k === api.n && api.n === ctx.data.strokes + 1)) + (s === 1) + (api.n >= ctx.data.strokes && api.n <= ctx.data.strokes + 1);
         return { ok: good === 3, frac: good / 3, msg: good === 3 ? 'Lagărul este uns corect.' : (api.n > ctx.data.strokes + 1 ? 'Ai pompat prea mult – unsoarea în exces încălzește lagărul.' : `${good} din 3.`), record: { k, s, n: api.n } };
       },
       solution: (ctx) => `Unsoarea proaspătă apare după <b>${ctx.data.strokes} curse</b>; te oprești atunci.`,

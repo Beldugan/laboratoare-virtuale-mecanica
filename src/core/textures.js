@@ -270,3 +270,18 @@ export function rulerScale({ lengthMm = 300, pxPerMm = 8, heightPx = 96, numbers
   cache.set(k, t);
   return t;
 }
+
+// blat stratificat (HPL) gri deschis, cu granulație fină de pete
+export function laminateTop() {
+  const k = 'laminate';
+  if (cache.has(k)) return cache.get(k);
+  const n = makeNoise(7);
+  const size = 512;
+  const col = fillPixels(size, size, (x, y) => {
+    const a = 0.965 + n(x / 2.2, y / 2.2, 2) * 0.05 + n(x / 40, y / 40, 2) * 0.025;
+    return [clamp(138 * a), clamp(142 * a), clamp(145 * a)];
+  });
+  const res = { map: toTex(seamless(col), { repeat: [4, 2] }) };
+  cache.set(k, res);
+  return res;
+}

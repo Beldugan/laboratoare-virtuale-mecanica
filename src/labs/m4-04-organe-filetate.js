@@ -1,6 +1,6 @@
 // M IV · IP · 25.01.2027 — Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox } from '../core/geo.js';
@@ -150,8 +150,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORD.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORD.length, frac: good / ORD.length, msg: `${good} din ${ORD.length}.`, record: v };
+        const so = scorOrdine(v, []);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORD.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },

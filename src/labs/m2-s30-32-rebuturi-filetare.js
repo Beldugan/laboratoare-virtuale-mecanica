@@ -35,7 +35,7 @@ ${Object.entries(TABEL).map(([d, t]) => `<tr><td>M${d}</td><td>${fmt(t.p)}</td><
     const r = ctx.rng;
     const d = r.pick([16, 20]), p = d === 16 ? 2 : 2.5;
     return [
-      { id: 'burghiu', text: `Ce burghiu (≈ d − p) folosești pentru o gaură filetată M${d} (pas ${fmt(p)})?`, u: 'mm', ans: d - p, tol: 0.001 },
+      { id: 'burghiu', text: `Ce burghiu (≈ d − p) folosești pentru o gaură filetată M${d} (pas ${fmt(p)})?`, u: 'mm', ans: d - p, tol: 0.051 },
       { id: 'd1', text: `Diametrul interior aproximativ al filetului M${d} (d₁ ≈ d − 1,23·p, o zecimală):`, u: 'mm', ans: Math.round((d - 1.23 * p) * 10) / 10, tol: 0.06 },
     ];
   },
@@ -151,12 +151,12 @@ ${Object.entries(TABEL).map(([d, t]) => `<tr><td>M${d}</td><td>${fmt(t.p)}</td><
         const q = W.choice(['tija puțin mai mică decât d, ca materialul refulat să nu rupă filiera', 'tija egală exact cu d', 'tija mai mare decât d']);
         el.append(W.note(`Trebuie filetat <b>M${a}</b> (pas ${fmt(TABEL[a].p)}): un șurub cu filiera și o gaură cu tarodul.`),
           h('div', { class: 'q' }, '1. Diametrul tijei pentru filetarea exterioară:'), tija, h('div', { class: 'q' }, '2. Burghiul pentru gaura care se tarodează (≈ d − p):'), b, h('div', { class: 'q' }, '3. De ce?'), q);
-        return { tija, b, q };
+        return { tija, b, q, showSolution() { tija.set([6, 8, 10, 12].indexOf(a)); b.set(TABEL[a].b); q.setValue([0]); } };
       },
       check(ctx, api) {
         const a = ctx.data.ask; const t = api.tija.valueIdx(), b = api.b.value(), q = api.q.value()[0];
         if (t < 0 || Number.isNaN(b) || q == null) return { incomplete: true };
-        const good = (t === [6, 8, 10, 12].indexOf(a)) + (Math.abs(b - TABEL[a].b) < 0.01) + (q === 0);
+        const good = (t === [6, 8, 10, 12].indexOf(a)) + (Math.abs(b - TABEL[a].b) < 0.01 || Math.abs(b - (a - TABEL[a].p)) < 0.01) + (q === 0);
         return { ok: good === 3, frac: good / 3, msg: `${good} din 3.`, record: [t, b, q] };
       },
       solution: (ctx) => { const t = TABEL[ctx.data.ask]; return `M${ctx.data.ask}: tija <b>${t.tija}</b>, burghiu <b>Ø${fmt(t.b)}</b>`; },

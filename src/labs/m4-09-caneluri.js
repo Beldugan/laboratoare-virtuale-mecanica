@@ -89,7 +89,7 @@ runLab({
         el.append(W.note(`Pe desenul arborelui: <b>${d.n} × ${d.d} × ${d.D}</b>, cu suprafața ${['exterioară D', 'interioară d', 'flancurilor'][d.centr]} rectificată (suprafața de centrare).`),
           h('div', { class: 'q' }, 'Numărul canelurilor, d și D:'), h('div', {}, n, ' ', di, ' ', De), h('div', { class: 'q' }, 'Centrarea:'), c);
         ctx.stage.view([40, 110, 120], [60, 70, 0]);
-        return { n, di, De, c };
+        return { n, di, De, c, showSolution() { n.set(d.n); di.set(d.d); De.set(d.D); c.set(d.centr); } };
       },
       check(ctx, api) {
         const d = ctx.data; const v = [api.n.value(), api.di.value(), api.De.value()], c = api.c.valueIdx(); if (v.some(Number.isNaN) || c < 0) return { incomplete: true };
@@ -106,7 +106,7 @@ runLab({
         const q = W.choice(['alunecă liber, fără blocări, pe toată lungimea', 'trebuie bătut cu ciocanul ca să intre']);
         el.append(h('div', { class: 'q' }, 'Deplasează butucul de-a lungul arborelui:'), sl, h('div', { class: 'q' }, 'Un butuc canelat mobil, corect montat:'), q);
         ctx.stage.view([40, 170, 250], [0, 70, 0]);
-        return { q };
+        return { q, showSolution() { q.setValue([0]); } };
       },
       check(ctx, api) { const v = api.q.value()[0]; if (v == null) return { incomplete: true }; return { ok: v === 0, record: v }; },
       solution: () => 'alunecă liber pe toată lungimea',

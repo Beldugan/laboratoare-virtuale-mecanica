@@ -123,7 +123,7 @@ runLab({
         el.append(h('table', { class: 'grid' }, h('tr', {}, h('th', {}, 'Cota'), h('th', {}, 'Simbolul')),
           items.map((it, i) => h('tr', {}, h('td', {}, `[${it.n}] ${it.txt}`), h('td', {}, sels[i])))));
         ctx.stage.focus(ctx.p1, { dist: 220, dir: [0.2, 0.8, 0.8] });
-        return { items, sels };
+        return { items, sels, showSolution() { sels.forEach((s, i) => s.set(items[i].ans)); } };
       },
       check(ctx, api) {
         const v = api.sels.map((x) => x.valueIdx());
@@ -144,7 +144,7 @@ runLab({
         const q = W.choice(['spre capătul mic al conului', 'spre capătul mare al conului', 'oricum, nu contează']);
         el.append(h('div', { class: 'q' }, 'Simbolul conicității se orientează:'), q);
         ctx.stage.view([60, 160, 260], [50, 10, 80]);
-        return { c1, c2, q };
+        return { c1, c2, q, showSolution() { c1.set(cone.k); c2.set(wedge.k); q.setValue([0]); } };
       },
       check(ctx, api) {
         const v1 = api.c1.value(), v2 = api.c2.value(), q = api.q.value()[0];
@@ -180,7 +180,7 @@ runLab({
         });
         const base = W.choice(['fața frontală din stânga a piesei', 'axa piesei', 'fața din dreapta a treptei din mijloc']);
         el.append(h('div', { class: 'q' }, 'La cotarea în paralel, care este baza de cotare?'), base);
-        return { sels, base };
+        return { sels, base, showSolution() { sels.forEach((s, i) => s.set(ctx.data.meth[i])); base.setValue([0]); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx()), b = api.base.value()[0];
@@ -236,7 +236,7 @@ runLab({
         const sels = E.map(() => W.select(ERRS.map((e) => e.t)));
         el.append(h('table', { class: 'grid' }, h('tr', {}, h('th', {}, 'Nr.'), h('th', {}, 'Regula încălcată')),
           sels.map((sl, i) => h('tr', {}, h('td', {}, h('b', { style: 'color:#c62828' }, String(i + 1))), h('td', {}, sl)))));
-        return { sels, E };
+        return { sels, E, showSolution() { sels.forEach((s, i) => s.set(ctx.data.errs[i])); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx());

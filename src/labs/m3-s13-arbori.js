@@ -164,8 +164,9 @@ runLab({
       },
       check(ctx, api) {
         if (api.k < api.asks.length) return { incomplete: true, msg: `Mai ai ${api.asks.length - api.k} porțiuni de găsit.` };
-        const frac = Math.max(0, 1 - api.errors * 0.1);
-        return { ok: api.errors === 0, frac, msg: api.errors ? `Ai găsit toate porțiunile, cu ${api.errors} atingeri greșite (−10% fiecare).` : 'Toate porțiunile au fost găsite din prima.', record: { errors: api.errors } };
+        // porțiunile mici (teșitura, racordarea, gaura de centrare) se ating greu pe ecran: primele 2 atingeri greșite nu se depunctează, apoi −5% fiecare, cel mult −30%
+        const frac = Math.max(0.7, 1 - Math.max(0, api.errors - 2) * 0.05);
+        return { ok: frac >= 0.999, frac, msg: api.errors ? `Ai găsit toate porțiunile, cu ${api.errors} atingeri greșite (primele 2 nu se depunctează, apoi −5% fiecare).` : 'Toate porțiunile au fost găsite din prima.', record: { errors: api.errors } };
       },
       solution: () => 'Fusurile sunt porțiunile rectificate (lucioase) pe care stau rulmenții 6204; capetele au canale de pană; gulerul este treapta cea mai groasă; racordările sunt la fiecare salt de diametru; teșiturile și găurile de centrare sunt la capete.',
     },
@@ -243,7 +244,7 @@ runLab({
           return { row, inp, micSel };
         });
         el.append(table, W.note('Șublerul: citești milimetrii întregi pe riglă în stânga lui 0 de pe vernier, apoi cauți diviziunea vernierului care se aliniază cu o diviziune a riglei (× 0,05). Micrometrul: milimetrii și jumătățile pe manșon + diviziunea tamburului din dreptul liniei de referință (× 0,01).'));
-        return { inputs, reset };
+        return { inputs, reset, showSolution() { inputs.forEach((it) => { it.inp.set(+readAt(it.row.value, it.row.res).toFixed(2)); if (it.micSel) it.micSel.set(it.row.value < 25 ? 0 : 1); }); } };
       },
       onShow(ctx) { ctx.stage.view([-40, 200, 260], [0, ctx.axisY, 0]); },
       check(ctx, api) {
@@ -286,7 +287,7 @@ runLab({
           h('tr', {}, h('th', {}, 'Piesa'), h('th', {}, 'Clasificare')),
           rows.map((r, i) => h('tr', {}, h('td', {}, h('b', {}, String(i + 1))),
             h('td', {}, h('div', {}, 'Forma axei: ', r.axa), h('div', {}, 'Forma exterioară: ', r.ext), h('div', {}, 'Secțiunea: ', r.sect), h('div', {}, 'Arbore sau osie: ', r.tip), h('div', {}, 'Exemplu de mașină: ', r.ex))))));
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.axa.set(r.c.axa[0]); r.ext.set(r.c.ext[0]); r.sect.set(r.c.sect[0]); r.tip.set(r.c.tip); r.ex.set(r.c.ex[0]); }); } };
       },
       check(ctx, api) {
         let good = 0, n = 0;
@@ -311,7 +312,7 @@ runLab({
         el.append(h('div', { class: 'q' }, '1. Care este deosebirea principală dintre arbore și osie?'), q1,
           h('div', { class: 'q' }, '2. Ce element are arborele standului și îi lipsește unei osii (pentru că osia nu transmite moment)?'), q2,
           h('div', { class: 'q' }, '3. La ce este solicitat arborele standului?'), q3);
-        return { qs: [q1, q2, q3] };
+        return { qs: [q1, q2, q3], showSolution() { [q1, q2, q3].forEach((q) => q.setValue([0])); } };
       },
       check(ctx, api) {
         const v = api.qs.map((q) => q.value()[0]);

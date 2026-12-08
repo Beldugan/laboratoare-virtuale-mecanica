@@ -91,3 +91,10 @@ export function scribeLine() {
   // linie trasată pe stratul de sulfat de cupru: metal lucios zgâriat
   return M.scribe ??= new THREE.MeshPhysicalMaterial({ color: 0xe8ecef, metalness: 1, roughness: 0.18 });
 }
+export function laminate() {
+  return M.laminate ??= new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.62, clearcoat: 0.25, clearcoatRoughness: 0.6, ...T.laminateTop() });
+}
+export function powderCoat(hex = 0xd2d5d6) {
+  const k = `pc${hex}`;
+  return M[k] ??= new THREE.MeshStandardMaterial({ color: hex, metalness: 0.25, roughness: 0.48 });
+}

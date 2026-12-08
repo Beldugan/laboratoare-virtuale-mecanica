@@ -20,7 +20,7 @@ for (const [k, d] of Object.entries(PORTAL.discipline)) {
     if (!ready(l.id) || (only && !only.includes(l.id))) continue;
     const dir = path.join(OUT, CLS, l.id);
     fs.mkdirSync(dir, { recursive: true });
-    await esbuild.build({ entryPoints: [`src/labs/${l.id}.js`], bundle: true, minify: true, format: 'iife', outfile: path.join(dir, 'app.js'), logLevel: 'warning', legalComments: 'none' });
+    await esbuild.build({ entryPoints: [`src/labs/${l.id}.js`], bundle: true, minify: true, format: 'iife', outfile: path.join(dir, 'app.js'), logLevel: 'warning', legalComments: 'none', define: { __LV_TEST__: process.env.LV_TEST ? 'true' : 'false' } });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(d.scurt)} – ${esc(l.t)}</title><link rel="icon" href="../../assets/icon.svg">
@@ -61,7 +61,7 @@ const radacina = `<details class="an-studiu" open><summary><span class="sageata"
 const deschideModul = `<script>(function(){var h=location.hash.slice(1),azi=new Date().toISOString().slice(0,10);function deschide(id){var m=document.getElementById(id);if(!m)return false;m.open=true;var c=[].slice.call(m.querySelectorAll('[data-data]')).filter(function(x){return x.dataset.data>=azi})[0];var s=c?c.closest('.semestru'):m.querySelector('.semestru');if(s)s.open=true;return true}if(!deschide(h)){var c=[].slice.call(document.querySelectorAll('.modsec [data-data]')).filter(function(x){return x.dataset.data>=azi}).sort(function(a,b){return a.dataset.data<b.dataset.data?-1:1})[0];if(c)deschide(c.closest('.modsec').id)}else{document.getElementById(h).scrollIntoView()}window.addEventListener('hashchange',function(){if(deschide(location.hash.slice(1)))document.getElementById(location.hash.slice(1)).scrollIntoView()});document.addEventListener('click',function(e){document.querySelectorAll('.meniu-module[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script>`;
 const cum = `<section class="card" style="margin-top:1.6rem"><h2>Cum se lucrează</h2><ol>
 <li>Deschide lucrarea zilei; în laborator introdu numele, e-mailul din Classroom, clasa și <b>codul de sesiune</b> afișat de profesor – prezența se înregistrează automat.</li>
-<li>Rezolvă pașii din laboratorul 3D: fiecare elev are date proprii, iar fiecare pas se verifică pe loc (3 încercări).</li>
+<li>Rezolvă pașii din laboratorul 3D: fiecare elev are date proprii, iar fiecare pas se verifică pe loc (cel mult 3 încercări, cu punctaj parțial; se păstrează cea mai bună încercare).</li>
 <li>Completează referatul (întrebările individuale și concluziile se scriu de la tastatură) și trimite-l: se creează un document Google pe care îl predai în Classroom cu butonul „Share to Classroom”.</li></ol>
 <p class="nota">Fără cod de sesiune, laboratoarele rulează în mod demonstrativ (pentru pregătire și recapitulare).</p></section>`;
 fs.mkdirSync(path.join(OUT, CLS), { recursive: true });

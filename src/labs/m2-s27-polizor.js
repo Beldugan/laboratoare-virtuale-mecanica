@@ -99,7 +99,8 @@ runLab({
           h('tr', {}, h('td', {}, 'Materialul abraziv'), h('td', {}, abr)), h('tr', {}, h('td', {}, 'Duritatea'), h('td', {}, dur)), h('tr', {}, h('td', {}, 'Liantul'), h('td', {}, lia))),
           h('div', { class: 'q' }, `Granulația ${ctx.data.gr} față de 120 înseamnă:`), gr);
         v.eticheta();
-        return { D, w, b, abr, dur, lia, gr };
+        const d = ctx.data;
+        return { D, w, b, abr, dur, lia, gr, showSolution() { D.set(d.D); w.set(d.w); b.set(d.bore); abr.set(d.abr === 'A' ? 0 : 1); dur.set(['moale', 'medie', 'tare'].indexOf(DUR[d.dur])); lia.set(d.lia === 'V' ? 0 : 1); gr.setValue([0]); } };
       },
       check(ctx, api) {
         const d = ctx.data;
@@ -118,7 +119,8 @@ runLab({
         const n = W.number({ unit: 'rot/min', width: 6 });
         const c = W.choice(['piatra se poate monta pe acest polizor', 'piatra NU se poate monta (turația motorului e prea mare)']);
         el.append(h('div', { class: 'q' }, 'n max = v · 60 000 / (π · D) ='), n, h('div', { class: 'q' }, 'Compară cu turația motorului:'), c);
-        return { n, c };
+        const d = ctx.data;
+        return { n, c, showSolution() { n.set(Math.floor(d.nmax)); c.setValue([d.n <= d.nmax ? 0 : 1]); } };
       },
       check(ctx, api) {
         const d = ctx.data; const n = api.n.value(), c = api.c.value()[0]; if (Number.isNaN(n) || c == null) return { incomplete: true };
@@ -153,7 +155,7 @@ runLab({
         const q1 = W.choice(['sună clar – piatra e bună', 'sună „spart”, înfundat – piatra e bună', 'sunetul nu contează']);
         const q2 = W.choice(['în fața pietrei', 'lateral, în afara planului pietrei']);
         el.append(h('div', { class: 'q' }, '1. La lovirea ușoară cu ciocanul de lemn, o piatră fără fisuri:'), q1, h('div', { class: 'q' }, '2. La proba de mers în gol stai:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([1]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

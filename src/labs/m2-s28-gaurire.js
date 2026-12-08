@@ -121,7 +121,7 @@ runLab({
       render(el) {
         const sels = [0, 1, 2, 3].map(() => W.select(PARTI));
         el.append(h('table', { class: 'tabel grid' }, sels.map((s, i) => h('tr', {}, h('td', {}, `${i + 1}`), h('td', {}, s)))));
-        return { sels };
+        return { sels, showSolution() { sels.forEach((s, i) => s.set(i)); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx()); if (v.some((x) => x < 0)) return { incomplete: true };

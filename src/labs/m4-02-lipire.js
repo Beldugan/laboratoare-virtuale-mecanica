@@ -1,6 +1,6 @@
 // M IV · IP · 14.12 și 21.12.2026 — Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere
 import * as THREE from 'three';
-import { runLab, h, W } from '../core/ui.js';
+import { runLab, h, W, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox } from '../core/geo.js';
@@ -74,8 +74,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORDINE.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORDINE.length, frac: good / ORDINE.length, msg: `${good} din ${ORDINE.length} în poziția corectă.`, record: v };
+        const so = scorOrdine(v, [[0, 2], [1, 2], [2, 3]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORDINE.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
@@ -117,7 +117,7 @@ runLab({
         const q1 = W.choice(['pe suportul lui', 'pe banc, lângă piesă', 'în menghină']);
         const q2 = W.choice(['se spală, pentru că fluxul acid corodează', 'se lasă, protejează lipitura', 'se acoperă cu vopsea']);
         el.append(h('div', { class: 'q' }, '1. Când nu lucrezi, letconul fierbinte se pune:'), q1, h('div', { class: 'q' }, '2. Resturile de „apă tare” după lipire:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

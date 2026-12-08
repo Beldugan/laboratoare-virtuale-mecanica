@@ -133,11 +133,11 @@ runLab({
         const d = ctx.data; const f = W.number({ width: 5 }), F = W.number({ width: 6 });
         el.append(W.note(`Arc de compresiune: k = <b>${d.kc} N/mm</b>, lungimea liberă L₀ = <b>${d.L0c} mm</b>, se montează la L<sub>m</sub> = <b>${d.Lm} mm</b>.`),
           h('div', { class: 'q' }, 'Comprimarea f = L₀ − Lm ='), f, h('div', { class: 'q' }, 'Forța de montaj F = k · f ='), F);
-        return { f, F };
+        return { f, F, showSolution() { f.set(d.L0c - d.Lm); F.set(d.kc * (d.L0c - d.Lm)); } };
       },
       check(ctx, api) {
         const d = ctx.data; const a = api.f.value(), b = api.F.value(); if (Number.isNaN(a) || Number.isNaN(b)) return { incomplete: true };
-        const good = (a === d.L0c - d.Lm) + (Math.abs(b - d.kc * (d.L0c - d.Lm)) < 0.5);
+        const good = (a === d.L0c - d.Lm) + (Math.abs(b - d.kc * (d.L0c - d.Lm)) < 0.5 || Math.abs(b - d.kc * a) < 0.5);
         return { ok: good === 2, frac: good / 2, msg: `${good} din 2.`, record: [a, b] };
       },
       solution: (ctx) => { const d = ctx.data; return `f = ${d.L0c - d.Lm} mm; F = ${d.kc} · ${d.L0c - d.Lm} = <b>${d.kc * (d.L0c - d.Lm)} N</b>`; },
@@ -147,7 +147,7 @@ runLab({
       render(el) {
         const q = W.choice(['cu dispozitivul de comprimare, stând în afara axei arcului', 'ținând arcul comprimat cu mâna', 'cu cleștele']);
         el.append(h('div', { class: 'q' }, 'Un arc de compresiune puternic se montează:'), q);
-        return { q };
+        return { q, showSolution() { q.setValue([0]); } };
       },
       check(ctx, api) { const v = api.q.value()[0]; if (v == null) return { incomplete: true }; return { ok: v === 0, record: v }; },
       solution: () => 'cu dispozitivul de comprimare',

@@ -202,7 +202,7 @@ export async function runLab(lab) {
   INTEG = Object.assign(INTEG0(), Stocare.citeste(LABK + '-integ', {}), { webdriver: !!navigator.webdriver });
   if (STUDENT && STUDENT.token) MOD.eval = true;
 
-  const seed = MOD.eval ? STUDENT.seed : 20261207;
+  const seed = MOD.eval ? STUDENT.seed : (__LV_TEST__ && window.__LV_SEED__) || 20261207;
   const ident = MOD.eval ? STUDENT.email : 'demo';
   const rng = makeRng(`${seed}|${lab.id}`);
   const storeKey = `${LABK}-lucrare-${MOD.prof ? 'prof' : ident}`;
@@ -352,6 +352,7 @@ export async function runLab(lab) {
 
   // ---- pașii ----
   const all = lab.steps;
+  if (__LV_TEST__) { window.__LV_REZ__ = testeazaPasii(lab, ctx); return ctx; }
   let current = 0;
   const totalPoints = all.reduce((s, x) => s + (x.points || 10), 0);
   const score = () => all.reduce((s, x) => s + (S.results[x.id]?.points || 0), 0);
@@ -365,7 +366,7 @@ export async function runLab(lab) {
       const cls = ['tab-pas', i === current ? 'cur' : '', r?.done ? (r.points >= (st.points || 10) * 0.99 ? 'ok' : 'part') : ''].join(' ');
       steps.append(h('button', { class: cls, onclick: () => show(i), title: st.title }, String(i + 1)));
     });
-    steps.append(h('span', { class: 'scor-mic' }, `${Math.round(score() * 10) / 10} / ${totalPoints} p`));
+    steps.append(h('span', { class: 'scor-mic' }, `${String(Math.round(score() * 10) / 10).replace('.', ',')} / ${totalPoints} p`));
     const doneN = all.filter((s) => S.results[s.id]?.done).length;
     $('.bar', progress).style.width = `${(doneN / all.length) * 100}%`;
   }
@@ -391,27 +392,37 @@ export async function runLab(lab) {
     const finish = (pointsEarned, msgHtml, kind) => {
       r.done = true; r.points = pointsEarned; S.results[st.id] = r; persist();
       fb.className = 'fb ' + kind; fb.innerHTML = msgHtml;
-      lock(); drawTabs();
+      lock(); keepBtn.hidden = true; drawTabs();
       api.onDone?.(r);
     };
+    // Baremul: fiecare încercare valorează (fracțiunea corectă) × (1 la prima încercare, 0,85 la a doua, 0,7 la a treia);
+    // se păstrează cea mai bună încercare. Un răspuns identic cu cel anterior nu consumă o încercare.
+    const MULT = [1, 0.85, 0.7];
+    const pz = (x) => String(x).replace('.', ',');
+    const keepBtn = h('button', { type: 'button', hidden: true }, '');
+    keepBtn.addEventListener('click', () => finish(r.best || 0, `Ai păstrat punctajul celei mai bune încercări: ${pz(r.best || 0)} / ${pts} p.${st.solution && !MOD.eval ? `<div class="sol">${st.solution(ctx)}</div>` : ''}`, 'bad'));
     checkBtn.addEventListener('click', () => {
       const res = st.check(ctx, api);
       if (res.incomplete) { fb.className = 'fb warn'; fb.innerHTML = res.msg || 'Completează toate răspunsurile.'; return; }
+      const amprenta = JSON.stringify(res.record ?? null);
+      if (r.tries > 0 && r.ultim === amprenta) { fb.className = 'fb warn'; fb.innerHTML = 'Răspunsul este același ca la încercarea anterioară: modifică ce crezi că e greșit (nu s-a consumat nicio încercare).'; return; }
+      r.ultim = amprenta;
       r.tries += 1;
       S.results[st.id] = r;
-      S.log.push({ pas: st.id, t: new Date().toISOString(), ms: msSinceStart(), ok: !!res.ok, frac: res.frac ?? (res.ok ? 1 : 0) });
-      const frac = res.frac ?? (res.ok ? 1 : 0);
-      if (res.ok || frac >= 0.999) {
-        const mult = r.tries === 1 ? 1 : r.tries === 2 ? 0.7 : 0.4;
-        r.answer = res.record;
-        finish(Math.round(pts * mult * 10) / 10, `✔ Corect${r.tries > 1 ? ` (încercarea ${r.tries})` : ''}. ${res.msg || ''}`, 'good');
+      const frac = Math.max(0, Math.min(1, res.ok ? 1 : (res.frac ?? 0)));
+      S.log.push({ pas: st.id, t: new Date().toISOString(), ms: msSinceStart(), ok: !!res.ok, frac });
+      const val = Math.round(pts * frac * MULT[Math.min(r.tries, 3) - 1] * 10) / 10;
+      r.best = Math.max(r.best || 0, val);
+      r.answer = res.record;
+      if (frac >= 0.999) {
+        finish(r.best, `✔ Corect${r.tries > 1 ? ` (încercarea ${r.tries})` : ''}: ${pz(r.best)} / ${pts} p. ${res.msg || ''}`, 'good');
       } else if (r.tries >= 3) {
-        r.answer = res.record;
-        finish(Math.round(pts * frac * 0.4 * 10) / 10, `✘ Ai folosit cele 3 încercări. ${res.msg || ''}<div class="sol">${st.solution ? st.solution(ctx) : ''}</div>`, 'bad');
+        finish(r.best, `✘ Ai folosit cele 3 încercări; se păstrează cea mai bună: ${pz(r.best)} / ${pts} p. ${res.msg || ''}<div class="sol">${st.solution ? st.solution(ctx) : ''}</div>`, 'bad');
         api.showSolution?.();
       } else {
         fb.className = 'fb bad';
-        fb.innerHTML = `✘ Mai încearcă (încercarea ${r.tries} din 3). ${res.msg || ''}`;
+        fb.innerHTML = `✘ Parțial corect (încercarea ${r.tries} din 3): ${pz(val)} / ${pts} p. ${res.msg || ''}<br>Poți corecta și încerca din nou (următoarea încercare valorează cel mult ${pz(Math.round(pts * MULT[r.tries] * 10) / 10)} p) sau poți păstra punctajul obținut.`;
+        keepBtn.hidden = !(r.best > 0); keepBtn.textContent = `Păstrează ${pz(r.best)} p și treci mai departe`;
         persist();
       }
     });
@@ -422,11 +433,12 @@ export async function runLab(lab) {
       api.showSolution?.();
     });
     const showSol = st.solution && (MOD.prof || !MOD.eval);
-    body.append(fb, h('div', { class: 'rand-butoane' }, checkBtn, nextBtn, showSol ? solBtn : null));
+    if (!r.done && r.tries > 0 && r.best > 0) { keepBtn.hidden = false; keepBtn.textContent = `Păstrează ${String(r.best).replace('.', ',')} p și treci mai departe`; }
+    body.append(fb, h('div', { class: 'rand-butoane' }, checkBtn, keepBtn, nextBtn, showSol ? solBtn : null));
     if (r.done) {
       lock();
       fb.className = 'fb ' + (r.points >= pts * 0.99 ? 'good' : 'bad');
-      fb.innerHTML = `Pas rezolvat: ${r.points} / ${pts} p.` + (st.solution ? `<div class="sol">${st.solution(ctx)}</div>` : '');
+      fb.innerHTML = `Pas rezolvat: ${String(r.points).replace('.', ',')} / ${pts} p.` + (st.solution ? `<div class="sol">${st.solution(ctx)}</div>` : '');
       api.restore?.(r);
     }
     st.onShow?.(ctx, api);
@@ -545,4 +557,42 @@ export async function runLab(lab) {
 
   show(Math.max(0, all.findIndex((s) => !S.results[s.id]?.done)));
   return ctx;
+}
+
+// ---------- test automat (numai în build-ul de test, __LV_TEST__ = true) ----------
+function testeazaPasii(lab, ctx) {
+  const rez = [];
+  for (const st of lab.steps) {
+    const r = { id: st.id, title: st.title, points: st.points || 10 };
+    try {
+      const area = h('div', { class: 'area' }); document.body.append(area);
+      const api = st.render(area, ctx) || {};
+      const gol = st.check(ctx, api);
+      r.gol = gol.incomplete ? 'incomplete' : (gol.ok ? 'OK-GOL' : 'frac=' + (gol.frac ?? 0));
+      if (!api.showSolution) r.fara = true;
+      else { api.showSolution(); const res = st.check(ctx, api); r.ok = !!res.ok; r.frac = res.frac ?? (res.ok ? 1 : 0); r.incomplete = !!res.incomplete; r.msg = String(res.msg || '').replace(/<[^>]+>/g, '').slice(0, 160); }
+      area.remove();
+    } catch (e) { r.err = String(e && e.stack || e).slice(0, 300); }
+    rez.push(r);
+  }
+  try { r0: { const q = lab.intrebari ? lab.intrebari(ctx) : []; rez.push({ id: '__intrebari', q: q.map((x) => ({ id: x.id, ans: x.ans, tol: x.tol })) }); } } catch (e) { rez.push({ id: '__intrebari', err: String(e) }); }
+  return rez;
+}
+
+// Punctajul unei ordonări de operații. Se numără perechile de operații puse în ordinea corectă,
+// așa că o singură operație mutată greșit costă puțin (nu „strică” pozițiile tuturor celorlalte).
+// `libere`: grupuri de operații (indici din ordinea corectă) care se pot face în orice ordine între ele.
+// Rezultatul este scalat astfel încât o ordine la întâmplare să valoreze ≈ 0.
+export function scorOrdine(seq, libere = []) {
+  const liber = (x, y) => libere.some((g) => g.includes(x) && g.includes(y));
+  let bune = 0, tot = 0;
+  for (let a = 0; a < seq.length; a++) for (let b = a + 1; b < seq.length; b++) {
+    const x = seq[a], y = seq[b];
+    if (liber(x, y)) continue;
+    tot++; if (x < y) bune++;
+  }
+  const p = tot ? bune / tot : 1;
+  const ok = bune === tot;
+  const frac = ok ? 1 : Math.max(0, Math.round((2 * p - 1) * 100) / 100);
+  return { ok, frac, msg: ok ? 'Ordinea este corectă.' : `${tot - bune} ${tot - bune === 1 ? 'pereche de operații este inversată' : 'perechi de operații sunt inversate'} (punctaj parțial ${Math.round(frac * 100)}%).` };
 }

@@ -1,6 +1,6 @@
 // M IV · IP · 08.02.2027 — Asigurarea piulițelor împotriva autodesfacerii
 import * as THREE from 'three';
-import { runLab, h, W } from '../core/ui.js';
+import { runLab, h, W, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox } from '../core/geo.js';
@@ -141,8 +141,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORD.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORD.length, frac: good / ORD.length, msg: `${good} din ${ORD.length}.`, record: v };
+        const so = scorOrdine(v, [[1, 2]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORD.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },

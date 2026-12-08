@@ -66,11 +66,12 @@ runLab({
         el.append(W.note(`Se nituiesc prin suprapunere două platbande de <b>${fmt(d.s)} mm</b>, cu cap de închidere semirotund. Diametre standard: 3, 4, 5, 6, 8 mm.`),
           h('div', { class: 'q' }, '1. Diametrul nitului (d ≈ 2·s, rotunjit în sus la valoarea standard):'), dn,
           h('div', { class: 'q' }, '2. Lungimea tijei L = Σs + 1,5·d:'), L);
-        return { dn, L };
+        return { dn, L, showSolution() { dn.set(d.d); L.set(d.L); } };
       },
       check(ctx, api) {
         const a = api.dn.value(), b = api.L.value(); if (Number.isNaN(a) || Number.isNaN(b)) return { incomplete: true };
-        const good = (a === ctx.data.d) + (Math.abs(b - ctx.data.L) < 0.01);
+        // L se acceptă și calculat corect cu diametrul ales de elev (eroarea nu se depunctează de două ori)
+        const good = (a === ctx.data.d) + [ctx.data.d, a].some((dd) => b >= 2 * ctx.data.s + 1.5 * dd - 0.01 && b <= 2 * ctx.data.s + 1.7 * dd + 0.01) /* teoria: Σs + (1,5…1,7)·d */;
         return { ok: good === 2, frac: good / 2, msg: `${good} din 2.`, record: [a, b] };
       },
       solution: (ctx) => `d = <b>${ctx.data.d} mm</b>; L = ${fmt(2 * ctx.data.s)} + 1,5 · ${ctx.data.d} = <b>${fmt(ctx.data.L)} mm</b>`,
@@ -119,7 +120,7 @@ runLab({
         const q1 = W.choice(['mască cu filtru, mănuși și șorț de piele', 'doar ochelari de soare', 'mănuși textile subțiri']);
         const q2 = W.choice(['se găurește capul nitului și se scoate tija', 'se mai lovește peste el până se îndreaptă', 'se sudează peste']);
         el.append(h('div', { class: 'q' }, '1. Echipamentul sudorului:'), q1, h('div', { class: 'q' }, '2. Un nit cu capul fisurat:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

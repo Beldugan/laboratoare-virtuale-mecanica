@@ -205,7 +205,7 @@ runLab({
         const q4 = W.choice(['lagărul secționat', 'lagărul cu corp monobloc']);
         el.append(h('div', { class: 'q' }, '1. Ordinea forțelor de frecare măsurate:'), q1, h('div', { class: 'q' }, '2. De ce se ung lagărele cu alunecare?'), q2,
           h('div', { class: 'q' }, '3. Un material antifricțiune folosit pentru bucșe:'), q3, h('div', { class: 'q' }, '4. Ce lagăr se poate monta pe fusul unui arbore cotit?'), q4);
-        return { qs: [q1, q2, q3, q4] };
+        return { qs: [q1, q2, q3, q4], showSolution() { [0, 0, 1, 0].forEach((a, i) => [q1, q2, q3, q4][i].setValue([a])); } };
       },
       check(ctx, api) {
         const v = api.qs.map((q) => q.value()[0]); if (v.some((x) => x == null)) return { incomplete: true };

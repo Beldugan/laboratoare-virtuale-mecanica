@@ -83,24 +83,51 @@ export class Stage {
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(container);
     this.resize();
+    // vedere fixă pentru capturi de ecran: #cam=x,y,z,tx,ty,tz
+    const cm = /cam=([-\d.,]+)/.exec(location.hash);
+    if (cm) { const v = cm[1].split(',').map(Number); this.camera.position.set(v[0], v[1], v[2]); c.target.set(v[3], v[4], v[5]); c.maxDistance = 9000; c.minPolarAngle = 0; }
     this.clock = new THREE.Clock();
     r.setAnimationLoop(() => this._frame());
   }
 
-  addBench(kind) {
+  // masa de laborator (după modelul din laboratorul școlii): blat stratificat gri deschis cu cant gri,
+  // cadru din țeavă pătrată 40 × 40 vopsită în câmp electrostatic, panou frontal dublu pe latura din spate,
+  // traverse jos pe laturile scurte, picioare cu tălpi reglabile, cârlig lateral. Blatul este la y = 0.
+  addBench() {
     const g = new THREE.Group();
-    const topMat = kind === 'lab' ? MAT.varnishedWood() : MAT.wood();
-    const top = new THREE.Mesh(new RoundedBoxGeometry(1700, 45, 850, 3, 4), topMat);
-    top.position.y = -22.5;
-    top.receiveShadow = true;
+    const L = 1700, B = 850, T = 28, H = 780; // lungime, adâncime, grosimea blatului, înălțimea mesei
+    const frame = MAT.powderCoat(0xbfc2c4), panel = MAT.powderCoat(0x9fa3a6), edge = MAT.plastic(0x767b7f, 0.55);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(L, T, B), [edge, edge, MAT.laminate(), edge, edge, edge]);
+    top.position.y = -T / 2;
     g.add(top);
-    const legMat = MAT.castIronPainted(0x34495e);
-    for (const [x, z] of [[-800, -380], [800, -380], [-800, 380], [800, 380]]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(50, 820, 50), legMat);
-      leg.position.set(x, -455, z);
-      leg.castShadow = true;
-      g.add(leg);
+    const box = (w, h, d, x, y, z, m = frame) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(2, w / 4, h / 4, d / 4)), m); o.position.set(x, y, z); g.add(o); return o; };
+    const t = 40, yTop = -T, yFloor = -H, xl = L / 2 - 70, zl = B / 2 - 45;
+    const legH = yTop - yFloor - 14;
+    for (const x of [-xl, xl]) for (const z of [-zl, zl]) {
+      box(t, legH, t, x, yFloor + 14 + legH / 2, z);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(15, 17, 14, 24), MAT.rubber(0x1a1a1a)); foot.position.set(x, yFloor + 7, z); g.add(foot);
     }
+    // ramele de sub blat: lonjeroane pe lungime și traverse pe laturile scurte
+    for (const z of [-zl, zl]) box(2 * xl - t, 40, 25, 0, yTop - 20, z);
+    for (const x of [-xl, xl]) {
+      box(25, 40, 2 * zl - t, x, yTop - 20, 0);
+      box(25, 30, 2 * zl - t, x, yFloor + 150, 0); // traversa de jos
+    }
+    // panoul dublu (tablă îndoită) pe latura din spate, prins pe fața exterioară a picioarelor
+    const zp = -zl - t / 2 - 2;
+    const panou = (h, yc) => {
+      box(2 * xl + t - 6, h, 3, 0, yc, zp, panel);
+      box(2 * xl + t - 6, 3, 16, 0, yc + h / 2 - 1.5, zp + 8, panel); // marginile îndoite
+      box(2 * xl + t - 6, 3, 16, 0, yc - h / 2 + 1.5, zp + 8, panel);
+    };
+    panou(190, yTop - 18 - 95);
+    panou(210, yTop - 330 - 105);
+    // cârligul pentru geantă / laveta, pe traversa din stânga
+    const hook = new THREE.Mesh(new THREE.TorusGeometry(9, 2.2, 10, 24, Math.PI * 1.3), MAT.steelSatin());
+    hook.rotation.set(0, Math.PI / 2, Math.PI * 0.85); hook.position.set(-xl - 14, yTop - 52, zl - 120); g.add(hook);
+    const hk = box(4, 30, 4, -xl - 14, yTop - 34, zl - 129, MAT.steelSatin());
+    hk.castShadow = true;
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     this.scene.add(g);
     this.bench = g;
     return g;

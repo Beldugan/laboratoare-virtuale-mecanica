@@ -91,7 +91,7 @@ runLab({
         const M = W.number({ unit: 'N·m', width: 5 }), t1 = W.number({ unit: 'N·m', width: 5 }), t2 = W.number({ unit: 'N·m', width: 5 });
         el.append(W.note(`Capacul are ${d.n} șuruburi <b>M${d.d}</b>, clasa 8.8. Momentele sunt în fila Teorie.`),
           h('div', { class: 'q' }, 'Momentul final ='), M, h('div', { class: 'q' }, 'Treapta 1 (30%, rotunjit) ='), t1, h('div', { class: 'q' }, 'Treapta 2 (70%, rotunjit) ='), t2);
-        return { M, t1, t2 };
+        return { M, t1, t2, showSolution() { M.set(d.M); t1.set(Math.round(0.3 * d.M)); t2.set(Math.round(0.7 * d.M)); } };
       },
       check(ctx, api) {
         const d = ctx.data; const v = [api.M.value(), api.t1.value(), api.t2.value()]; if (v.some(Number.isNaN)) return { incomplete: true };
@@ -105,14 +105,16 @@ runLab({
       intro: 'Mișcă glisorul (rotești mânerul) până când muchia roșie a mânerului ajunge exact în dreptul momentului final. Apasă „Privește scala” ca să citești.',
       render(el, ctx) {
         const sl = h('input', { type: 'range', min: 20, max: 100, step: 1, value: 20, style: 'width:100%' });
-        sl.addEventListener('input', () => { ctx.curM = +sl.value; ctx.tw.userData.set(+sl.value); });
+        let atins = false;
+        sl.addEventListener('input', () => { atins = true; ctx.curM = +sl.value; ctx.tw.userData.set(+sl.value); });
         el.append(sl, h('div', { class: 'chips' }, h('button', { type: 'button', onclick: () => ctx.lookScale() }, 'Privește scala')));
         ctx.curM = 20; ctx.lookScale();
-        return { sl, showSolution() { sl.value = ctx.data.M; sl.dispatchEvent(new Event('input')); } };
+        return { sl, get atins() { return atins; }, showSolution() { sl.value = ctx.data.M; sl.dispatchEvent(new Event('input')); } };
       },
       check(ctx, api) {
-        const v = +api.sl.value; const ok = v === ctx.data.M;
-        return { ok, frac: ok ? 1 : Math.abs(v - ctx.data.M) <= 2 ? 0.5 : 0, msg: ok ? 'Cheia este reglată corect.' : `Cheia e reglată la ${v} N·m.`, record: v };
+        if (!api.atins) return { incomplete: true, msg: 'Mișcă glisorul ca să reglezi cheia.' };
+        const v = +api.sl.value; const ok = Math.abs(v - ctx.data.M) <= 1; // o diviziune a scalei
+        return { ok, frac: ok ? 1 : Math.abs(v - ctx.data.M) <= 3 ? 0.5 : 0, msg: ok ? 'Cheia este reglată corect.' : `Cheia e reglată la ${v} N·m.`, record: v };
       },
       solution: (ctx) => `Muchia mânerului în dreptul valorii <b>${ctx.data.M} N·m</b>.`,
     },
@@ -146,7 +148,7 @@ runLab({
         const q1 = W.choice(['te oprești imediat la „clic”', 'mai strângi puțin după „clic”, ca să fii sigur']);
         const q2 = W.choice(['se readuce la valoarea minimă a scalei', 'se lasă reglată la ultima valoare']);
         el.append(h('div', { class: 'q' }, '1. Când cheia face „clic”:'), q1, h('div', { class: 'q' }, '2. După folosire, cheia:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

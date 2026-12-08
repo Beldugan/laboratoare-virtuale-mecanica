@@ -137,7 +137,7 @@ runLab({
         el.append(h('div', { class: 'q' }, '1. Ce tratament se cere?'), q1, h('div', { class: 'q' }, '2. Zona începe la (mm de capăt) și are lungimea:'), h('div', {}, a, ' ', b),
           h('div', { class: 'q' }, '3. Duritatea cerută (HRC): de la … până la …'), h('div', {}, lo, ' ', hi), h('div', { class: 'q' }, '4. Ce arată linia groasă punct-linie de lângă contur?'), q2);
         ctx.stage.view([-330, 160, 340], [-330, 30, 160]);
-        return { q1, a, b, lo, hi, q2 };
+        return { q1, a, b, lo, hi, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); a.set(d.zone.x0); b.set(d.zone.L); lo.set(d.lo); hi.set(d.hi); } };
       },
       check(ctx, api) {
         const d = ctx.data; const v = [api.a.value(), api.b.value(), api.lo.value(), api.hi.value()]; const c = [api.q1.value()[0], api.q2.value()[0]];
@@ -178,7 +178,11 @@ runLab({
       check(ctx, api) {
         const d = ctx.data; const v = api.ins.map((x) => x.value()); const m = api.m.value(); const c = api.c.value()[0];
         if (v.some(Number.isNaN) || Number.isNaN(m) || c == null) return { incomplete: true };
-        const good = v.filter((x, i) => Math.abs(x - d.reads[i]) <= 0.5).length + (Math.abs(m - d.mean) <= 0.1) + (c === (d.conf ? 0 : 1));
+        // media se acceptă și calculată corect din citirile proprii ale elevului (eroarea de citire nu se depunctează de două ori)
+        const mProp = v.reduce((s, x) => s + x, 0) / v.length;
+        const okM = Math.abs(m - d.mean) <= 0.5 || Math.abs(m - mProp) <= 0.15;
+        const confProp = m >= d.lo && m <= d.hi;
+        const good = v.filter((x, i) => Math.abs(x - d.reads[i]) <= 0.5).length + okM + (c === (d.conf ? 0 : 1) || (okM && c === (confProp ? 0 : 1)));
         return { ok: good === 5, frac: good / 5, msg: `${good} din 5.`, record: { v, m, c } };
       },
       solution: (ctx) => { const d = ctx.data; return `${d.reads.join(' · ')} HRC → media <b>${fmt(d.mean, 1)}</b> → <b>${d.conf ? 'conformă' : 'neconformă'}</b>`; },

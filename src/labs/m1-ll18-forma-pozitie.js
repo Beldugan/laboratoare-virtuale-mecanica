@@ -161,7 +161,7 @@ runLab({
         const q1 = W.choice(['fața de sus trebuie să fie plană', `fața de sus trebuie să fie paralelă cu baza A, abatere ≤ ${fmt(d.tol)} mm`, `fața de sus trebuie să fie perpendiculară pe A`]);
         const q2 = W.choice(['fața de jos (A)', 'fața de sus', 'fața laterală']);
         el.append(h('div', { class: 'q' }, '1. Ce cere cadrul?'), q1, h('div', { class: 'q' }, '2. Pe ce față se așază piesa pe placa de control?'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([1]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };
@@ -182,15 +182,20 @@ runLab({
         el.append(h('div', { class: 'chips' }, btns), h('table', { class: 'tabel grid' }, h('tr', {}, d.reads.map((_, i) => h('th', {}, `P${i + 1}`))), h('tr', {}, ins.map((x) => h('td', {}, x)))),
           h('div', { class: 'q' }, 'Abaterea de la paralelism = max − min ='), dv, h('div', { class: 'q' }, `Toleranța din cadru: ${fmt(d.tol)} mm. Concluzia:`), c);
         ctx.placeAt(0); btns[0].classList.add('on');
-        return { ins, dv, c, showSolution() { ins.forEach((x, i) => x.set(d.reads[i])); dv.set(d.dv); } };
+        return { ins, dv, c, showSolution() { ins.forEach((x, i) => x.set(d.reads[i])); dv.set(d.dv); c.setValue([d.conf ? 0 : 1]); } };
       },
       check(ctx, api) {
         const d = ctx.data;
         const v = api.ins.map((x) => x.value()); const dv = api.dv.value(); const c = api.c.value()[0];
         if (v.some(Number.isNaN) || Number.isNaN(dv) || c == null) return { incomplete: true };
-        let good = v.filter((x, i) => Math.abs(x - d.reads[i]) < 0.006).length;
-        if (Math.abs(dv - d.dv) < 0.006) good += 2;
-        if (c === (d.conf ? 0 : 1)) good += 2;
+        // citirile se acceptă și relativ la un zero ales de elev (comparatorul adus la zero într-un punct)
+        const off = v[0] - d.reads[0];
+        const rel = v.every((x, i) => Math.abs(x - d.reads[i] - off) < 0.006);
+        let good = rel ? v.length : v.filter((x, i) => Math.abs(x - d.reads[i]) < 0.006).length;
+        const dvProp = Math.max(...v) - Math.min(...v);
+        const okDv = Math.abs(dv - d.dv) < 0.006 || Math.abs(dv - dvProp) < 0.006;
+        if (okDv) good += 2;
+        if (c === (d.conf ? 0 : 1) || (okDv && c === (dv <= d.tol + 1e-9 ? 0 : 1))) good += 2;
         const n = v.length + 4;
         return { ok: good === n, frac: good / n, msg: `${good} din ${n} puncte.`, record: { v, dv, c } };
       },
@@ -205,7 +210,7 @@ runLab({
         const q = W.choice(opts);
         const q2 = W.choice(['planitatea', 'paralelismul', 'perpendicularitatea']);
         el.append(W.note(d.req.t), h('div', { class: 'q' }, '1. Cadrul corect:'), q, h('div', { class: 'q' }, '2. Care dintre acestea NU are nevoie de bază?'), q2);
-        return { q, q2 };
+        return { q, q2, showSolution() { q.setValue([d.req.ok]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };

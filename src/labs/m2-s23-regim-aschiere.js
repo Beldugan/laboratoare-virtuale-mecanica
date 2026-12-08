@@ -78,7 +78,7 @@ runLab({
         el.append(W.note(`Viteza de așchiere: <b>v = ${d.v} m/min</b> (oțel moale, burghiu HSS).`),
           h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Burghiul'), h('th', {}, 'n calculat')),
             d.drills.map((dd, i) => h('tr', {}, h('td', {}, h('button', { type: 'button', onclick: () => ctx.mount(i) }, `Ø${fmt(dd)}`)), h('td', {}, ins[i])))));
-        return { ins };
+        return { ins, showSolution() { ins.forEach((x, i) => x.set(Math.round(nOf(d.v, d.drills[i])))); } };
       },
       check(ctx, api) {
         const d = ctx.data; const v = api.ins.map((x) => x.value()); if (v.some(Number.isNaN)) return { incomplete: true };
@@ -123,7 +123,8 @@ runLab({
         const g = W.choice(['≤ 3 mm', '10 mm', 'oricât, nu contează']);
         el.append(h('div', { class: 'q' }, '1. Viteza periferică v = π · D · n / 60 000 ='), v, h('div', { class: 'q' }, '2. Turația maximă admisă a pietrei n max = 35 · 60 000 / (π · D) ='), nmax,
           h('div', { class: 'q' }, '3. Concluzia:'), c, h('div', { class: 'q' }, '4. Distanța dintre reazem și piatră trebuie să fie:'), g);
-        return { v, nmax, c, g };
+        const d = ctx.data;
+        return { v, nmax, c, g, showSolution() { v.set(+d.vG.toFixed(1)); nmax.set(Math.floor(35 * 60000 / (Math.PI * d.D))); c.setValue([d.vG <= 35 ? 0 : 1]); g.setValue([0]); } };
       },
       check(ctx, api) {
         const d = ctx.data; const v = api.v.value(), n = api.nmax.value(), c = api.c.value()[0], g = api.g.value()[0];
@@ -142,7 +143,7 @@ runLab({
         el.append(W.note(`Piesa finită: <b>${d.a} × ${d.b}</b> mm. Semifabricatul debitat: <b>${d.a + d.ad} × ${d.b + d.ad}</b> mm. Se pilește pe toate laturile.`),
           h('div', { class: 'q' }, 'Adaosul total pe o dimensiune A ='), A, h('div', { class: 'q' }, 'Adaosul pe o parte A/2 ='), a2);
         ctx.stage.view([-60, 470, 330], [-200, 370, 40]);
-        return { A, a2 };
+        return { A, a2, showSolution() { A.set(d.ad); a2.set(d.ad / 2); } };
       },
       check(ctx, api) {
         const d = ctx.data; const A = api.A.value(), a2 = api.a2.value(); if (Number.isNaN(A) || Number.isNaN(a2)) return { incomplete: true };

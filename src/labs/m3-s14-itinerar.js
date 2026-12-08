@@ -1,6 +1,6 @@
 // M III · S14 · 16.12.2026 — Alegerea materialului și a itinerarului tehnologic pentru arborele standului (LT)
 import * as THREE from 'three';
-import { runLab, h, W } from '../core/ui.js';
+import { runLab, h, W, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as SH from '../models/shafts.js';
 import * as MS from '../models/measuring.js';
@@ -17,7 +17,7 @@ const WHY = [
 ];
 const OPS = [
   { op: 'Debitarea semifabricatului', m: 0 },
-  { op: 'Frezarea capetelor și centruirea', m: 1 },
+  { op: 'Frezarea capetelor și centruirea', m: 1, alt: [2] }, // la școală se face des pe strung
   { op: 'Strunjirea de degroșare între vârfuri', m: 2 },
   { op: 'Tratamentul termic de îmbunătățire (călire + revenire înaltă)', m: 3 },
   { op: 'Strunjirea de finisare: trepte, teșiri, racordări', m: 2 },
@@ -115,7 +115,7 @@ runLab({
           h('div', { class: 'q' }, 'Diametrul maxim al arborelui:'), dmax,
           h('div', { class: 'q' }, 'Atinge în imagine bara pe care o alegi:'), chosen);
         ctx.stage.view([260, 420, 560], [-20, 20, 120]);
-        return { dmax, get pick() { return pick; } };
+        return { dmax, get pick() { return pick; }, showSolution() { dmax.set(sh.v.dGuler); pick = 35; ctx.barD = 35; chosen.textContent = 'bara Ø35'; } };
       },
       check(ctx, api) {
         const { sh } = ctx.data;
@@ -137,7 +137,7 @@ runLab({
           h('div', { class: 'q' }, 'Lungimea de debitare a semifabricatului:'), L);
         ctx.showStage(1);
         ctx.stage.view([0, 300, 420], [0, ctx.axisY - 20, -60]);
-        return { L };
+        return { L, showSolution() { L.set(sh.L + 5); } };
       },
       check(ctx, api) {
         const v = api.L.value();
@@ -155,7 +155,7 @@ runLab({
         const m = W.choice(MATS);
         const w = W.choice(WHY);
         el.append(h('div', { class: 'q' }, 'Materialul:'), m, h('div', { class: 'q' }, 'De ce?'), w);
-        return { m, w };
+        return { m, w, showSolution() { m.setValue([0]); w.setValue([0]); } };
       },
       check(ctx, api) {
         const m = api.m.value()[0], w = api.w.value()[0];
@@ -189,8 +189,8 @@ runLab({
         const v = api.w.value();
         if (v.length < OPS.length) return { incomplete: true, msg: 'Așază toate cele 8 operații.' };
         const seq = v.map((k) => api.order[k].i);
-        const good = seq.filter((x, k) => x === k).length;
-        return { ok: good === OPS.length, frac: good / OPS.length, msg: good === 8 ? '' : `${good} din 8 operații sunt la locul lor. Gândește-te: ce trebuie făcut înainte de tratament și ce după?`, record: seq };
+        const so = scorOrdine(seq, []);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: seq };
       },
       solution: () => '<ol>' + OPS.map((o) => `<li>${o.op}</li>`).join('') + '</ol>Rectificarea se face <b>după</b> tratamentul termic (care deformează piesa); canalul de pană se frezează <b>înaintea</b> rectificării.',
     },
@@ -201,12 +201,12 @@ runLab({
         const sels = OPS.map(() => W.select(MACH));
         el.append(h('table', { class: 'grid' }, h('tr', {}, h('th', {}, 'Nr.'), h('th', {}, 'Operația'), h('th', {}, 'Mașina / SDV')),
           OPS.map((o, i) => h('tr', {}, h('td', {}, String(i + 1)), h('td', {}, o.op), h('td', {}, sels[i])))));
-        return { sels };
+        return { sels, showSolution() { sels.forEach((s, i) => s.set(OPS[i].m)); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx());
         if (v.some((x) => x < 0)) return { incomplete: true };
-        const good = v.filter((x, i) => x === OPS[i].m).length;
+        const good = v.filter((x, i) => x === OPS[i].m || (OPS[i].alt || []).includes(x)).length;
         return { ok: good === OPS.length, frac: good / OPS.length, msg: `${good} din 8 corecte.`, record: v };
       },
       solution: () => OPS.map((o, i) => `${i + 1}. ${o.op} – <b>${MACH[o.m]}</b>`).join('<br>'),

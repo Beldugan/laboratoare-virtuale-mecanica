@@ -1,6 +1,6 @@
 // M IV · IP · 24.05 și 07.06.2027 — Panoul de asamblări: recapitulare, schema de asamblare, demontare și remontare (E7)
 import * as THREE from 'three';
-import { runLab, h, W } from '../core/ui.js';
+import { runLab, h, W, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox } from '../core/geo.js';
@@ -106,8 +106,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < SCHEMA.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === SCHEMA.length, frac: good / SCHEMA.length, msg: `${good} din ${SCHEMA.length}.`, record: v };
+        const so = scorOrdine(v, [[0, 1], [0, 2], [0, 3], [0, 4]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => SCHEMA.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },

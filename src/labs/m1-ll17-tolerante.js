@@ -155,7 +155,7 @@ ${RANGES.map(([a, b], i) => `<tr><td>${a}…${b}</td><td>${IT[6][i]}</td><td>${I
         el.append(h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Cota'), h('th', {}, 'Dmax'), h('th', {}, 'Dmin'), h('th', {}, 'T')),
           h('tr', {}, h('td', {}, `${d.N1} +${fmt(d.up)}/${d.lo === 0 ? '0' : fmt(d.lo)}`), h('td', {}, ins[0]), h('td', {}, ins[1]), h('td', {}, ins[2])),
           h('tr', {}, h('td', {}, `Ø${d.N2} ±${fmt(d.pm)}`), h('td', {}, ins[3]), h('td', {}, ins[4]), h('td', {}, ins[5]))));
-        return { ins };
+        return { ins, showSolution() { const w = [d.N1 + d.up, d.N1 + d.lo, d.up - d.lo, d.N2 + d.pm, d.N2 - d.pm, 2 * d.pm]; ins.forEach((x, i) => x.set(+w[i].toFixed(3))); } };
       },
       check(ctx, api) {
         const v = api.ins.map((i) => i.value()); if (v.some(Number.isNaN)) return { incomplete: true };
@@ -176,13 +176,14 @@ ${RANGES.map(([a, b], i) => `<tr><td>${a}…${b}</td><td>${IT[6][i]}</td><td>${I
           h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'sup.'), h('th', {}, 'inf.')),
             h('tr', {}, h('td', {}, `alezaj H${d.hit}`), h('td', {}, 'ES ', ins[0]), h('td', {}, 'EI ', ins[1])),
             h('tr', {}, h('td', {}, `arbore ${d.shaft}`), h('td', {}, 'es ', ins[2]), h('td', {}, 'ei ', ins[3]))));
-        return { ins };
+        return { ins, showSolution() { [d.hole.ES, d.hole.EI, d.sd.es, d.sd.ei].forEach((x, i) => ins[i].set(+(x / 1000).toFixed(3))); } };
       },
       check(ctx, api) {
         const v = api.ins.map((i) => i.value()); if (v.some(Number.isNaN)) return { incomplete: true };
         const d = ctx.data;
         const want = [d.hole.ES, d.hole.EI, d.sd.es, d.sd.ei].map((x) => x / 1000);
-        const good = v.filter((x, i) => Math.abs(x - want[i]) < 0.0006).length;
+        // se acceptă și valoarea scrisă direct în µm, ca în tabel (de ex. −20 în loc de −0,020)
+        const good = v.filter((x, i) => Math.abs(x - want[i]) < 0.0006 || Math.abs(x / 1000 - want[i]) < 0.0006).length;
         return { ok: good === 4, frac: good / 4, msg: `${good} din 4.`, record: v };
       },
       solution: (ctx) => { const d = ctx.data; return `ES = ${um(d.hole.ES)}, EI = 0; es = ${um(d.sd.es)}, ei = ${um(d.sd.ei)} mm`; },
@@ -190,17 +191,19 @@ ${RANGES.map(([a, b], i) => `<tr><td>${a}…${b}</td><td>${IT[6][i]}</td><td>${I
     {
       id: 'ajustaj', title: 'Tipul ajustajului: joc sau strângere', points: 20,
       intro: 'Jmax = ES − ei; Jmin = EI − es. O valoare negativă înseamnă strângere.',
-      render(el) {
+      render(el, ctx) {
         const jmax = W.number({ width: 6 }), jmin = W.number({ width: 6 });
         const tip = W.choice(TIP);
         el.append(h('div', { class: 'q' }, 'Jmax ='), jmax, h('div', { class: 'q' }, 'Jmin ='), jmin, h('div', { class: 'q' }, 'Ajustajul este:'), tip);
-        return { jmax, jmin, tip };
+        const d = ctx.data;
+        return { jmax, jmin, tip, showSolution() { jmax.set(+(d.Jmax / 1000).toFixed(3)); jmin.set(+(d.Jmin / 1000).toFixed(3)); tip.setValue([d.tip]); } };
       },
       check(ctx, api) {
         const v = [api.jmax.value(), api.jmin.value(), api.tip.value()[0]];
         if (Number.isNaN(v[0]) || Number.isNaN(v[1]) || v[2] == null) return { incomplete: true };
         const d = ctx.data;
-        const good = [Math.abs(v[0] - d.Jmax / 1000) < 0.0006, Math.abs(v[1] - d.Jmin / 1000) < 0.0006, v[2] === d.tip].filter(Boolean).length;
+        const mm = (x, w) => Math.abs(x - w / 1000) < 0.0006 || Math.abs(x - w) < 0.6; // mm sau µm
+        const good = [mm(v[0], d.Jmax), mm(v[1], d.Jmin), v[2] === d.tip].filter(Boolean).length;
         return { ok: good === 3, frac: good / 3, msg: `${good} din 3.`, record: v };
       },
       solution: (ctx) => { const d = ctx.data; return `Jmax = ${um(d.Jmax)} mm, Jmin = ${um(d.Jmin)} mm → ajustaj <b>${TIP[d.tip]}</b>`; },
@@ -217,7 +220,7 @@ ${RANGES.map(([a, b], i) => `<tr><td>${a}…${b}</td><td>${IT[6][i]}</td><td>${I
           h('div', { class: 'q' }, 'dmax ='), lmax, h('div', { class: 'q' }, 'dmin ='), lmin,
           h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Bolț'), h('th', {}, ''), h('th', {}, 'Citit'), h('th', {}, 'Decizie')),
             rows.map((r) => h('tr', {}, h('td', {}, `${r.i + 1}`), h('td', {}, h('button', { type: 'button', onclick: () => ctx.measure(r.i) }, 'Măsoară')), h('td', {}, r.inp), h('td', {}, r.dec)))));
-        return { lmax, lmin, rows, showSolution() { rows.forEach((r) => { r.inp.set(r.p.v); r.dec.set(r.p.kind); }); } };
+        return { lmax, lmin, rows, showSolution() { lmax.set(+d.lim.max.toFixed(3)); lmin.set(+d.lim.min.toFixed(3)); rows.forEach((r) => { r.inp.set(r.p.v); r.dec.set(r.p.kind); }); } };
       },
       check(ctx, api) {
         const d = ctx.data;

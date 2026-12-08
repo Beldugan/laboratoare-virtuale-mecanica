@@ -72,7 +72,7 @@ runLab({
         ctx.stage.label(p.cage[1], '4', { offset: [-21, 2, 0], cls: 'acc' });
         const sels = [0, 1, 2, 3].map(() => W.select(PARTS));
         el.append(sl, h('table', { class: 'tabel grid' }, sels.map((s, i) => h('tr', {}, h('td', {}, `${i + 1}`), h('td', {}, s)))));
-        return { sels };
+        return { sels, showSolution() { sels.forEach((s, i) => s.set(i)); } };
       },
       check(ctx, api) {
         const v = api.sels.map((s) => s.valueIdx()); if (v.some((x) => x < 0)) return { incomplete: true };
@@ -116,7 +116,7 @@ runLab({
           h('div', { class: 'q' }, 'D măsurat ='), D);
         const B = W.number({ width: 5 });
         el.append(h('div', { class: 'q' }, `Din catalog (fila Teorie), lățimea B a rulmentului ${d.meas} este:`), B);
-        return { D, B, b, reset: () => caliperHome(C) };
+        return { D, B, b, reset: () => caliperHome(C), showSolution() { D.set(b.D); B.set(b.B); } };
       },
       check(ctx, api) {
         const D = api.D.value(), B = api.B.value(); if (Number.isNaN(D) || Number.isNaN(B)) return { incomplete: true };
@@ -131,7 +131,7 @@ runLab({
         const rows = ctx.data.extra.map((s) => ({ s, d: W.number({ width: 4 }) }));
         const q = W.choice(['frecare mică la pornire', 'funcționare silențioasă la orice turație', 'rezistă bine la șocuri mari']);
         el.append(h('table', { class: 'tabel grid' }, rows.map((r) => h('tr', {}, h('td', {}, r.s), h('td', {}, 'd = ', r.d)))), h('div', { class: 'q' }, 'Principalul avantaj al rulmenților față de lagărele cu alunecare:'), q);
-        return { rows, q };
+        return { rows, q, showSolution() { rows.forEach((r) => r.d.set(dFromCode(r.s))); q.setValue([0]); } };
       },
       check(ctx, api) {
         const v = api.rows.map((r) => r.d.value()); const q = api.q.value()[0]; if (v.some(Number.isNaN) || q == null) return { incomplete: true };

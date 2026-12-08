@@ -1,6 +1,6 @@
 // M III · S15 + S16 (recuperare) · 13.01.2027 — Verificarea bătăii radiale. Recunoașterea cuplajelor (LT)
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as SH from '../models/shafts.js';
 import { vBlock } from '../models/fixtures.js';
@@ -111,8 +111,8 @@ runLab({
         const v = api.w.value();
         if (v.length < ORD.length) return { incomplete: true };
         const seq = v.map((k) => api.order[k].i);
-        const good = seq.filter((x, k) => x === k).length;
-        return { ok: good === ORD.length, frac: good / ORD.length, msg: `${good} din ${ORD.length} la locul lor.`, record: seq };
+        const so = scorOrdine(seq, [[0, 1]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: seq };
       },
       solution: () => '<ol>' + ORD.map((o) => `<li>${o}</li>`).join('') + '</ol>',
     },
@@ -137,7 +137,7 @@ runLab({
           h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Secțiunea'), h('th', {}, 'Max (mm)'), h('th', {}, 'Min (mm)')),
             rows.map((r) => h('tr', {}, h('td', {}, r.s), h('td', {}, r.mx), h('td', {}, r.mn)))));
         ctx.placeIndicator(0); btns[0].classList.add('on'); upd();
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.mx.set(+(ctx.data.base[r.k] + ctx.data.runs[r.k]).toFixed(2)); r.mn.set(+ctx.data.base[r.k].toFixed(2)); }); } };
       },
       check(ctx, api) {
         let good = 0;
@@ -146,8 +146,10 @@ runLab({
           const a = r.mx.value(), b = r.mn.value();
           if (Number.isNaN(a) || Number.isNaN(b)) return { incomplete: true };
           const mx = ctx.data.base[r.k] + ctx.data.runs[r.k], mn = ctx.data.base[r.k];
-          if (Math.abs(a - mx) <= 0.0101) good++;
-          if (Math.abs(b - mn) <= 0.0101) good++;
+          // se acceptă și citirile față de zeroul fixat de elev (cadranul adus la zero, ca în pașii de pregătire): contează diferența max − min
+          if (Math.abs(a - mx) <= 0.0101 && Math.abs(b - mn) <= 0.0101) good += 2;
+          else if (Math.abs((a - b) - (mx - mn)) <= 0.0101 && Math.abs(b) < mn - 0.05) good += 2;
+          else { if (Math.abs(a - mx) <= 0.0101) good++; if (Math.abs(b - mn) <= 0.0101) good++; }
           rec.push([a, b]);
         }
         ctx.measured = rec;
@@ -163,14 +165,18 @@ runLab({
         el.append(h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Secțiunea'), h('th', {}, 'Bătaia (mm)'), h('th', {}, 'Admis')), SECT.map((s, k) => h('tr', {}, h('td', {}, s), h('td', {}, ins[k]), h('td', {}, '0,03')))));
         const d = W.choice(['Arborele se poate monta', 'Arborele NU se poate monta: se îndreaptă sau se înlocuiește']);
         el.append(h('div', { class: 'q' }, 'Decizia:'), d);
-        return { ins, d };
+        return { ins, d, showSolution() { ins.forEach((x, k) => x.set(+ctx.data.runs[k].toFixed(2))); d.setValue([ctx.data.runs.every((r) => r <= 0.03 + 1e-9) ? 0 : 1]); } };
       },
       check(ctx, api) {
         const v = api.ins.map((i) => i.value()); const d = api.d.value()[0];
         if (v.some(Number.isNaN) || d == null) return { incomplete: true };
-        let good = v.filter((x, k) => Math.abs(x - ctx.data.runs[k]) < 0.0051).length;
+        // bătaia se acceptă și calculată corect din citirile proprii ale elevului (pasul anterior)
+        const m = ctx.measured || ctx.results.masurare?.answer || [];
+        const okB = v.map((x, k) => Math.abs(x - ctx.data.runs[k]) < 0.0051 || (m[k] && Math.abs(x - (m[k][0] - m[k][1])) < 0.0051));
+        let good = okB.filter(Boolean).length;
         const ok = ctx.data.runs.every((r) => r <= 0.03 + 1e-9) ? 0 : 1;
-        if (d === ok) good++;
+        const okProp = v.every((x) => x <= 0.03 + 1e-9) ? 0 : 1;
+        if (d === ok || (okB.every(Boolean) && d === okProp)) good++;
         return { ok: good === 4, frac: good / 4, msg: `${good} din 4 corecte.`, record: { v, d } };
       },
       solution: (ctx) => SECT.map((s, k) => `${s}: <b>${fmt(ctx.data.runs[k])} mm</b>`).join(' · ') + `<br>Decizia: <b>${ctx.data.runs.every((r) => r <= 0.03 + 1e-9) ? 'se poate monta' : 'NU se poate monta'}</b>.`,
@@ -190,7 +196,7 @@ runLab({
           rows.map((r, i) => h('tr', {}, h('td', {}, h('b', {}, String(i + 1))), h('td', {}, h('div', {}, 'Grupa: ', r.gr), h('div', {}, 'Compensează abateri de poziție? ', r.comp), h('div', {}, 'Amortizează șocuri? ', r.am), h('div', {}, 'Exemplu: ', r.ex))))));
         const q = W.choice(['cuplaj cu flanșe', 'cuplaj elastic cu bolțuri', 'cuplaj cardanic', 'ambreiaj cu fricțiune']);
         el.append(h('div', { class: 'q' }, 'Ce cuplaj leagă motorul de arborele standului de transmisie?'), q);
-        return { rows, q };
+        return { rows, q, showSolution() { rows.forEach((r) => { r.gr.set(r.c.grupa); r.comp.set(r.c.comp); r.am.set(r.c.amort); r.ex.set(r.c.ex[0]); }); q.setValue([1]); } };
       },
       check(ctx, api) {
         let good = 0, n = 0;

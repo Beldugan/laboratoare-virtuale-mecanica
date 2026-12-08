@@ -55,9 +55,13 @@ dinamometrului, durimetrului și riglelor sunt trasate la scară, deci citirea d
 
 1. Deschide linkul laboratorului, scrie **numele, e-mailul de Classroom, clasa** și **codul de sesiune** afișat de profesor (codul se schimbă la 2 ore). Fără cod se poate lucra în **mod demonstrativ** (nu se trimite nimic).
 2. Prezența se înregistrează automat în foaia Google a modulului; fiecare elev primește **alte date** (seed individual).
-3. Fiecare pas se verifică pe loc: 3 încercări (100% / 70% / 40%).
+3. Fiecare pas se verifică pe loc: cel mult 3 încercări; fiecare încercare valorează fracțiunea corectă × 100% / 85% / 70% și se păstrează cea mai bună. Răspunsurile parțial corecte primesc punctaj parțial, iar elevul poate păstra punctajul obținut. Un răspuns identic cu cel anterior nu consumă o încercare.
 4. **Referatul**: tabelele și rezultatele se completează automat; răspunsurile la întrebări și concluziile se **tastează** (lipirea textului e blocată, ritmul tastării e analizat).
 5. „Trimite referatul” creează un Google Doc în Drive-ul profesorului; elevul îl atașează în Classroom („Share to Classroom”).
+
+## Verificarea automată a baremului
+
+`LV_TEST=1 node build.mjs out-test`, apoi servește `out-test` pe portul 8765 și rulează `python3 test/verifica_barem.py 1,7,42` (seed-uri de elev). Pentru fiecare pas al fiecărui laborator se completează rezolvarea oficială și se confirmă că verificarea acordă punctajul maxim (singura excepție: pasul de identificare prin atingere în 3D de la M III S13).
 
 ## Varianta profesorului
 

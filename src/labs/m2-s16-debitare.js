@@ -6,11 +6,11 @@ import * as SW from '../models/saw.js';
 import { benchVise } from '../models/fixtures.js';
 
 const STOCK = [
-  { k: 'pl30', name: 'platbandă 30 × 5 (S235JR)', make: () => SW.flatBar(30, 5, 260), contact: 30, ok: [1.4], why: 'oțel obișnuit; profilul se taie pe latura cea mai lată (30 mm)' },
+  { k: 'pl30', name: 'platbandă 30 × 5 (S235JR)', make: () => SW.flatBar(30, 5, 260), contact: 30, ok: [1.4, 1.8], why: 'oțel obișnuit; profilul se taie pe latura cea mai lată (30 mm)' },
   { k: 'b8', name: 'bară Ø8 (S235JR)', make: () => SW.roundStock(8, 260), contact: 8, ok: [1.4], why: 'oțel obișnuit; 3 × 1,4 = 4,2 mm < 8 mm' },
   { k: 't20', name: 'țeavă Ø20 × 1,5', make: () => SW.tube(20, 1.5, 260), contact: 1.5, ok: [1.0, 0.8], why: 'perete subțire: pas mic (1,0; se acceptă și 0,8); țeava se rotește după ce tăietura a trecut de perete' },
-  { k: 'c30', name: 'cornier 30 × 30 × 3', make: () => SW.angleBar(30, 3, 260), contact: 3, ok: [1.0], why: 'profil cu pereți subțiri: 3 × 1,0 = 3 mm' },
-  { k: 'pl40', name: 'platbandă 40 × 6 (S235JR)', make: () => SW.flatBar(40, 6, 260), contact: 40, ok: [1.4], why: 'oțel obișnuit, tăiat pe latura lată' },
+  { k: 'c30', name: 'cornier 30 × 30 × 3', make: () => SW.angleBar(30, 3, 260), contact: 3, ok: [1.0, 0.8], why: 'profil cu pereți subțiri: 3 × 1,0 = 3 mm (se acceptă și 0,8)' },
+  { k: 'pl40', name: 'platbandă 40 × 6 (S235JR)', make: () => SW.flatBar(40, 6, 260), contact: 40, ok: [1.4, 1.8], why: 'oțel obișnuit, tăiat pe latura lată' },
 ];
 const PITCH_LBL = SW.PITCHES.map((p) => `pas ${String(p.p).replace('.', ',')} mm (${p.tpi} dinți/țol)`);
 const GRIP = ['menghină, fălci obișnuite', 'menghină cu prisme sau fălci moi', 'mandrina mașinii de găurit', 'clește universal'];
@@ -102,7 +102,7 @@ runLab({
           h('div', { class: 'q' }, 'De ce sunt dinții ceaprazuiți (îndoiți alternativ)?'), q4);
         const x = saw.position.x, z = saw.position.z;
         ctx.stage.view([x + 150, 60, z + 40], [x + 140, 6, z - 14]);
-        return { get flipped() { return flipped; }, qs: [q1, q2, q3, q4], showSolution() { setDir(false); } };
+        return { get flipped() { return flipped; }, qs: [q1, q2, q3, q4], showSolution() { setDir(false); q1.setValue([0]); q2.setValue([0]); q3.setValue([1]); q4.setValue([0]); } };
       },
       check(ctx, api) {
         const v = api.qs.map((q) => q.value()[0]);
@@ -152,7 +152,7 @@ runLab({
           rows.map((r) => h('tr', {}, h('td', {}, r.s.name), h('td', {}, r.t), h('td', {}, r.p)))));
         draw(5, 1.8, 'exemplu: platbandă tăiată pe latura îngustă');
         ctx.stage.view([-120, 260, 420], [-120, 20, 200]);
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.t.set(r.s.contact); r.p.set(SW.PITCHES.findIndex((x) => x.p === r.s.ok[0])); }); } };
       },
       check(ctx, api) {
         let good = 0;
@@ -178,7 +178,7 @@ runLab({
         const rows = parts.map((p) => ({ p, L: W.number({ width: 5 }), pitch: W.select(PITCH_LBL), grip: W.select(GRIP) }));
         el.append(h('table', { class: 'grid' }, h('tr', {}, h('th', {}, 'Piesa'), h('th', {}, 'Semifabricat'), h('th', {}, 'Lungimea de debitat'), h('th', {}, 'Pânza / prinderea')),
           rows.map((r) => h('tr', {}, h('td', {}, r.p.n), h('td', {}, r.p.semi), h('td', {}, r.L), h('td', {}, r.pitch, h('br'), r.grip)))));
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.L.set(r.p.L); r.pitch.set(SW.PITCHES.findIndex((x) => x.p === r.p.pitch[0])); r.grip.set(r.p.grip[0]); }); } };
       },
       onShow(ctx) {
         ctx.vise.userData.setOpening(8.2);
@@ -208,7 +208,7 @@ runLab({
           return { e, ld, n, rest };
         });
         el.append(W.note('Indiciu: fiecare piesă consumă Ld + t (lungimea ei plus tăietura). n = partea întreagă a lui B / (Ld + t); restul = B − n × (Ld + t).'));
-        return { items };
+        return { items, showSolution() { items.forEach((it) => { const { L, a, B, t } = it.e; const Ld = L + 2 * a, n = Math.floor(B / (Ld + t)); it.ld.set(Ld); it.n.set(n); it.rest.set(+(B - n * (Ld + t)).toFixed(2)); }); } };
       },
       check(ctx, api) {
         let good = 0;

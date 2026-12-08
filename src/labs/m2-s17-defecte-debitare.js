@@ -138,7 +138,7 @@ runLab({
             const o = ctx.objs[r.i];
             caliperOnLength(ctx.stage, ctx.C, { x0: o.position.x, L: r.p.L, yMid: r.p.d ? r.p.d / 2 : r.p.t / 2, zBack: o.position.z });
           } }, 'Măsoară')), h('td', {}, r.inp)))));
-        return { rows, reset: () => caliperHome(ctx.C) };
+        return { rows, reset: () => caliperHome(ctx.C), showSolution() { rows.forEach((r) => r.inp.set(r.p.L)); } };
       },
       check(ctx, api) {
         let good = 0;
@@ -184,7 +184,7 @@ runLab({
         const rows = ctx.data.pcs.map((p, i) => ({ p, c: W.select(CAUZA), d: W.select(DECIZIE), i }));
         el.append(h('table', { class: 'tabel grid' }, h('tr', {}, h('th', {}, 'Piesa'), h('th', {}, 'Cauza'), h('th', {}, 'Decizia')),
           rows.map((r) => h('tr', {}, h('td', {}, `${r.i + 1}. ${r.p.k}`), h('td', {}, r.c), h('td', {}, r.d)))));
-        return { rows };
+        return { rows, showSolution() { rows.forEach((r) => { r.c.set(CAUZA_OK[r.p.def]); r.d.set(DEC_OK[r.p.def]); }); } };
       },
       check(ctx, api) {
         let good = 0;
@@ -208,7 +208,7 @@ runLab({
         const q4 = W.choice(['pe capul dălții', 'pe tăișul dălții']);
         el.append(h('div', { class: 'q' }, '1. Unghiul de ascuțire al dălții pentru oțel:'), q1, h('div', { class: 'q' }, '2. De ce capul dălții nu se călește?'), q2,
           h('div', { class: 'q' }, '3. Ce ciocan folosești la dăltuire?'), q3, h('div', { class: 'q' }, '4. Unde privești în timpul lovirii?'), q4);
-        return { qs: [q1, q2, q3, q4] };
+        return { qs: [q1, q2, q3, q4], showSolution() { [1, 0, 1, 1].forEach((a, i) => [q1, q2, q3, q4][i].setValue([a])); } };
       },
       check(ctx, api) {
         const v = api.qs.map((q) => q.value()[0]);

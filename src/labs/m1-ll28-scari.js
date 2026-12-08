@@ -122,7 +122,7 @@ runLab({
         const i1 = W.number({ width: 5 }), i2 = W.number({ width: 5 });
         el.append(h('div', { class: 'q' }, `1. O latură reală de ${a[0]} mm se desenează la scara ${a[1]}. Lungimea pe desen:`), i1,
           h('div', { class: 'q' }, `2. Pe un desen la scara ${b[1]}, o latură măsoară ${fmt(b[0] * sval(b[1]))} mm. Dimensiunea reală:`), i2);
-        return { i1, i2 };
+        return { i1, i2, showSolution() { i1.set(+(a[0] * sval(a[1])).toFixed(2)); i2.set(b[0]); } };
       },
       check(ctx, api) {
         const [a, b] = ctx.data.conv; const v1 = api.i1.value(), v2 = api.i2.value(); if (Number.isNaN(v1) || Number.isNaN(v2)) return { incomplete: true };
@@ -139,7 +139,8 @@ runLab({
         el.append(h('div', { class: 'chips' }, h('button', { type: 'button', onclick: () => ctx.measure() }, 'Așază rigla'), h('button', { type: 'button', onclick: () => ctx.stage.view([60, 120, 230], [60, 18, 120]) }, 'Privește indicatorul')),
           h('div', { class: 'q' }, 'Scara din indicator:'), sc, h('div', { class: 'q' }, 'Lungimea desenată ='), ld, h('div', { class: 'q' }, 'Lungimea reală ='), lr);
         ctx.stage.view([0, 560, 420], [0, 0, 60]);
-        return { ld, lr, sc };
+        const d = ctx.data;
+        return { ld, lr, sc, showSolution() { sc.set(['1:1', '1:2', '1:5', '2:1'].indexOf(d.scale)); ld.set(+(d.L * sval(d.scale)).toFixed(2)); lr.set(d.L); } };
       },
       check(ctx, api) {
         const d = ctx.data; const S = sval(d.scale);
@@ -157,13 +158,16 @@ runLab({
         const x = W.number({ width: 5 });
         el.append(W.note(`O piesă trebuie reprezentată în vederea din față (lungime ${L} mm) și vederea laterală (lățime ${B} mm), pe același rând, pe A4 vertical (lățime utilă 180 mm). Între proiecții și margini trebuie să rămână cel puțin 20 mm pentru cote.`),
           h('div', { class: 'q' }, '1. Cea mai mare scară standardizată potrivită:'), sc, h('div', { class: 'q' }, '2. La această scară, distanța x = (180 − suma) / 3 ='), x);
-        return { sc, x };
+        const best = ctx.data.best;
+        return { sc, x, showSolution() { sc.set(['5:1', '2:1', '1:1', '1:2', '1:5', '1:10'].indexOf(best)); x.set(+((180 - (L + B) * sval(best)) / 3).toFixed(1)); } };
       },
       check(ctx, api) {
         const { L, B } = ctx.data.lay; const best = ctx.data.best;
         const s = api.sc.valueIdx(), x = api.x.value(); if (s < 0 || Number.isNaN(x)) return { incomplete: true };
         const want = (180 - (L + B) * sval(best)) / 3;
-        const good = (['5:1', '2:1', '1:1', '1:2', '1:5', '1:10'][s] === best) + (Math.abs(x - want) <= 0.2);
+        // x se acceptă și calculat corect pentru scara aleasă de elev (eroarea nu se depunctează de două ori)
+        const wantAles = (180 - (L + B) * sval(['5:1', '2:1', '1:1', '1:2', '1:5', '1:10'][s])) / 3;
+        const good = (['5:1', '2:1', '1:1', '1:2', '1:5', '1:10'][s] === best) + (Math.abs(x - want) <= 0.2 || Math.abs(x - wantAles) <= 0.2);
         return { ok: good === 2, frac: good / 2, msg: `${good} din 2.`, record: [s, x] };
       },
       solution: (ctx) => { const { L, B } = ctx.data.lay; const b = ctx.data.best; return `Scara <b>${b}</b>; x = (180 − ${fmt((L + B) * sval(b))}) / 3 ≈ <b>${fmt((180 - (L + B) * sval(b)) / 3, 1)} mm</b>`; },

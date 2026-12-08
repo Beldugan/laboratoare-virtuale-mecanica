@@ -1,6 +1,6 @@
 // M IV · IP · 22.03.2027 — Montarea și demontarea roții pe arbore cu pană paralelă
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { brush, subtract, union, toMesh, chamferBox } from '../core/geo.js';
@@ -154,8 +154,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORD.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORD.length, frac: good / ORD.length, msg: `${good} din ${ORD.length}.`, record: v };
+        const so = scorOrdine(v, [[0, 1]]);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORD.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
@@ -164,7 +164,7 @@ runLab({
       render(el) {
         const q = W.choice(['cu extractorul, după ce scot fixarea axială', 'cu lovituri de ciocan de oțel pe butuc', 'încălzind arborele cu flacăra']);
         el.append(h('div', { class: 'q' }, 'Roata se scoate de pe arbore:'), q);
-        return { q };
+        return { q, showSolution() { q.setValue([0]); } };
       },
       check(ctx, api) { const v = api.q.value()[0]; if (v == null) return { incomplete: true }; return { ok: v === 0, record: v }; },
       solution: () => 'cu extractorul',

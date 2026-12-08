@@ -1,6 +1,6 @@
 // M IV · IP · 11.01 și 18.01.2027 — Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (E4)
 import * as THREE from 'three';
-import { runLab, h, W, fmt } from '../core/ui.js';
+import { runLab, h, W, fmt, scorOrdine } from '../core/ui.js';
 import { Stage } from '../core/stage.js';
 import * as MAT from '../core/materials.js';
 import { chamferBox, knurledCylinder } from '../core/geo.js';
@@ -103,8 +103,8 @@ runLab({
       },
       check(ctx, api) {
         const v = api.w.value().map((k) => api.perm[k]); if (v.length < ORDINE.length) return { incomplete: true };
-        const good = v.filter((x, i) => x === i).length;
-        return { ok: good === ORDINE.length, frac: good / ORDINE.length, msg: `${good} din ${ORDINE.length} la locul lor.`, record: v };
+        const so = scorOrdine(v, []);
+        return { ok: so.ok, frac: so.frac, msg: so.msg, record: v };
       },
       solution: () => ORDINE.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
@@ -129,7 +129,7 @@ runLab({
       check(ctx, api) {
         const d = ctx.data; const a = api.A.value(), f = api.F.value(), t = api.tau.value();
         if ([a, f, t].some(Number.isNaN)) return { incomplete: true };
-        const good = (a === d.b * d.l) + (Math.abs(f - d.F) < 1) + (Math.abs(t - d.tau) <= 0.06);
+        const good = (a === d.b * d.l) + (Math.abs(f - d.F) < 1) + (Math.abs(t - d.tau) <= 0.06 || (a > 0 && Math.abs(t - f / a) <= 0.06)); // τ și din valorile proprii ale elevului
         return { ok: good === 3, frac: good / 3, msg: `${good} din 3.`, record: [a, f, t] };
       },
       solution: (ctx) => { const d = ctx.data; return `A = ${d.b} · ${d.l} = <b>${d.b * d.l} mm²</b>; F = <b>${d.F} N</b>; τ = <b>${fmt(d.tau, 1)} MPa</b>`; },
@@ -141,7 +141,7 @@ runLab({
         const q = W.choice(RUP);
         const c = W.choice(['îmbinarea e corect executată', 'suprafețele nu au fost șlefuite și degresate corect']);
         el.append(h('div', { class: 'chips' }, h('button', { type: 'button', onclick: () => { ctx.ep.userData.rupe(); ctx.lookEp(); } }, 'Privește plăcuțele rupte')), h('div', { class: 'q' }, '1. Tipul ruperii:'), q, h('div', { class: 'q' }, '2. Concluzia:'), c);
-        return { q, c };
+        return { q, c, showSolution() { const w = ctx.data.ok ? 0 : 1; q.setValue([w]); c.setValue([w]); } };
       },
       check(ctx, api) {
         const v = [api.q.value()[0], api.c.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };
@@ -156,7 +156,7 @@ runLab({
       render(el) {
         const q = W.choice(['mănuși de nitril și ventilație', 'nimic, adezivul e inofensiv', 'flacără deschisă ca să se întărească mai repede']);
         el.append(h('div', { class: 'q' }, 'La lucrul cu adezivi epoxidici și solvenți:'), q);
-        return { q };
+        return { q, showSolution() { q.setValue([0]); } };
       },
       check(ctx, api) { const v = api.q.value()[0]; if (v == null) return { incomplete: true }; return { ok: v === 0, record: v }; },
       solution: () => 'mănuși de nitril și ventilație',

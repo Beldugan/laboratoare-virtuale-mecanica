@@ -108,7 +108,7 @@ runLab({
       render(el, ctx) {
         const d = ctx.data; const x = W.number({ width: 5 });
         el.append(W.note(`Capătul conic are conicitatea <b>1:10</b>, diametrul mare <b>${d.D} mm</b> și lungimea <b>${d.L} mm</b>.`), h('div', { class: 'q' }, 'Diametrul mic d = D − L/10 ='), x);
-        return { x };
+        return { x, showSolution() { x.set(+d.d.toFixed(2)); } };
       },
       check(ctx, api) { const v = api.x.value(); if (Number.isNaN(v)) return { incomplete: true }; return { ok: Math.abs(v - ctx.data.d) < 0.01, record: v }; },
       solution: (ctx) => `d = ${ctx.data.D} − ${ctx.data.L}/10 = <b>${fmt(ctx.data.d)} mm</b>`,
@@ -139,7 +139,7 @@ runLab({
         const q1 = W.choice(['în cruce, în mai multe trepte, cu cheia dinamometrică', 'pe rând, fiecare complet, de jur împrejur', 'doar un șurub, cât mai tare']);
         const q2 = W.choice(['prin frecare: inelele conice se dilată/contractă radial și strâng arborele și butucul', 'prin formă, ca o pană']);
         el.append(h('div', { class: 'q' }, '1. Șuruburile de strângere ale inelelor se strâng:'), q1, h('div', { class: 'q' }, '2. Inelele tronconice transmit momentul:'), q2);
-        return { q1, q2 };
+        return { q1, q2, showSolution() { q1.setValue([0]); q2.setValue([0]); } };
       },
       check(ctx, api) {
         const v = [api.q1.value()[0], api.q2.value()[0]]; if (v.some((x) => x == null)) return { incomplete: true };
