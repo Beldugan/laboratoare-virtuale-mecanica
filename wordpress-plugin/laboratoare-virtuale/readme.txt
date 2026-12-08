@@ -4,7 +4,7 @@ Tags: educatie, laboratoare, scoala
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: MIT
 
 Secțiunea „Laboratoare virtuale” a Liceului Tehnologic „Lazăr Edeleanu” Năvodari.
@@ -27,6 +27,9 @@ colectează date.
 3. Dacă elementul nu apare în meniu în poziția dorită: Aspect → Meniuri, trageți-l între „Proiecte europene” și „Contact”.
 
 == Changelog ==
+
+= 1.0.1 =
+* Lista lucrărilor afișează doar numele (fără date și coduri de lucrare).
 
 = 1.0.0 =
 * Prima versiune.

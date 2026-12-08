@@ -109,7 +109,7 @@ runLab({
       solution: () => ORDINE.map((t, i) => `${i + 1}. ${t}`).join('<br>'),
     },
     {
-      id: 'incercare', title: 'Încearcă epruveta la forfecare (E4)', points: 45,
+      id: 'incercare', title: 'Încearcă epruveta la forfecare', points: 45,
       intro: 'Rotește roata aparatului (glisorul) ca să crești forța, până se rupe epruveta. Afișajul păstrează forța maximă. Apoi calculează aria și rezistența.',
       render(el, ctx) {
         const d = ctx.data; let max = 0, rupt = false;

@@ -40,7 +40,7 @@ runLab({
   date: '13.01.2027',
   title: 'Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare',
   goal: 'Folosești simbolurile de cotare (Ø, □, R, teșitură, conicitate, înclinare), recunoști metodele de dispunere a cotelor și găsești greșelile de cotare.',
-  paperTask: 'Pe format A4: desenezi și cotezi piesa a) cu simbolurile corecte, apoi redesenezi corect placa din exercițiul cu greșeli (LL15).',
+  paperTask: 'Pe format A4: desenezi și cotezi piesa a) cu simbolurile corecte, apoi redesenezi corect placa din exercițiul cu greșeli.',
   teorie: `<p>Simbolul se scrie <b>înaintea</b> cotei, cu aceeași înălțime: <b>Ø</b> diametru; <b>R</b> rază; <b>□</b> latura unui pătrat; <b>SØ</b> diametrul unei sfere; <b>SR</b> raza unei sfere.</p>
 <p>Teșitura la 45° se cotează simplificat: lungimea × unghiul, de exemplu <b>2 × 45°</b>; teșiturile la alte unghiuri se cotează cu două cote (lungimea și unghiul).</p>
 <p><b>Conicitatea</b> C = (D − d) / L și <b>înclinarea</b> I = (H − h) / L se notează ca raport 1 : x, cu simbolul grafic orientat spre capătul mic (conicitate) sau în sensul înclinării.</p>
@@ -98,7 +98,7 @@ runLab({
 
   steps: [
     {
-      id: 'simboluri', title: 'Simbolurile de cotare (LL14)', points: 25,
+      id: 'simboluri', title: 'Simbolurile de cotare', points: 25,
       intro: 'Piesa a) este pe banc (atinge-o). În desen lipsesc simbolurile: alege pentru fiecare cotă simbolul corect. Reține: simbolul se scrie <b>înaintea</b> cotei, cu aceeași înălțime.',
       render(el, ctx) {
         const { a } = ctx.data;
@@ -155,7 +155,7 @@ runLab({
       solution: (ctx) => { const { cone, wedge } = ctx.data; return `C = (${cone.D} − ${cone.d}) / ${cone.L} = ${cone.D - cone.d}/${cone.L} = <b>1 : ${cone.k}</b> · I = (${wedge.h1} − ${wedge.h2}) / ${wedge.L} = <b>1 : ${wedge.k}</b> · simbolul spre capătul mic.`; },
     },
     {
-      id: 'metode', title: 'Metode de dispunere a cotelor (LL15)', points: 25,
+      id: 'metode', title: 'Metode de dispunere a cotelor', points: 25,
       intro: 'Aceeași piesă în trepte (70 × 30, trepte la 25 și 50 mm) este cotată în patru feluri. Recunoaște metoda fiecărei variante.',
       render(el, ctx) {
         const draw = (kind) => {
@@ -191,7 +191,7 @@ runLab({
       solution: (ctx) => ctx.data.meth.map((k, i) => `Varianta ${String.fromCharCode(65 + i)}: <b>${METH[k]}</b>`).join('<br>') + '<br>Baza: <b>fața frontală din stânga</b>. La cotarea în serie erorile se adună; un lanț închis înseamnă supracotare.',
     },
     {
-      id: 'greseli', title: 'Găsește greșelile de cotare (LL15)', points: 30,
+      id: 'greseli', title: 'Găsește greșelile de cotare', points: 30,
       intro: 'Placa de mai jos are <b>patru greșeli de cotare</b>, marcate cu numere roșii. Pentru fiecare număr alege regula încălcată.',
       render(el, ctx) {
         const E = ctx.data.errs.map((i) => ERRS[i].k);

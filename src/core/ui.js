@@ -207,13 +207,13 @@ export async function runLab(lab) {
   const rng = makeRng(`${seed}|${lab.id}`);
   const storeKey = `${LABK}-lucrare-${MOD.prof ? 'prof' : ident}`;
 
-  document.title = `${D.scurt} · L${meta.nr} – ${lab.title}`;
+  document.title = `${D.scurt} – ${lab.title}`;
   document.body.className = (MOD.eval ? 'mod-eval ' : '') + (MOD.prof ? 'mod-prof' : '');
   document.body.innerHTML = `
 <header class="antet">
   <div class="antet-text">
     <div class="marca"><img src="../../assets/icon.svg" alt="" width="18" height="18">Mecanică · Laboratoare virtuale <span>· clasa ${esc(PORTAL.clasa)}</span></div>
-    <p class="supratitlu"><a href="../index.html#${D.dosar}">${esc(D.nume)}</a> · Lucrarea ${meta.nr} · ${esc(lab.date)}</p>
+    <p class="supratitlu"><a href="../index.html#${D.dosar}">${esc(D.nume)}</a></p>
     <h1>${esc(lab.title)}</h1>
     <p>Laborator tehnologic virtual · ${esc(PORTAL.univ)}</p>
   </div>

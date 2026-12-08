@@ -77,7 +77,7 @@ runLab({
       solution: (ctx) => `d = <b>${ctx.data.d} mm</b>; L = ${fmt(2 * ctx.data.s)} + 1,5 · ${ctx.data.d} = <b>${fmt(ctx.data.L)} mm</b>`,
     },
     {
-      id: 'nituri', title: 'Controlul îmbinării nituite (E3)', points: 35,
+      id: 'nituri', title: 'Controlul îmbinării nituite', points: 35,
       intro: 'Privește fiecare nit de aproape și din lateral (ca să vezi dacă tablele sunt strânse). Alege defectul și decizia.',
       render(el, ctx) {
         const rows = ctx.data.nits.map((k, i) => ({ k, i, def: W.select(DEF_NIT), rem: W.select(REM_NIT) }));

@@ -86,8 +86,6 @@
     if (!c.discipline || !c.discipline.length) {
       return h + '<div class="lv-pregatire">' + ico('cub', 'lv-mare') + '<p><b>Laboratoarele virtuale pentru această clasă sunt în pregătire.</b><br>Vor apărea aici pe măsură ce sunt publicate.</p></div>' + butonInapoi(p);
     }
-    var a = azi(), urm = null;
-    c.discipline.forEach(function (d) { d.lucrari.forEach(function (l) { if (l.disponibil && l.data >= a && (!urm || l.data < urm.data)) urm = l; }); });
     h += '<p class="lv-indic">Apasă pe o disciplină pentru a vedea lucrările de laborator.</p><div class="lv-discipline">';
     c.discipline.forEach(function (d) {
       var gata = d.lucrari.filter(function (l) { return l.disponibil; }).length;
@@ -95,11 +93,10 @@
         '<span class="lv-cod">' + esc(d.scurt) + '</span><span class="lv-disc-t">' + esc(d.nume) + '<small>' + esc(d.tip || '') + '</small></span>' +
         '<span class="lv-eticheta">' + plural(d.lucrari.length, 'lucrare', 'lucrări') + (gata < d.lucrari.length ? ' · ' + gata + ' disponibile' : '') + '</span></summary><ol class="lv-lucrari">';
       d.lucrari.forEach(function (l, i) {
-        var e = urm === l;
         h += '<li>' + (l.disponibil
-          ? '<a class="lv-lucrare' + (e ? ' lv-urm' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">'
+          ? '<a class="lv-lucrare" href="' + esc(l.url) + '" target="_blank" rel="noopener">'
           : '<div class="lv-lucrare lv-gol">') +
-          '<span class="lv-nr">' + (i + 1) + '</span><span class="lv-luc-t"><small>' + (l.data ? zi(l.data) : '') + (e ? ' <em>următoarea</em>' : '') + '</small>' + esc(l.t) + '</span>' +
+          '<span class="lv-luc-t">' + esc(l.t) + '</span>' +
           (l.disponibil ? '<span class="lv-deschide">Deschide ' + ico('extern') + '</span></a>' : '<span class="lv-deschide">în lucru</span></div>') + '</li>';
       });
       h += '</ol></details>';

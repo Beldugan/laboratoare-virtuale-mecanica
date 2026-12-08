@@ -27,32 +27,32 @@ const PORTAL = {
         {
           "id": "m1-ll14-15-cotare",
           "data": "2027-01-13",
-          "t": "Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare (LL14 + LL15)"
+          "t": "Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare"
         },
         {
           "id": "m1-ll17-tolerante",
           "data": "2027-01-27",
-          "t": "Abateri dimensionale și toleranțe. Înscrierea pe desen (LL17)"
+          "t": "Abateri dimensionale și toleranțe. Înscrierea pe desen"
         },
         {
           "id": "m1-ll18-forma-pozitie",
           "data": "2027-02-03",
-          "t": "Abateri de formă și de poziție. Înscrierea pe desen (LL18)"
+          "t": "Abateri de formă și de poziție. Înscrierea pe desen"
         },
         {
           "id": "m1-ll22-23-rugozitate",
           "data": "2027-03-31",
-          "t": "Rugozitatea suprafețelor: parametri, simboluri, înscrierea pe desen (LL22 + LL23)"
+          "t": "Rugozitatea suprafețelor: parametri, simboluri, înscrierea pe desen"
         },
         {
           "id": "m1-ll27-tratament",
           "data": "2027-05-05",
-          "t": "Notarea tratamentului termic pe desen (LL27)"
+          "t": "Notarea tratamentului termic pe desen"
         },
         {
           "id": "m1-ll28-scari",
           "data": "2027-05-19",
-          "t": "Scări de reprezentare. Alegerea scării și a formatului (LL28)"
+          "t": "Scări de reprezentare. Alegerea scării și a formatului"
         }
       ]
     },
@@ -70,42 +70,42 @@ const PORTAL = {
         {
           "id": "m2-s13-placa-reper",
           "data": "2026-12-07",
-          "t": "Placa-reper: citirea desenului, bazele și fișa de trasare (S13)"
+          "t": "Placa-reper: citirea desenului, bazele și fișa de trasare"
         },
         {
           "id": "m2-s16-debitare",
           "data": "2027-01-11",
-          "t": "Fierăstrăul de mână: alegerea pânzei și lungimile de debitare (S16)"
+          "t": "Fierăstrăul de mână: alegerea pânzei și lungimile de debitare"
         },
         {
           "id": "m2-s17-defecte-debitare",
           "data": "2027-01-18",
-          "t": "Analiza defectelor de debitare. Fișa de control (S17)"
+          "t": "Analiza defectelor de debitare. Fișa de control"
         },
         {
           "id": "m2-s18-lungimi-desfasurate",
           "data": "2027-01-25",
-          "t": "Îndoirea: fibra neutră și lungimile desfășurate (S18)"
+          "t": "Îndoirea: fibra neutră și lungimile desfășurate"
         },
         {
           "id": "m2-s23-regim-aschiere",
           "data": "2027-03-08",
-          "t": "Calculul regimului de așchiere pentru găurire și polizare (S23)"
+          "t": "Calculul regimului de așchiere pentru găurire și polizare"
         },
         {
           "id": "m2-s27-polizor",
           "data": "2027-04-05",
-          "t": "Polizorul: marcajul pietrelor, turația maximă admisă, montarea (S27)"
+          "t": "Polizorul: marcajul pietrelor, turația maximă admisă, montarea"
         },
         {
           "id": "m2-s28-gaurire",
           "data": "2027-04-12",
-          "t": "Găurirea: turațiile de lucru și verificarea ascuțirii burghiului (S28)"
+          "t": "Găurirea: turațiile de lucru și verificarea ascuțirii burghiului"
         },
         {
           "id": "m2-s30-32-rebuturi-filetare",
           "data": "2027-05-17",
-          "t": "Rebuturile la găurire; diametrul tijei și al găurii pentru filetare (S30 + S32)"
+          "t": "Rebuturile la găurire; diametrul tijei și al găurii pentru filetare"
         }
       ]
     },
@@ -123,32 +123,32 @@ const PORTAL = {
         {
           "id": "m3-s13-arbori",
           "data": "2026-12-09",
-          "t": "Arborele standului: părțile componente, măsurarea și clasificarea arborilor (S13)"
+          "t": "Arborele standului: părțile componente, măsurarea și clasificarea arborilor"
         },
         {
           "id": "m3-s14-itinerar",
           "data": "2026-12-16",
-          "t": "Arborele standului: materialul, semifabricatul și itinerarul tehnologic (S14)"
+          "t": "Arborele standului: materialul, semifabricatul și itinerarul tehnologic"
         },
         {
           "id": "m3-s15-16-bataie-cuplaje",
           "data": "2027-01-13",
-          "t": "Bătaia radială cu comparatorul. Recunoașterea cuplajelor (S15 + S16)"
+          "t": "Bătaia radială cu comparatorul. Recunoașterea cuplajelor"
         },
         {
           "id": "m3-s20-lagare",
           "data": "2027-02-10",
-          "t": "Lagăre cu alunecare: recunoaștere, frecarea de alunecare și de rostogolire (S20)"
+          "t": "Lagăre cu alunecare: recunoaștere, frecarea de alunecare și de rostogolire"
         },
         {
           "id": "m3-s25-ungere",
           "data": "2027-03-24",
-          "t": "Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul (S25)"
+          "t": "Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul"
         },
         {
           "id": "m3-s27-rulmenti",
           "data": "2027-04-07",
-          "t": "Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)"
+          "t": "Rulmenții: părți componente și simbolizare (metoda mozaicului)"
         }
       ]
     },
@@ -166,67 +166,67 @@ const PORTAL = {
         {
           "id": "m4-01-nituire-sudura",
           "data": "2026-12-07",
-          "t": "Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)"
+          "t": "Controlul îmbinării nituite și controlul vizual al sudurii cap la cap"
         },
         {
           "id": "m4-02-lipire",
           "data": "2026-12-14",
-          "t": "Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)"
+          "t": "Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere"
         },
         {
           "id": "m4-03-incleiere",
           "data": "2027-01-11",
-          "t": "Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)"
+          "t": "Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate"
         },
         {
           "id": "m4-04-organe-filetate",
           "data": "2027-01-25",
-          "t": "Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)"
+          "t": "Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe"
         },
         {
           "id": "m4-05-cheie-dinamometrica",
           "data": "2027-02-01",
-          "t": "Strângerea cu cheia dinamometrică, în ordinea corectă (IP)"
+          "t": "Strângerea cu cheia dinamometrică, în ordinea corectă"
         },
         {
           "id": "m4-06-asigurari",
           "data": "2027-02-08",
-          "t": "Asigurarea piulițelor împotriva autodesfacerii (IP)"
+          "t": "Asigurarea piulițelor împotriva autodesfacerii"
         },
         {
           "id": "m4-07-prezoane",
           "data": "2027-03-08",
-          "t": "Montarea prezoanelor și controlul asamblării filetate (IP · E5)"
+          "t": "Montarea prezoanelor și controlul asamblării filetate"
         },
         {
           "id": "m4-08-pana",
           "data": "2027-03-22",
-          "t": "Montarea și demontarea roții pe arbore cu pană paralelă (IP)"
+          "t": "Montarea și demontarea roții pe arbore cu pană paralelă"
         },
         {
           "id": "m4-09-caneluri",
           "data": "2027-03-29",
-          "t": "Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)"
+          "t": "Asamblarea canelată: alunecarea, jocul și bătaia butucului"
         },
         {
           "id": "m4-10-stifturi-bolturi",
           "data": "2027-04-05",
-          "t": "Poziționarea cu știfturi și articularea pe bolț (IP)"
+          "t": "Poziționarea cu știfturi și articularea pe bolț"
         },
         {
           "id": "m4-11-con-inele",
           "data": "2027-04-12",
-          "t": "Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)"
+          "t": "Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări"
         },
         {
           "id": "m4-12-arcuri",
           "data": "2027-05-17",
-          "t": "Montarea arcurilor elicoidale de tracțiune și compresiune (IP)"
+          "t": "Montarea arcurilor elicoidale de tracțiune și compresiune"
         },
         {
           "id": "m4-13-panou",
           "data": "2027-05-24",
-          "t": "Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)"
+          "t": "Panoul de asamblări: schema de asamblare, demontare și remontare"
         }
       ]
     }

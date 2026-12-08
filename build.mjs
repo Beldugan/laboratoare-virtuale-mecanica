@@ -35,7 +35,7 @@ for (const [k, d] of Object.entries(PORTAL.discipline)) {
 const tema = `<script>(function(){try{var t=JSON.parse(localStorage.getItem('lvm-tema')||'"auto"');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>`;
 const head = (title, rel) => `<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="icon" href="${rel}assets/icon.svg"><link rel="stylesheet" href="${rel}assets/stil.css?v=2"><link rel="stylesheet" href="${rel}assets/lab.css?v=2">${tema}</head><body>`;
 // meniul derulant cu modulele (și lucrările fiecărui modul)
-const meniuModule = (rel) => `<details class="meniu-module"><summary class="buton">Modulele clasei a IX-a E ▾</summary><div class="meniu-panou">${Object.values(PORTAL.discipline).map((d) => `<details class="meniu-mod"><summary><span class="mod">${esc(d.scurt)}</span>${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}<small>${d.lucrari.length} lucrări</small></summary><a class="meniu-tot" href="${rel}${CLS}/#${d.dosar}">Toate lucrările modulului →</a>${d.lucrari.map((l, i) => ready(l.id) ? `<a href="${rel}${CLS}/${l.id}/"><span class="nr">${i + 1}</span><span class="data">${ro(l.data)}</span> ${esc(l.t)}</a>` : `<span class="indisp"><span class="nr">${i + 1}</span><span class="data">${ro(l.data)}</span> ${esc(l.t)}</span>`).join('')}</details>`).join('')}</div></details>`;
+const meniuModule = (rel) => `<details class="meniu-module"><summary class="buton">Modulele clasei a IX-a E ▾</summary><div class="meniu-panou">${Object.values(PORTAL.discipline).map((d) => `<details class="meniu-mod"><summary><span class="mod">${esc(d.scurt)}</span>${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}<small>${d.lucrari.length} lucrări</small></summary><a class="meniu-tot" href="${rel}${CLS}/#${d.dosar}">Toate lucrările modulului →</a>${d.lucrari.map((l, i) => ready(l.id) ? `<a href="${rel}${CLS}/${l.id}/">${esc(l.t)}</a>` : `<span class="indisp">${esc(l.t)}</span>`).join('')}</details>`).join('')}</div></details>`;
 const antet = (rel, titlu, sub, inapoi) => `<header class="antet"><div class="antet-text"><div class="marca"><img src="${rel}assets/icon.svg" alt="" width="18" height="18">Mecanică · Laboratoare virtuale <span>· ${esc(PORTAL.an)}</span></div><p class="supratitlu">${esc(PORTAL.univ)} · ${esc(PORTAL.facultate)}</p><h1>${titlu}</h1><p>${sub}</p></div><div class="antet-butoane">${meniuModule(rel)}${inapoi ? `<a class="buton" href="${inapoi}">← Toate clasele</a>` : ''}</div></header>`;
 const filtruModule = `<script>(function(){var s=[].slice.call(document.querySelectorAll('.modsec'));var bar=document.getElementById('filtru');function ap(){var h=location.hash.slice(1);var ok=s.some(function(x){return x.id===h});s.forEach(function(x){x.hidden=ok&&x.id!==h});bar.hidden=!ok;document.querySelectorAll('.meniu-module').forEach(function(d){d.open=false})}window.addEventListener('hashchange',ap);ap();document.addEventListener('click',function(e){document.querySelectorAll('.meniu-module[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});})();</script>`;
 const ZILE = ['DUMINICĂ', 'LUNI', 'MARȚI', 'MIERCURI', 'JOI', 'VINERI', 'SÂMBĂTĂ'];
@@ -44,7 +44,7 @@ const ziua = (iso) => ZILE[new Date(iso + 'T12:00:00').getDay()];
 const blocModul = (k, d, rel) => {
   const gata = d.lucrari.filter((l) => ready(l.id)).length;
   const card = (l, i) => {
-    const sus = `${esc(d.scurt)} · LUCRAREA ${i + 1} · ${ziua(l.data)}, ${ro(l.data).replace(/^[a-zăâîșț]+, /i, '')}`;
+    const sus = `${esc(d.scurt)} · ${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}`;
     return ready(l.id)
       ? `<a class="disc-card" data-data="${l.data}" href="${rel}${l.id}/"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laborator virtual 3D · date individuale · referat</span><div class="progres"><i style="width:100%"></i></div></a>`
       : `<div class="disc-card gol" data-data="${l.data}"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laboratorul virtual este în lucru</span><div class="progres"><i style="width:0"></i></div></div>`;
@@ -109,7 +109,7 @@ console.log('portal + server ok');
   const P = (t) => `<!-- wp:paragraph -->\n<p>${t}</p>\n<!-- /wp:paragraph -->`;
   const H = (t, l = 2) => `<!-- wp:heading${l === 2 ? '' : ` {"level":${l}}`} -->\n<h${l} class="wp-block-heading">${t}</h${l}>\n<!-- /wp:heading -->`;
   const BTN = (list) => `<!-- wp:buttons -->\n<div class="wp-block-buttons">${list.map(([t, u, out]) => `<!-- wp:button${out ? ' {"className":"is-style-outline"}' : ''} -->\n<div class="wp-block-button${out ? ' is-style-outline' : ''}"><a class="wp-block-button__link wp-element-button" href="${x(u)}">${t}</a></div>\n<!-- /wp:button -->`).join('\n')}</div>\n<!-- /wp:buttons -->`;
-  const LIST = (items) => `<!-- wp:list {"ordered":true} -->\n<ol class="wp-block-list">${items.map((t) => `<!-- wp:list-item -->\n<li>${t}</li>\n<!-- /wp:list-item -->`).join('\n')}</ol>\n<!-- /wp:list -->`;
+  const LIST = (items) => `<!-- wp:list -->\n<ul class="wp-block-list">${items.map((t) => `<!-- wp:list-item -->\n<li>${t}</li>\n<!-- /wp:list-item -->`).join('\n')}</ul>\n<!-- /wp:list -->`;
   const DET = (sum, inner) => `<!-- wp:details -->\n<details class="wp-block-details"><summary>${sum}</summary>${inner}</details>\n<!-- /wp:details -->`;
   const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
   const zi = (iso) => { const d = new Date(iso + 'T12:00:00'); return `${d.getDate()} ${LUNI[d.getMonth()]} ${d.getFullYear()}`; };
@@ -128,7 +128,7 @@ console.log('portal + server ok');
       const cp = { id: id++, parent: sp.id, slug: `clasa-a-${ROM[c.id]}-a`, title: `${c.nume} – ${s.nume}`, order: ci };
       const corp = c.discipline.length
         ? [P('Apasă pe o disciplină pentru a vedea lucrările de laborator. Fiecare lucrare se deschide într-o filă nouă.')].concat(c.discipline.map((d) => DET(`<strong>${x(d.scurt)} · ${x(d.nume)}</strong> – ${d.lucrari.length} lucrări`,
-          LIST(d.lucrari.map((l) => (l.disponibil ? `<a href="${x(l.url)}" target="_blank" rel="noreferrer noopener">${x(l.t)}</a>` : `${x(l.t)} (în lucru)`) + (l.data ? ` – ${zi(l.data)}` : ''))))))
+          LIST(d.lucrari.map((l) => (l.disponibil ? `<a href="${x(l.url)}" target="_blank" rel="noreferrer noopener">${x(l.t)}</a>` : `${x(l.t)} (în lucru)`))))))
         : [P('Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.')];
       cp.body = corp.concat(BTN([[`← ${x(s.nume)}`, `${base}${s.id}/`, true], ['Toate specializările', base, true]])).join('\n\n');
       pages.push(cp);

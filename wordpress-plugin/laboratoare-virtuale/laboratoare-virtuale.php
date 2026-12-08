@@ -3,7 +3,7 @@
  * Plugin Name:       Laboratoare virtuale
  * Plugin URI:        https://beldugan.github.io/laboratoare-virtuale-mecanica/
  * Description:       Secțiunea „Laboratoare virtuale” a Liceului Tehnologic „Lazăr Edeleanu” Năvodari: specializare → clasă → disciplină → lucrări de laborator 3D. La activare creează pagina „Laboratoare virtuale” și o adaugă în meniul principal, înainte de „Contact”. În orice pagină se poate folosi și scurtcodul [laboratoare_virtuale].
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.2
  * Author:            prof. ing. Adrian-Mircea Beldugan
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LV_PORTAL_VER', '1.0.0' );
+define( 'LV_PORTAL_VER', '1.0.1' );
 define( 'LV_PORTAL_SLUG', 'laboratoare-virtuale' );
 // Lista laboratoarelor se citește online (se actualizează automat la fiecare laborator nou);
 // scriptul conține și o copie a listei, folosită dacă adresa nu poate fi citită.
