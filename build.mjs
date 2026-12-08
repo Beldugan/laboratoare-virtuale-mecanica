@@ -57,7 +57,7 @@ const sectiuni = Object.entries(PORTAL.discipline).map(([k, d]) => blocModul(k, 
 const radacina = `<details class="an-studiu" open><summary><span class="sageata"></span>Clasa ${esc(PORTAL.clasa)}<small>${Object.values(PORTAL.discipline).reduce((s, d) => s + d.lucrari.length, 0)} lucrări virtuale · ${esc(PORTAL.calificare)}</small></summary><div class="an-semestre">${Object.values(PORTAL.discipline).map((d) => {
   const gata = d.lucrari.filter((l) => ready(l.id)).length;
   return `<details class="semestru modsec" id="${d.dosar}"><summary><span class="sageata"></span>${esc(d.scurt)} · ${esc(d.nume.replace(/^Modulul [IV]+ – /, ''))}<small>${d.lucrari.length} lucrări · ${gata} disponibile</small></summary><div class="grila-discipline">${d.lucrari.map((l, i) => { const sus = `Lucrarea ${i + 1} · ${ziua(l.data)}, ${ro(l.data).replace(/^[a-zăâîșț]+, /i, '')}`; return ready(l.id) ? `<a class="disc-card" data-data="${l.data}" href="${CLS}/${l.id}/"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laborator virtual 3D · date individuale · referat</span><div class="progres"><i style="width:100%"></i></div></a>` : `<div class="disc-card gol" data-data="${l.data}"><span class="tip">${sus}</span><h3>${esc(l.t)}</h3><span class="meta">laboratorul virtual este în lucru</span><div class="progres"><i style="width:0"></i></div></div>`; }).join('')}</div></details>`;
-}).join('')}<p class="nota" style="margin:.4rem .2rem 0"><a href="${CLS}/">Pagina clasei a IX-a E →</a></p></div></details><details class="an-studiu"><summary><span class="sageata"></span>Clasa a X-a<small>în pregătire</small></summary><div class="an-semestre"><p class="semestru-gol">Laboratoarele virtuale pentru clasa a X-a vor fi adăugate pe parcurs.</p></div></details>`;
+}).join('')}<p class="nota" style="margin:.4rem .2rem 0"><a href="${CLS}/">Pagina clasei a IX-a E →</a></p></div></details>${['a X-a', 'a XI-a', 'a XII-a'].map((c) => `<details class="an-studiu"><summary><span class="sageata"></span>Clasa ${c}<small>în pregătire</small></summary><div class="an-semestre"><p class="semestru-gol">Laboratoarele virtuale pentru clasa ${c} vor fi adăugate pe parcurs.</p></div></details>`).join('')}`;
 const deschideModul = `<script>(function(){var h=location.hash.slice(1),azi=new Date().toISOString().slice(0,10);function deschide(id){var m=document.getElementById(id);if(!m)return false;m.open=true;var c=[].slice.call(m.querySelectorAll('[data-data]')).filter(function(x){return x.dataset.data>=azi})[0];var s=c?c.closest('.semestru'):m.querySelector('.semestru');if(s)s.open=true;return true}if(!deschide(h)){var c=[].slice.call(document.querySelectorAll('.modsec [data-data]')).filter(function(x){return x.dataset.data>=azi}).sort(function(a,b){return a.dataset.data<b.dataset.data?-1:1})[0];if(c)deschide(c.closest('.modsec').id)}else{document.getElementById(h).scrollIntoView()}window.addEventListener('hashchange',function(){if(deschide(location.hash.slice(1)))document.getElementById(location.hash.slice(1)).scrollIntoView()});document.addEventListener('click',function(e){document.querySelectorAll('.meniu-module[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})})();</script>`;
 const cum = `<section class="card" style="margin-top:1.6rem"><h2>Cum se lucrează</h2><ol>
 <li>Deschide lucrarea zilei; în laborator introdu numele, e-mailul din Classroom, clasa și <b>codul de sesiune</b> afișat de profesor – prezența se înregistrează automat.</li>
@@ -98,4 +98,86 @@ console.log('portal + server ok');
   // previzualizare: pagina așa cum va arăta în WordPress
   fs.writeFileSync(path.join(OUT, 'wp', 'index.html'), `<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratoare virtuale – previzualizare pagină ltedeleanu.ro</title><style>body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff}.bara{border-bottom:1px solid #e5e7eb;padding:18px 24px;color:#444;font-size:15px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}.bara b{color:#1d3d78}main{padding:28px 20px}</style></head><body><div class="bara"><span>Acasa</span><span>Despre noi</span><span>Profesori &amp; Elevi</span><span>Examene &amp; Atestate</span><span>Activități</span><span>Proiecte europene</span><b>Laboratoare virtuale</b><span>Contact</span></div><main><div id="lv-portal"></div></main><script src="lv-portal.js"></script></body></html>`);
   console.log('wordpress ok');
+}
+
+// ---------- varianta fără cod: fișier de import WordPress (WXR) cu pagini din blocuri native ----------
+// Unelte → Import → WordPress: creează pagina „Laboratoare virtuale” cu subpagini pe specializări și clase.
+{
+  const cat = JSON.parse(fs.readFileSync(path.join(OUT, 'catalog.json'), 'utf8'));
+  const ROM = { 9: 'ix', 10: 'x', 11: 'xi', 12: 'xii' };
+  const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const P = (t) => `<!-- wp:paragraph -->\n<p>${t}</p>\n<!-- /wp:paragraph -->`;
+  const H = (t, l = 2) => `<!-- wp:heading${l === 2 ? '' : ` {"level":${l}}`} -->\n<h${l} class="wp-block-heading">${t}</h${l}>\n<!-- /wp:heading -->`;
+  const BTN = (list) => `<!-- wp:buttons -->\n<div class="wp-block-buttons">${list.map(([t, u, out]) => `<!-- wp:button${out ? ' {"className":"is-style-outline"}' : ''} -->\n<div class="wp-block-button${out ? ' is-style-outline' : ''}"><a class="wp-block-button__link wp-element-button" href="${x(u)}">${t}</a></div>\n<!-- /wp:button -->`).join('\n')}</div>\n<!-- /wp:buttons -->`;
+  const LIST = (items) => `<!-- wp:list {"ordered":true} -->\n<ol class="wp-block-list">${items.map((t) => `<!-- wp:list-item -->\n<li>${t}</li>\n<!-- /wp:list-item -->`).join('\n')}</ol>\n<!-- /wp:list -->`;
+  const DET = (sum, inner) => `<!-- wp:details -->\n<details class="wp-block-details"><summary>${sum}</summary>${inner}</details>\n<!-- /wp:details -->`;
+  const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+  const zi = (iso) => { const d = new Date(iso + 'T12:00:00'); return `${d.getDate()} ${LUNI[d.getMonth()]} ${d.getFullYear()}`; };
+  const nr = (c) => c.discipline.reduce((s, d) => s + d.lucrari.length, 0);
+  const base = '/laboratoare-virtuale/';
+  const pages = []; let id = 9100;
+  const root = { id: id++, parent: 0, slug: 'laboratoare-virtuale', title: 'Laboratoare virtuale', order: 0 };
+  root.body = [P(`Lucrări de laborator în 3D, cu scule, aparate și instrumente modelate la dimensiuni reale. Alege specializarea, apoi clasa și disciplina. Laboratorul se deschide într-o filă nouă; la oră se introduce codul de sesiune afișat de profesor.`)]
+    .concat(...cat.grupuri.map((g) => [H(x(g.nume)), BTN(cat.specializari.filter((s) => s.grup === g.id).map((s) => { const n = s.clase.reduce((a, c) => a + nr(c), 0); return [`${x(s.nume)}${n ? '' : ' (în pregătire)'}`, base + s.id + '/', !n]; }))])).join('\n\n');
+  pages.push(root);
+  cat.specializari.forEach((s, si) => {
+    const sp = { id: id++, parent: root.id, slug: s.id, title: `Laboratoare virtuale – ${s.nume}`, order: si };
+    sp.body = [P(x(s.detaliu)), H('Alege clasa'), BTN(s.clase.map((c) => [`${x(c.nume)}${nr(c) ? '' : ' (în pregătire)'}`, `${base}${s.id}/clasa-a-${ROM[c.id]}-a/`, !nr(c)])), BTN([['← Toate specializările', base, true]])].join('\n\n');
+    pages.push(sp);
+    s.clase.forEach((c, ci) => {
+      const cp = { id: id++, parent: sp.id, slug: `clasa-a-${ROM[c.id]}-a`, title: `${c.nume} – ${s.nume}`, order: ci };
+      const corp = c.discipline.length
+        ? [P('Apasă pe o disciplină pentru a vedea lucrările de laborator. Fiecare lucrare se deschide într-o filă nouă.')].concat(c.discipline.map((d) => DET(`<strong>${x(d.scurt)} · ${x(d.nume)}</strong> – ${d.lucrari.length} lucrări`,
+          LIST(d.lucrari.map((l) => (l.disponibil ? `<a href="${x(l.url)}" target="_blank" rel="noreferrer noopener">${x(l.t)}</a>` : `${x(l.t)} (în lucru)`) + (l.data ? ` – ${zi(l.data)}` : ''))))))
+        : [P('Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.')];
+      cp.body = corp.concat(BTN([[`← ${x(s.nume)}`, `${base}${s.id}/`, true], ['Toate specializările', base, true]])).join('\n\n');
+      pages.push(cp);
+    });
+  });
+  const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  const item = (p) => `\t<item>
+\t\t<title><![CDATA[${p.title}]]></title>
+\t\t<link>https://ltedeleanu.ro/?page_id=${p.id}</link>
+\t\t<pubDate>${new Date().toUTCString()}</pubDate>
+\t\t<dc:creator><![CDATA[admin]]></dc:creator>
+\t\t<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=${p.id}</guid>
+\t\t<description></description>
+\t\t<content:encoded><![CDATA[${p.body}]]></content:encoded>
+\t\t<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+\t\t<wp:post_id>${p.id}</wp:post_id>
+\t\t<wp:post_date><![CDATA[${now}]]></wp:post_date>
+\t\t<wp:post_date_gmt><![CDATA[${now}]]></wp:post_date_gmt>
+\t\t<wp:post_modified><![CDATA[${now}]]></wp:post_modified>
+\t\t<wp:post_modified_gmt><![CDATA[${now}]]></wp:post_modified_gmt>
+\t\t<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+\t\t<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+\t\t<wp:post_name><![CDATA[${p.slug}]]></wp:post_name>
+\t\t<wp:status><![CDATA[publish]]></wp:status>
+\t\t<wp:post_parent>${p.parent}</wp:post_parent>
+\t\t<wp:menu_order>${p.order}</wp:menu_order>
+\t\t<wp:post_type><![CDATA[page]]></wp:post_type>
+\t\t<wp:post_password><![CDATA[]]></wp:post_password>
+\t\t<wp:is_sticky>0</wp:is_sticky>
+\t</item>`;
+  const wxr = `<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Laboratoare virtuale – pagini pentru ltedeleanu.ro (WordPress eXtended RSS). Import: Unelte → Import → WordPress. -->
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+\t<title>Laboratoare virtuale</title>
+\t<link>https://ltedeleanu.ro</link>
+\t<description>Pagini generate automat din catalogul laboratoarelor virtuale</description>
+\t<language>ro-RO</language>
+\t<wp:wxr_version>1.2</wp:wxr_version>
+\t<wp:base_site_url>https://ltedeleanu.ro</wp:base_site_url>
+\t<wp:base_blog_url>https://ltedeleanu.ro</wp:base_blog_url>
+\t<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login><wp:author_email><![CDATA[]]></wp:author_email><wp:author_display_name><![CDATA[admin]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+${pages.map(item).join('\n')}
+</channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(OUT, 'wp', 'laboratoare-virtuale-pagini.xml'), wxr);
+  // sursele plugin-ului WordPress primesc scriptul actualizat
+  const pdir = path.join('wordpress-plugin', 'laboratoare-virtuale', 'assets');
+  if (fs.existsSync(pdir)) fs.copyFileSync(path.join(OUT, 'wp', 'lv-portal.js'), path.join(pdir, 'lv-portal.js'));
+  console.log('wxr ok', pages.length, 'pagini');
 }

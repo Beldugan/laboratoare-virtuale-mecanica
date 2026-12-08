@@ -1,0 +1,1968 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Laboratoare virtuale – pagini pentru ltedeleanu.ro (WordPress eXtended RSS). Import: Unelte → Import → WordPress. -->
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+	<title>Laboratoare virtuale</title>
+	<link>https://ltedeleanu.ro</link>
+	<description>Pagini generate automat din catalogul laboratoarelor virtuale</description>
+	<language>ro-RO</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://ltedeleanu.ro</wp:base_site_url>
+	<wp:base_blog_url>https://ltedeleanu.ro</wp:base_blog_url>
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login><wp:author_email><![CDATA[]]></wp:author_email><wp:author_display_name><![CDATA[admin]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+	<item>
+		<title><![CDATA[Laboratoare virtuale]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9100</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9100</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Lucrări de laborator în 3D, cu scule, aparate și instrumente modelate la dimensiuni reale. Alege specializarea, apoi clasa și disciplina. Laboratorul se deschide într-o filă nouă; la oră se introduce codul de sesiune afișat de profesor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Filiera teoretică</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/">Uman (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/">Real (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Filiera tehnologică</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/">Mecanică</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/">Electric (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/">Chimie industrială (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/">Turism (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Învățământ profesional și dual</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/">Mecanic utilaje și instalații în industrie (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/">Electrician exploatare joasă tensiune (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/">Sudor (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/">Lucrător hotelier (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9100</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[laboratoare-virtuale]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Uman]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9101</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9101</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil umanist · specializarea Filologie</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9101</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[uman]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Uman]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9102</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9102</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/">← Uman</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9102</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9101</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Uman]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9103</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9103</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/">← Uman</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9103</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9101</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Uman]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9104</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9104</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/">← Uman</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9104</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9101</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Uman]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9105</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9105</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/uman/">← Uman</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9105</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9101</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Real]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9106</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9106</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil real · specializarea Științe ale naturii</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9106</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[real]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Real]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9107</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9107</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/">← Real</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9107</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9106</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Real]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9108</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9108</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/">← Real</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9108</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9106</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Real]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9109</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9109</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/">← Real</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9109</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9106</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Real]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9110</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9110</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/real/">← Real</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9110</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9106</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Mecanică]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9111</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9111</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil tehnic · Tehnician mecanic pentru întreținere și reparații</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/clasa-a-ix-a/">Clasa a IX-a</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9111</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[mecanica]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Mecanică]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9112</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9112</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Apasă pe o disciplină pentru a vedea lucrările de laborator. Fiecare lucrare se deschide într-o filă nouă.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary><strong>M I · Bazele desenului tehnic</strong> – 6 lucrări</summary><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll14-15-cotare/" target="_blank" rel="noreferrer noopener">Simboluri de cotare, metode de dispunere a cotelor și greșeli de cotare (LL14 + LL15)</a> – 13 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll17-tolerante/" target="_blank" rel="noreferrer noopener">Abateri dimensionale și toleranțe. Înscrierea pe desen (LL17)</a> – 27 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll18-forma-pozitie/" target="_blank" rel="noreferrer noopener">Abateri de formă și de poziție. Înscrierea pe desen (LL18)</a> – 3 februarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll22-23-rugozitate/" target="_blank" rel="noreferrer noopener">Rugozitatea suprafețelor: parametri, simboluri, înscrierea pe desen (LL22 + LL23)</a> – 31 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll27-tratament/" target="_blank" rel="noreferrer noopener">Notarea tratamentului termic pe desen (LL27)</a> – 5 mai 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m1-ll28-scari/" target="_blank" rel="noreferrer noopener">Scări de reprezentare. Alegerea scării și a formatului (LL28)</a> – 19 mai 2027</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary><strong>M II · Lăcătușărie generală</strong> – 8 lucrări</summary><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s13-placa-reper/" target="_blank" rel="noreferrer noopener">Placa-reper: citirea desenului, bazele și fișa de trasare (S13)</a> – 7 decembrie 2026</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s16-debitare/" target="_blank" rel="noreferrer noopener">Fierăstrăul de mână: alegerea pânzei și lungimile de debitare (S16)</a> – 11 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s17-defecte-debitare/" target="_blank" rel="noreferrer noopener">Analiza defectelor de debitare. Fișa de control (S17)</a> – 18 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s18-lungimi-desfasurate/" target="_blank" rel="noreferrer noopener">Îndoirea: fibra neutră și lungimile desfășurate (S18)</a> – 25 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s23-regim-aschiere/" target="_blank" rel="noreferrer noopener">Calculul regimului de așchiere pentru găurire și polizare (S23)</a> – 8 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s27-polizor/" target="_blank" rel="noreferrer noopener">Polizorul: marcajul pietrelor, turația maximă admisă, montarea (S27)</a> – 5 aprilie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s28-gaurire/" target="_blank" rel="noreferrer noopener">Găurirea: turațiile de lucru și verificarea ascuțirii burghiului (S28)</a> – 12 aprilie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m2-s30-32-rebuturi-filetare/" target="_blank" rel="noreferrer noopener">Rebuturile la găurire; diametrul tijei și al găurii pentru filetare (S30 + S32)</a> – 17 mai 2027</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary><strong>M III · Organe de mașini</strong> – 6 lucrări</summary><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s13-arbori/" target="_blank" rel="noreferrer noopener">Arborele standului: părțile componente, măsurarea și clasificarea arborilor (S13)</a> – 9 decembrie 2026</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s14-itinerar/" target="_blank" rel="noreferrer noopener">Arborele standului: materialul, semifabricatul și itinerarul tehnologic (S14)</a> – 16 decembrie 2026</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s15-16-bataie-cuplaje/" target="_blank" rel="noreferrer noopener">Bătaia radială cu comparatorul. Recunoașterea cuplajelor (S15 + S16)</a> – 13 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s20-lagare/" target="_blank" rel="noreferrer noopener">Lagăre cu alunecare: recunoaștere, frecarea de alunecare și de rostogolire (S20)</a> – 10 februarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s25-ungere/" target="_blank" rel="noreferrer noopener">Alegerea lubrifiantului. Ungerea unui lagăr cu gresorul (S25)</a> – 24 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m3-s27-rulmenti/" target="_blank" rel="noreferrer noopener">Rulmenții: părți componente și simbolizare (metoda mozaicului) (S27)</a> – 7 aprilie 2027</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary><strong>M IV · Asamblări mecanice</strong> – 13 lucrări</summary><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-01-nituire-sudura/" target="_blank" rel="noreferrer noopener">Controlul îmbinării nituite și controlul vizual al sudurii cap la cap (IP · E3)</a> – 7 decembrie 2026</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-02-lipire/" target="_blank" rel="noreferrer noopener">Lipirea moale: pregătirea suprafețelor, cositorirea, lipirea prin suprapunere (IP)</a> – 14 decembrie 2026</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-03-incleiere/" target="_blank" rel="noreferrer noopener">Încleierea cu adeziv epoxidic. Încercarea epruvetei încleiate (IP · E4)</a> – 11 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-04-organe-filetate/" target="_blank" rel="noreferrer noopener">Identificarea și verificarea organelor filetate. Asamblarea cu șuruburi și piulițe (IP)</a> – 25 ianuarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-05-cheie-dinamometrica/" target="_blank" rel="noreferrer noopener">Strângerea cu cheia dinamometrică, în ordinea corectă (IP)</a> – 1 februarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-06-asigurari/" target="_blank" rel="noreferrer noopener">Asigurarea piulițelor împotriva autodesfacerii (IP)</a> – 8 februarie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-07-prezoane/" target="_blank" rel="noreferrer noopener">Montarea prezoanelor și controlul asamblării filetate (IP · E5)</a> – 8 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-08-pana/" target="_blank" rel="noreferrer noopener">Montarea și demontarea roții pe arbore cu pană paralelă (IP)</a> – 22 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-09-caneluri/" target="_blank" rel="noreferrer noopener">Asamblarea canelată: alunecarea, jocul și bătaia butucului (IP)</a> – 29 martie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-10-stifturi-bolturi/" target="_blank" rel="noreferrer noopener">Poziționarea cu știfturi și articularea pe bolț (IP)</a> – 5 aprilie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-11-con-inele/" target="_blank" rel="noreferrer noopener">Asamblări prin frecare: capăt conic cu tuș, inele tronconice, brățări (IP)</a> – 12 aprilie 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-12-arcuri/" target="_blank" rel="noreferrer noopener">Montarea arcurilor elicoidale de tracțiune și compresiune (IP)</a> – 17 mai 2027</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://beldugan.github.io/laboratoare-virtuale-mecanica/clasa-9/m4-13-panou/" target="_blank" rel="noreferrer noopener">Panoul de asamblări: schema de asamblare, demontare și remontare (IP · E7)</a> – 24 mai 2027</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></details>
+<!-- /wp:details -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/">← Mecanică</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9112</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9111</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Mecanică]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9113</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9113</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/">← Mecanică</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9113</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9111</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Mecanică]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9114</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9114</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/">← Mecanică</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9114</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9111</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Mecanică]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9115</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9115</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanica/">← Mecanică</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9115</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9111</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Electric]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9116</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9116</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil tehnic · Tehnician în instalații electrice</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9116</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[electric]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Electric]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9117</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9117</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/">← Electric</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9117</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9116</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Electric]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9118</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9118</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/">← Electric</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9118</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9116</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Electric]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9119</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9119</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/">← Electric</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9119</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9116</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Electric]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9120</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9120</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electric/">← Electric</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9120</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9116</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Chimie industrială]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9121</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9121</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil resurse naturale · Tehnician chimist de laborator</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9121</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[chimie]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>4</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Chimie industrială]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9122</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9122</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/">← Chimie industrială</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9122</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9121</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Chimie industrială]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9123</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9123</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/">← Chimie industrială</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9123</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9121</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Chimie industrială]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9124</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9124</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/">← Chimie industrială</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9124</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9121</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Chimie industrială]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9125</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9125</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/chimie/">← Chimie industrială</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9125</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9121</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Turism]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9126</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9126</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Profil servicii · Tehnician în turism</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/clasa-a-xii-a/">Clasa a XII-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9126</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[turism]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>5</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Turism]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9127</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9127</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/">← Turism</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9127</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9126</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Turism]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9128</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9128</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/">← Turism</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9128</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9126</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Turism]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9129</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9129</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/">← Turism</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9129</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9126</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XII-a – Turism]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9130</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9130</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/turism/">← Turism</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9130</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xii-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9126</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Mecanic utilaje și instalații în industrie]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9131</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9131</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Învățământ dual · domeniul Mecanică</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9131</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[mecanic-utilaje]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>6</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Mecanic utilaje și instalații în industrie]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9132</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9132</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/">← Mecanic utilaje și instalații în industrie</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9132</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9131</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Mecanic utilaje și instalații în industrie]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9133</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9133</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/">← Mecanic utilaje și instalații în industrie</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9133</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9131</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Mecanic utilaje și instalații în industrie]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9134</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9134</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/mecanic-utilaje/">← Mecanic utilaje și instalații în industrie</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9134</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9131</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Electrician exploatare joasă tensiune]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9135</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9135</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Învățământ profesional · domeniul Electric</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9135</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[electrician]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>7</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Electrician exploatare joasă tensiune]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9136</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9136</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/">← Electrician exploatare joasă tensiune</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9136</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9135</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Electrician exploatare joasă tensiune]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9137</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9137</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/">← Electrician exploatare joasă tensiune</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9137</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9135</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Electrician exploatare joasă tensiune]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9138</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9138</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/electrician/">← Electrician exploatare joasă tensiune</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9138</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9135</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Sudor]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9139</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9139</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Învățământ profesional · domeniul Mecanică</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9139</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[sudor]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>8</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Sudor]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9140</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9140</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/">← Sudor</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9140</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9139</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Sudor]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9141</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9141</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/">← Sudor</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9141</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9139</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Sudor]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9142</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9142</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/sudor/">← Sudor</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9142</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9139</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Laboratoare virtuale – Lucrător hotelier]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9143</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9143</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Învățământ profesional · domeniul Turism și alimentație</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Alege clasa</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/clasa-a-ix-a/">Clasa a IX-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/clasa-a-x-a/">Clasa a X-a (în pregătire)</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/clasa-a-xi-a/">Clasa a XI-a (în pregătire)</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">← Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9143</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[hotelier]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9100</wp:post_parent>
+		<wp:menu_order>9</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a IX-a – Lucrător hotelier]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9144</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9144</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/">← Lucrător hotelier</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9144</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-ix-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9143</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a X-a – Lucrător hotelier]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9145</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9145</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/">← Lucrător hotelier</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9145</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-x-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9143</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+	<item>
+		<title><![CDATA[Clasa a XI-a – Lucrător hotelier]]></title>
+		<link>https://ltedeleanu.ro/?page_id=9146</link>
+		<pubDate>Tue, 08 Dec 2026 05:51:20 GMT</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://ltedeleanu.ro/?page_id=9146</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>Laboratoarele virtuale pentru această clasă sunt în pregătire și vor apărea aici pe măsură ce sunt publicate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/hotelier/">← Lucrător hotelier</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/laboratoare-virtuale/">Toate specializările</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>9146</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-08 05:51:20]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-12-08 05:51:20]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-12-08 05:51:20]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[clasa-a-xi-a]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>9143</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[page]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+</channel>
+</rss>
